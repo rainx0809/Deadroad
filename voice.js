@@ -30,7 +30,7 @@ VOICE=(()=>{
  function release(){clearTimeout(offT);offT=0;for(const k of[...out.keys()])hang(k);if(src)src.disconnect();src=an=null;if(stream)for(const t of stream.getTracks()){t.onended=null;t.stop()}stream=null}
  function finish(){run++;want=asking=false;release();for(const k of[...inn.keys()])hush(k);if(peer)peer.destroy();peer=null;pid='';cur=null;sentV='';off.clear();failed.clear();talkBox.replaceChildren();list.hidden=true;shown='';loud=0}
  const open_=()=>{if(stream)for(const t of stream.getTracks())t.enabled=want&&!document.hidden};
- async function turnOn(){if(!live()){note('마이크는 다른 사람과 함께하는 경기 중에만 쓸 수 있어요.');return}if(!may()){note('마이크 사용이 꺼져 있어요. 로비의 조작법 창에서 켤 수 있어요.');return}if(want||asking)return;clearTimeout(offT);offT=0;
+ async function turnOn(){if(!live()){note('마이크는 다른 사람과 함께하는 경기 중에만 쓸 수 있어요.');return}if(!may()){note('마이크 사용이 꺼져 있어요. 설정에서 켤 수 있어요.');return}if(want||asking)return;clearTimeout(offT);offT=0;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){note('이 브라우저에서는 마이크를 쓸 수 없어요.');return}
   if(!stream){asking=true;paint();const my=run;try{
     let ok=false;try{ok=(await navigator.permissions.query({name:'microphone'})).state=='granted'}catch(_){}
@@ -54,7 +54,7 @@ VOICE=(()=>{
   const t=talking(),v=[cur,pid,want?1:0,t?1:0],now=performance.now(),l=mates();if(pid&&String(v)!==sentV){sentV=String(v);room.presence({vc:v}).catch(()=>{})}
   const ids=new Set(l.map(m=>m.vp));
   for(const[k,h]of[...out]){const s=h.c.peerConnection&&h.c.peerConnection.connectionState;if(s=='connected')h.ok=true;if(!ids.has(k)||!stream||s=='failed'||s=='closed'||!h.ok&&now-h.at>12000){hang(k);failed.set(k,now)}}
-  for(const[k,h]of[...inn])if(!ids.has(k))hush(k);else if(h.a)h.a.muted=mute||quiet(h.id);
+  for(const[k,h]of[...inn])if(!ids.has(k))hush(k);else if(h.a){const q=SET?SET.v.voice/100:1;h.a.muted=mute||!q||quiet(h.id);h.a.volume=q}
   if(want&&stream&&peer&&pid&&!peer.disconnected)for(const m of l)if(!out.has(m.vp)&&!(now-failed.get(m.vp)<3000)){const c=peer.call(m.vp,stream);if(!c)continue;out.set(m.vp,{c,at:now,ok:false});c.on('close',()=>{const h=out.get(m.vp);if(h&&h.c===c){out.delete(m.vp);failed.set(m.vp,performance.now())}});c.on('error',()=>{})}
   for(const o of others.values())o.talk=false;const say=l.filter(m=>m.mic&&m.talk&&!quiet(m.id));for(const m of say)m.o.talk=true;
   const key=say.map(m=>m.id+m.name).join()+'|'+l.filter(m=>m.mic).map(m=>m.id+m.name+quiet(m.id)).join();
@@ -71,5 +71,5 @@ VOICE=(()=>{
  function setUI(){vset.replaceChildren(el('h2','음성 채팅 설정'),...[['vmic','내 마이크 사용',may],['vear','다른 사람 목소리 듣기',hear]].map(([k,n,f])=>{const d=el('div'),b=el('button',f()?'켜짐':'꺼짐',f()?'on':'');b.type='button';b.dataset.v=k;b.setAttribute('aria-label',n);b.setAttribute('aria-pressed',f());b.onclick=()=>{const v=f()?0:1;apply(s=>{s[k]=v});click(!!v);if(!may()){want=false;release()}setUI();tick();vset.querySelector(`[data-v=${k}]`).focus()};d.append(el('span',n),b);return d}),el('p','마이크는 다른 사람과 함께하는 경기 중에만 켜져요.'))}
  E('hb').addEventListener('click',setUI);setUI();
  paint();
- return{press:press_,on:turnOn,off:turnOff,heads,tick,dbg:()=>({live:live(),want,pid,cur,stream:!!stream,tracks:stream?stream.getTracks().map(t=>t.enabled):[],out:[...out.values()].map(h=>h.c.peerConnection&&h.c.peerConnection.connectionState),inn:[...inn.values()]})}})();
+ return{setUI,press:press_,on:turnOn,off:turnOff,heads,tick,dbg:()=>({live:live(),want,pid,cur,stream:!!stream,tracks:stream?stream.getTracks().map(t=>t.enabled):[],out:[...out.values()].map(h=>h.c.peerConnection&&h.c.peerConnection.connectionState),inn:[...inn.values()]})}})();
 if(CHAT)CHAT.keysUI();

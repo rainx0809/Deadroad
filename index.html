@@ -520,9 +520,9 @@ let eyeZ=0,scope=false,kick=0,moving=false,markT=0;
 let tally={shots:0,hits:0,kills:0};
 function mark(head){sound(head?'head':'hit');tally.hits++;if(head)headshots++;$('hm').textContent=head?'헤드샷!':'✕';$('hm').style.color=head?'#ff5548':'#fff';markT=.5}
 let vw=0,vh=0;
-function fit(){const base_=scope?({n:14,r:44,p:54,s:56,b:50}[me.w]):72,a=cam.aspect||1,wide=2*Math.atan(Math.tan(base_*Math.PI/360)*Math.max(1,1.05/a))*180/Math.PI;fovT=Math.min(100,wide);cam.updateProjectionMatrix()}
+function fit(){const base_=scope?({n:14,r:44,p:54,s:56,b:50}[me.w]):SET?SET.v.fov:72,a=cam.aspect||1,wide=2*Math.atan(Math.tan(base_*Math.PI/360)*Math.max(1,1.05/a))*180/Math.PI;fovT=Math.min(SET?Math.max(100,SET.v.fov):100,wide);cam.updateProjectionMatrix()}
 function setScope(v){scope=v&&on;$('sc').style.display=scope&&me.w=='n'?'':'none';$('ads').className=scope&&me.w!='n'?'a-'+me.w:'';$('cr').style.display=scope?'none':'';fit()}
-function look(dx,dy){const k=scope?(me.w=='n'?.3:.7):1;me.a+=dx*.004*k;me.p=Math.max(-1.4,Math.min(1.4,me.p-dy*.004*k))}
+function look(dx,dy){const k=(scope?(me.w=='n'?.3:.7):1)*(SET?SET.turn(scope):1);if(SET&&SET.v.flip)dy=-dy;me.a+=dx*.004*k;me.p=Math.max(-1.4,Math.min(1.4,me.p-dy*.004*k))}
 function pick(k){if(!on||me.w==k)return;me.mags[me.w]=me.ammo;me.w=k;me.ammo=me.mags[k]??FUN.mag(me);me.rl=me.ammo>0?0:1.5*FUN.rel();me.cd=Math.max(me.cd,.4);if(scope)setScope(true);gun()}
 function mount(){if(views.gun){cam.remove(views.gun.g);freeBaked(views.gun.g)}const u=gunModel(skin(save.use),me.w);if(me.w=='b'&&FUN.launcher)FUN.launcher(u);u.g.position.set(4.5,-4.5,-13);cam.add(u.g);views.gun=u;views.barrel=u.barrel;views.flash=u.flash;raise=1}
 function gun(){if(views.gun)mount();
@@ -751,7 +751,7 @@ function preview(){
 const shT={};function shopThumb(c,id){if(!T)return'';if(c=='skin')return thumb(id);const sx=save.sex||'m',f=c=='fit'?id:save.fit||'basic',h=c=='hat'?id:save.hat,ok=RIG.ready(f,sx),key=[c,f,h,sx,ok].join();if(shT[key]!==undefined)return shT[key];
  try{thumbChar.on||(thumbChar.on=1);if(!cr_){cr_=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});cr_.setSize(240,264,false)}const sc=new T.Scene(),cm=new T.PerspectiveCamera(30,240/264,1,200);if(c=='hat'){cm.position.set(0,5.4,14.5);cm.lookAt(0,5.1,0)}else{cm.position.set(0,2.4,21);cm.lookAt(0,1.9,0)}
   sc.add(new T.HemisphereLight(0xffffff,0x555570,1));const dl=new T.DirectionalLight(0xffffff,.45);dl.position.set(1,2,2);sc.add(dl);const g=charModel(f,h,undefined,sx);g.rotation.y=.32;sc.add(g);cr_.render(sc,cm);freeBaked(g);return shT[key]=cr_.domElement.toDataURL()}catch(_){return shT[key]=''}}
-let BOARD=null,PROPS=null,CHAT=null,VOICE=null;
+let BOARD=null,PROPS=null,CHAT=null,VOICE=null,SET=null;
 let save={coin:0,own:['base'],use:'base'};
 try{const v=JSON.parse(localStorage.getItem('deadroad'));if(v&&Number.isFinite(v.coin)&&Array.isArray(v.own))save=v}catch(_){}
 let cloud=null,ready=false,pending=[],writing=false,again=false,myName='',headshots=0;
@@ -1400,7 +1400,7 @@ function muzzle(e,own,z,a,p){const f=own?14:26,x=e.x+Math.cos(a)*f*Math.cos(p),y
  else{glow.put(x,h,y,0,0,0,30,12,.07,0xffc26a,1);smoke.put(x,h,y,rs(10),14,rs(10),6,24,.5,0xcfc8c0,.25,0,1)}}
 // camera feel
 let trauma=0,bob=0,bobK=0,dip=0,roll=0,swayX=0,swayY=0,pa=0,pp=0,raise=0,fovT=72,fovC=72,fovX=0,punch=0,sprint=false,dash=false,lastW=0,slideT=0,slideCd=0,slideA=0,combo=0,comboT=0,seenLast=null,qual=0,slow=0,frames=0;
-function shake(v){if(!CALM)trauma=Math.min(1,trauma+v)}
+function shake(v){if(!CALM&&(!SET||SET.v.shake))trauma=Math.min(1,trauma+v)}
 function dmgNum(h,v,head){const p=V(h.x,(h.z||0)+(h.c?32:56),h.y).project(cam);if(p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1)return;const e=document.createElement('div');e.className='dn'+(head?' hd':'');e.textContent=Math.round(v);e.style.left=(p.x+1)*50+Math.random()*3-1.5+'%';e.style.top=(1-p.y)*50+'%';$('dns').append(e);setTimeout(()=>e.remove(),700)}
 function streak(){const now=performance.now();combo=now-comboT<6000?combo+1:1;comboT=now;punch=1;shake(.18);const k=$('kb');k.textContent=['','처치!','더블 킬!','트리플 킬!','쿼드라 킬!','학살!'][Math.min(5,combo)];k.className='hud num k'+Math.min(5,combo);void k.offsetWidth;k.classList.add('go')}
 function resetFeel(){cam.visible=true;vw=0;trauma=bob=bobK=dip=roll=swayX=swayY=fovX=punch=slideT=slideCd=combo=comboT=lightE=0;sprint=dash=false;seenLast=null;pa=me.a;pp=me.p;$('dns').replaceChildren();$('kb').className='hud num'}
@@ -1421,7 +1421,7 @@ function stepFx(dt,t){for(const p of POOLS){p.m.material.uniforms.H.value=ren.do
  corpses=corpses.filter(c=>{c.t+=dt;if(c.t>2.6){scene.remove(c.v);freeBaked(c.v);return false}const f=Math.min(1,c.t/.38);c.v.rotation.z=c.s*f*f*1.5;c.v.position.y=c.y+4*f-Math.max(0,c.t-1.9)*26;return true});
  views.sky.position.copy(cam.position);views.sky.material.uniforms.t.value=t;const m=views.motes.material.uniforms;m.t.value=t;m.e.value.copy(cam.position);m.H.value=ren.domElement.height/2;zm.uniforms.t.value=t;zm.uniforms.R.value=zone.r}
 // lowers resolution on slow devices, so the picture degrades before the frame rate does
-function pace(ms){if(ms>250)return;slow+=ms;if(++frames<70)return;if(slow/frames>27){if(GFX.post.on)GFX.post.on=false;else if(qual<2){qual++;vw=0}}slow=frames=0}
+function pace(ms){if(ms>250||SET&&SET.v.gfx!='auto')return;slow+=ms;if(++frames<70)return;if(slow/frames>27){if(GFX.post.on)GFX.post.on=false;else if(qual<2){qual++;vw=0}}slow=frames=0}
 function build(){
  if(scene){scene.remove(cam);freeBaked(scene);scene.traverse(m=>m.geometry&&m.geometry.dispose());if(views.sun.shadow.map)views.sun.shadow.map.dispose();views.ground.material.map.dispose();views.ground.material.dispose()}
  for(const p of POOLS)p.l=[];rings=[];scars=[];corpses=[];glows=[];
@@ -1496,7 +1496,7 @@ function draw(){
  emoteSprites();
  GFX.render(scene,cam);
  hud()}
-function loop(t){if(!on)return;pace(t-last);if(!FUN.open)update(TEAM.scale(FUN.scale(Math.max(0,Math.min(.05,(t-last)/1000)))));last=t;draw();if(on)requestAnimationFrame(loop)}
+function loop(t){if(!on)return;pace(t-last);if(!FUN.open&&!(SET&&SET.paused()))update(TEAM.scale(FUN.scale(Math.max(0,Math.min(.05,(t-last)/1000)))));last=t;draw();if(on)requestAnimationFrame(loop)}
 // lobby: the selected map rendered live with the player's own character in it
 const lcam=new T.PerspectiveCamera(34,1,2,4000);
 let lobScene=null,lobMap=-1,lobKey='',lobChar=null,lobSpin=.12,lobDrag=null,lobT=0,lobSlow=0,lobN=0,lobQ=0,lobW='',ptr={x:0,y:0,sx:0,sy:0};
@@ -1517,7 +1517,7 @@ function lobbyFrame(now){requestAnimationFrame(lobbyFrame);
  if(on||document.hidden||$('menu').style.display=='none'||POPS.some(i=>!$(i).hidden)){lobT=0;return}
  if(lobT&&now-lobT<(COARSE?30:14))return;const ms=lobT?now-lobT:16;lobT=now;
  if(scene!==lobScene||lobMap!==(save.map||0)){lobbyBuild();lobT=0}lobbyChar();
- if(ms<400){lobSlow+=ms;if(++lobN>=45){if(lobSlow/lobN>48&&lobQ<2){lobQ++;lobW=''}lobSlow=lobN=0}}
+ if(ms<400&&(!SET||SET.v.gfx=='auto')){lobSlow+=ms;if(++lobN>=45){if(lobSlow/lobN>48&&lobQ<2){lobQ++;lobW=''}lobSlow=lobN=0}}
  const w=c.clientWidth,h=c.clientHeight,tall=w<760&&h>520||w<560,key=w+'x'+h+lobQ;if(!w||!h)return;
  if(key!==lobW){lobW=key;ren.setPixelRatio(Math.min(devicePixelRatio||1,[1.5,1,.6][lobQ]));ren.setSize(w,h,false);lcam.aspect=w/h;lcam.clearViewOffset();const r=$('stage').getBoundingClientRect(),m=$('menu').getBoundingClientRect(),cy=r.top-m.top+r.height/2;
   lcam.userData.d=(tall?66*h/Math.max(130,r.height):h<520?84:100)/2/Math.tan(lcam.fov*Math.PI/360);lcam.setViewOffset(w,h,w/2-(r.left+r.width/2),h/2-cy,w,h)}
@@ -1662,7 +1662,7 @@ shop();profile();applyAim();login();
 $('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='3.4.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='3.5.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1691,11 +1691,11 @@ function sound(kind,x,y){if(mute||!ac||!me)return;const t=ac.currentTime,v=x===u
 // music and UI sounds (synthesised)
 let ac=null,bgm,sfx,step=0,next=0,mute=false;
 try{mute=localStorage.getItem('deadroad-mute')=='1'}catch(_){}
-function audio(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;ac=new A();bgm=ac.createGain();sfx=ac.createGain();bgm.gain.value=0;bgm.connect(ac.destination);sfx.connect(ac.destination)}if(ac.state=='suspended')ac.resume();return true}
+function audio(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;ac=new A();bgm=ac.createGain();sfx=ac.createGain();if(SET)sfx.gain.value=SET.v.sfx/100;bgm.gain.value=0;bgm.connect(ac.destination);sfx.connect(ac.destination)}if(ac.state=='suspended')ac.resume();return true}
 function tone(out,type,f,t,len,vol,to){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);
  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(out);o.start(t);o.stop(t+len)}
 const hz=n=>55*Math.pow(2,n/12),ROOT=[0,0,8,10],LEAD=[24,null,27,null,31,29,27,null,24,null,22,24,null,27,null,null];
-function music(){if(!ac)return;const want=!on&&!mute&&!document.hidden&&performance.now()>jingle;bgm.gain.setTargetAtTime(want?.5:0,ac.currentTime,.2);if(!want){next=0;return}
+function music(){if(!ac)return;const want=!on&&!mute&&!document.hidden&&performance.now()>jingle;bgm.gain.setTargetAtTime(want?.5*(SET?SET.v.bgm/100:1):0,ac.currentTime,.2);if(!want){next=0;return}
  if(next<ac.currentTime)next=ac.currentTime+.05;
  while(next<ac.currentTime+.3){const i=step%16,r=ROOT[Math.floor(step/16)%4];
   if(i%2==0)tone(bgm,'sawtooth',hz(r+(i%8==6?12:0)),next,.2,.12);
@@ -1712,4 +1712,4 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse')tone(sfx,'sine',520,ac.currentTime,.04,.06)});
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
-</script><script src="char/rig.js?v=2.5.0"></script><script src="world.js?v=3.1.1"></script><script src="fun.js?v=3.3.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.2.0"></script><script src="props.js?v=3.2.0"></script><script src="stage.js?v=2.7.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.4.0"></script><script src="voice.js?v=3.4.0"></script><script src="invite.js?v=2.7.0"></script><script src="board.js?v=3.1.0"></script></body></html>
+</script><script src="char/rig.js?v=2.5.0"></script><script src="world.js?v=3.1.1"></script><script src="fun.js?v=3.3.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.2.0"></script><script src="props.js?v=3.2.0"></script><script src="stage.js?v=2.7.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.5.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.5.0"></script><script src="invite.js?v=2.7.0"></script><script src="board.js?v=3.1.0"></script></body></html>
