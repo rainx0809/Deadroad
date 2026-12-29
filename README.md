@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-3.3.0_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-3.4.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -127,6 +127,8 @@
 빠른 매칭으로 만나거나, 방에서 **친구 초대**를 눌러 접속 중인 친구를 바로 부르세요. 받은 사람은 알림에서 한 번만 누르면 들어옵니다. 방 코드로도 입장할 수 있습니다.
 
 **채팅:** PC에서는 `Enter` 채팅, `T` 팀 채팅, `B` 이모티콘입니다. 로비의 조작법 창에서 다른 키로 바꿀 수 있습니다. 이모티콘은 숫자키로 바로 보냅니다.
+
+**음성 채팅:** 다른 사람과 함께하는 경기 중에만 됩니다. PC는 `M`, 휴대폰은 마이크 버튼으로 켜고 끕니다. `M`을 누르고 있으면 그동안만 말합니다. 팀전에서는 우리 팀에게만 들리고, 경기가 끝나면 마이크가 꺼집니다. 조작법 창에서 마이크 사용과 목소리 듣기를 각각 끌 수 있습니다.
 멀티플레이는 능력 카드 없이 **모두 같은 조건**으로 겨루는 실력전입니다.
 
 ## 전장
@@ -182,6 +184,7 @@ gfx.js          총 모델, 빛 번짐과 색 보정, 바닥 장식
 team.js         5대5 팀전: 진영, 부활, 점수, 방에서 봇 동기화
 props.js        수류탄, 섬광탄, 구급상자 모델과 폭발 효과
 stage.js        승리·패배 무대
+voice.js        경기 중 음성 채팅, 마이크 설정
 chat.js         채팅, 이모티콘, 말풍선, 키 바꾸기
 invite.js       친구를 방으로 초대하기
 board.js        서버 없이 기록을 주고받는 순위표

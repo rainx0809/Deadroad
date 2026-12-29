@@ -15,28 +15,29 @@ body.touch.play #chat{top:calc(128px + env(safe-area-inset-top,0px));width:min(3
  cin.placeholder='메시지를 입력하세요';cin.autocomplete='off';
  const who=el('button');who.id='cwho';who.type='button';cb.prepend(who);const quick=el('div');quick.id='cquick';const note=el('span');note.id='cnote';note.setAttribute('role','status');cb.append(quick,note);
  /* ---------- keys ---------- */
- const DEF={chat:'Enter',team:'KeyT',emo:'KeyB'},NAME={chat:'채팅',team:'팀 채팅',emo:'이모티콘'},TAKEN=/^(Key[WASDQECRFGV]|Digit\d|Arrow\w+|Shift\w+|Space|Escape|Tab|Meta\w+|Alt\w+|Control\w+|F\d+|Backspace|CapsLock|Lang\d|HangulMode|Convert|NonConvert|ContextMenu)$/;
- const keyOf=k=>{const v=save.kb&&save.kb[k];return typeof v=='string'&&v&&!TAKEN.test(v)?v:DEF[k]};
+ const DEF={chat:'Enter',team:'KeyT',emo:'KeyB',mic:'KeyM'},NAME={chat:'채팅',team:'팀 채팅',emo:'이모티콘',mic:'마이크'},TAKEN=/^(Key[WASDQECRFGV]|Digit\d|Arrow\w+|Shift\w+|Space|Escape|Tab|Meta\w+|Alt\w+|Control\w+|F\d+|Backspace|CapsLock|Lang\d|HangulMode|Convert|NonConvert|ContextMenu)$/;
+ const keyOf=k=>{const v=save.kb&&save.kb[k];return typeof v=='string'&&v&&!TAKEN.test(v)?v:k=='mic'&&save.kb?[DEF.mic,'KeyN','KeyK','KeyL'].find(c=>!['chat','team','emo'].some(x=>keyOf(x)===c)):DEF[k]};
  const label=c=>({Enter:'Enter',NumpadEnter:'숫자판 Enter',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/'}[c]||c.replace(/^Key/,'').replace('Numpad','숫자판 '));
  const kset=el('div');kset.id='kset';E('hx').before(kset);let wait=null,said='';
- function keysUI(){kset.replaceChildren(el('h2','채팅 키 바꾸기'),...Object.keys(DEF).map(k=>{const d=el('div'),b=el('button',wait===k?'키를 누르세요':label(keyOf(k)),wait===k?'wait':'');b.dataset.k=k;b.onclick=()=>{wait=wait===k?null:k;said='';keysUI();const n=kset.querySelector(`[data-k=${k}]`);if(n)n.focus()};d.append(el('span',NAME[k]),b);return d}),(()=>{const d=el('div'),b=el('button','처음 설정으로');b.onclick=()=>{apply(v=>v.kb=null);wait=null;said='처음 설정으로 되돌렸어요.';keysUI()};d.append(el('span',''),b);return d})(),el('p',said));
-  for(const tr of document.querySelectorAll('#help tr'))if(/^채팅/.test(tr.firstChild.textContent))tr.children[1].textContent=Object.keys(DEF).map(k=>`${NAME[k]} ${label(keyOf(k))}`).join(' · ');
-  for(const[id,k]of[['cbtn','chat'],['ebtn','emo']]){let q=E(id).querySelector('kbd');if(!q){q=el('kbd');E(id).append(q)}q.textContent=label(keyOf(k));E(id).title=`${NAME[k]} (${label(keyOf(k))})`}}
+ function keysUI(){kset.replaceChildren(el('h2','채팅 · 마이크 키 바꾸기'),...Object.keys(DEF).map(k=>{const d=el('div'),b=el('button',wait===k?'키를 누르세요':label(keyOf(k)),wait===k?'wait':'');b.dataset.k=k;b.onclick=()=>{wait=wait===k?null:k;said='';keysUI();const n=kset.querySelector(`[data-k=${k}]`);if(n)n.focus()};d.append(el('span',NAME[k]),b);return d}),(()=>{const d=el('div'),b=el('button','처음 설정으로');b.onclick=()=>{apply(v=>v.kb=null);wait=null;said='처음 설정으로 되돌렸어요.';keysUI()};d.append(el('span',''),b);return d})(),el('p',said));
+  for(const tr of document.querySelectorAll('#help tr'))if(/^채팅/.test(tr.firstChild.textContent))tr.children[1].textContent=['chat','team','emo'].map(k=>`${NAME[k]} ${label(keyOf(k))}`).join(' · ');
+  for(const tr of document.querySelectorAll('#help tr'))if(/^마이크/.test(tr.firstChild.textContent))tr.children[1].textContent=`${label(keyOf('mic'))} (누르고 있으면 그동안만)`;
+  for(const[id,k]of[['cbtn','chat'],['ebtn','emo'],['mbtn','mic']])if(E(id)){let q=E(id).querySelector('kbd');if(!q){q=el('kbd');E(id).append(q)}q.textContent=label(keyOf(k));E(id).title=`${NAME[k]} (${label(keyOf(k))})`}}
  function bind(e){e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;const k=wait;if(e.code=='Escape'){wait=null;said='';keysUI();return}
   if(!e.code||TAKEN.test(e.code)){said='이동이나 전투에 쓰는 키라서 고를 수 없어요. 다른 키를 눌러 주세요.';keysUI();return}
-  const old=keyOf(k),o=Object.keys(DEF).find(x=>x!==k&&keyOf(x)===e.code);apply(v=>{v.kb={chat:keyOf('chat'),team:keyOf('team'),emo:keyOf('emo'),...(o?{[o]:old}:{}),[k]:e.code}});wait=null;said=o?`${NAME[o]} 키와 서로 바꿨어요.`:`${NAME[k]} 키를 바꿨어요: ${label(e.code)}.`;click(true);keysUI()}
+  const old=keyOf(k),o=Object.keys(DEF).find(x=>x!==k&&keyOf(x)===e.code);apply(v=>{v.kb={chat:keyOf('chat'),team:keyOf('team'),emo:keyOf('emo'),mic:keyOf('mic'),...(o?{[o]:old}:{}),[k]:e.code}});wait=null;said=o?`${NAME[o]} 키와 서로 바꿨어요.`:`${NAME[k]} 키를 바꿨어요: ${label(e.code)}.`;click(true);keysUI()}
  E('hx').addEventListener('click',()=>{wait=null;said='';keysUI()});
  /* ---------- channels ---------- */
  let chan='all';const COL={lobby:'#b9c2d0',all:'#7ab8ff',team:'#5fe08a'},muted=new Set(),teamOK=()=>on&&multi&&TEAM.on,inGame=()=>on&&multi;
  const cur=()=>teamOK()&&chan=='team'?'team':(room||base)&&(room!==base||inGame())?'all':'lobby';
  const cname=c=>c=='team'?'팀':c=='lobby'?'로비':inGame()?'전체':'방';
  function chanUI(){const c=cur();cb.style.setProperty('--ch',COL[c]);who.textContent=cname(c);who.disabled=!teamOK();who.title=teamOK()?'눌러서 전체/팀 바꾸기 (Tab)':'';
-  note.textContent=!base&&!room?'지금은 연결되지 않아 다른 사람에게 보이지 않아요.':teamOK()&&!touchy()?'Tab: 전체 / 팀 바꾸기 · Esc: 닫기':'이름을 누르면 그 사람의 채팅을 숨겨요.';
+  note.textContent=!base&&!room?'지금은 연결되지 않아 다른 사람에게 보이지 않아요.':teamOK()&&!touchy()?'Tab: 전체 / 팀 바꾸기 · Esc: 닫기':'이름을 누르면 그 사람의 채팅과 목소리를 숨겨요.';
   quick.replaceChildren(...(c=='team'?['도와줘!','적이 왔어!','모이자!','따라와!','고마워','미안!']:on?['좋은 승부!','고마워','미안!','잘한다!','조심해!']:['안녕하세요!','같이 해요','시작할까요?','잠시만요','고마워요','잘했어요!']).map(t=>{const b=el('button',t);b.type='button';b.onclick=()=>{if(settled())submit(t)};return b}))}
  who.onclick=()=>{if(!teamOK())return;chan=chan=='team'?'all':'team';chanUI();cin.focus()};
  /* ---------- log ---------- */
  function line(name,text,emo,o={}){const d=el('div',undefined,o.me?'me':''),c=o.c||'all';d.style.setProperty('--ch',COL[c]);if(c!='all')d.append(el('i',c=='team'?'팀':'로비'));const b=el('b',name+' ');d.append(b);if(emo)d.append(el('span',emo[1],'emo'));else d.append(text);
-  if(o.peer){d.dataset.p=o.peer;b.setAttribute('role','button');b.tabIndex=0;b.title='이 사람의 채팅 숨기기';b.onclick=()=>{if(!box.classList.contains('open'))return;muted.add(o.peer);for(const q of[...log.children])if(q.dataset.p===o.peer)q.remove();system(`${name}님의 채팅을 숨겼어요. 새로고침하면 풀려요.`)}}
+  if(o.peer){d.dataset.p=o.peer;b.setAttribute('role','button');b.tabIndex=0;b.title='이 사람의 채팅 숨기기';b.onclick=()=>{if(!box.classList.contains('open'))return;muted.add(o.peer);for(const q of[...log.children])if(q.dataset.p===o.peer)q.remove();system(`${name}님을 숨겼어요. 새로고침하면 풀려요.`)}}
   put(d);if(audio()&&!mute)tone(sfx,'sine',emo?900:700,ac.currentTime,.08,.12,emo?1300:800)}
  function put(d){const end=log.scrollHeight-log.scrollTop-log.clientHeight<40;log.append(d);while(log.children.length>60)log.firstChild.remove();const l=[...log.children].filter(q=>!q.classList.contains('old'));if(l.length>6)l[0].classList.add('old');setTimeout(()=>d.classList.add('old'),9000);if(end)log.scrollTop=1e6}
  function system(t){put(el('div',t,'sys'))}
@@ -75,11 +76,11 @@ body.touch.play #chat{top:calc(128px + env(safe-area-inset-top,0px));width:min(3
  addEventListener('keydown',e=>{if(wait&&!E('help').hidden)return bind(e);if(!on||FUN.open||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
   if(!pk.hidden){const i=/^(Digit|Numpad)\d$/.test(e.code)?SLOT.indexOf(e.code.slice(-1)):-1;if(i>=0){stop(e);if(!e.repeat&&i<list.length)choose(i);return}if(e.code=='Escape'){stop(e);return pickClose()}}
   if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(!cb.hidden&&e.code=='Escape'){stop(e);return close()}
-  if(e.code===keyOf('emo')){stop(e);pickOpen()}else if(e.code===keyOf('team')){stop(e);open(teamOK()?'team':null)}else if(e.code===keyOf('chat')){stop(e);open('all')}},true);
+  if(e.code===keyOf('mic')){stop(e);if(VOICE)VOICE.press()}else if(e.code===keyOf('emo')){stop(e);pickOpen()}else if(e.code===keyOf('team')){stop(e);open(teamOK()?'team':null)}else if(e.code===keyOf('chat')){stop(e);open('all')}},true);
  addEventListener('wheel',e=>{if(!on||pk.hidden||touchy())return;stop(e);if(!e.deltaY||!list.length)return;sel=(sel+(e.deltaY>0?1:-1)+list.length)%list.length;pickUI()},{capture:true,passive:false});
  addEventListener('pointerdown',e=>{if(on&&!pk.hidden&&e.pointerType=='mouse'&&!box.contains(e.target)&&!E('ebtn').contains(e.target)){stop(e);if(e.button==0&&document.pointerLockElement)choose(sel);else pickClose()}else if(on&&!pk.hidden&&e.pointerType!='mouse'&&!box.contains(e.target)&&!E('ebtn').contains(e.target))pickClose();else if(on&&!cb.hidden&&!box.contains(e.target)&&!E('cbtn').contains(e.target))close()},true);
  cin.onkeydown=e=>{e.stopPropagation();if(e.isComposing||e.keyCode==229)return;if(e.key=='Enter'){e.preventDefault();if(cin.value.trim())submit();else close()}else if(e.key=='Escape'){e.preventDefault();close()}else if(e.key=='Tab'&&teamOK()){e.preventDefault();who.onclick()}};cin.onkeyup=e=>e.stopPropagation();
  E('csend').onclick=()=>submit();press(E('cbtn'),()=>{if(cb.hidden)open();else close()});press(E('ebtn'),pickOpen);
  function reset(){pickClose();cb.hidden=true;box.classList.remove('open');chan='all'}
  cb.hidden=true;pk.hidden=true;keysUI();const u0=useAccount;useAccount=(...a)=>{const r=u0(...a);keysUI();return r};
- return{open,close,send,bubbles,reset,keyOf,keysUI,line}})();
+ return{system,muted,open,close,send,bubbles,reset,keyOf,keysUI,line}})();

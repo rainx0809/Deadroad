@@ -393,7 +393,7 @@ body.play #guns button{border:0;border-bottom:3px solid #0000;background:#0b0e14
 <div id="fr"><h2>친구와 하기</h2><div class="row"><input id="code" maxlength="12" placeholder="방 코드" aria-label="방 코드"><button id="rb" disabled>입장</button><button id="mk" disabled>방 만들기</button></div></div>
 <div id="lob" hidden><div class="row"><b class="num" id="rc"></b><button id="cp">복사</button></div><div id="rmode" role="group" aria-label="방 모드"><button data-g="br">🎯 개인전</button><button data-g="team">🛡️ 팀전 5:5</button></div><div id="members"></div><button id="go" disabled>게임 시작</button></div>
 <p id="ms" role="status">멀티 연결 확인 중…</p></section><small id="ver"></small></div>
-<div class="pop" id="help" hidden><h1>조작법</h1><table><tr><th>이동</th><td>W A S D</td><td>왼쪽 화면 끌기</td></tr><tr><th>달리기</th><td>W 빠르게 두 번</td><td>스틱 끝까지 밀기</td></tr><tr><th>슬라이딩</th><td>달리다 앉기</td><td>달리다 앉기</td></tr><tr><th>조준</th><td>마우스</td><td>오른쪽 화면 끌기</td></tr><tr><th>발사</th><td>클릭</td><td>발사 버튼</td></tr><tr><th>조준경</th><td>우클릭 · F</td><td>조준 버튼</td></tr><tr><th>점프 · 앉기</th><td>스페이스 · C, Shift</td><td>점프 · 앉기 버튼</td></tr><tr><th>장전 · 무기</th><td>R · 1~4 또는 마우스 휠</td><td>장전 · 아래 무기 버튼</td></tr><tr><th>수류탄 · 섬광탄</th><td>G · V 누르고 조준, 놓기</td><td>한 번 눌러 조준, 다시 눌러 던지기</td></tr><tr><th>능력 고르기</th><td>1 · 2 · 3 또는 클릭</td><td>카드 누르기</td></tr><tr><th>로켓포</th><td>5 (보급품에서 획득)</td><td>로켓 버튼</td></tr><tr><th>채팅 · 이모티콘</th><td>Enter · B</td><td>위쪽 버튼</td></tr></table><button id="hx">닫기</button></div>
+<div class="pop" id="help" hidden><h1>조작법</h1><table><tr><th>이동</th><td>W A S D</td><td>왼쪽 화면 끌기</td></tr><tr><th>달리기</th><td>W 빠르게 두 번</td><td>스틱 끝까지 밀기</td></tr><tr><th>슬라이딩</th><td>달리다 앉기</td><td>달리다 앉기</td></tr><tr><th>조준</th><td>마우스</td><td>오른쪽 화면 끌기</td></tr><tr><th>발사</th><td>클릭</td><td>발사 버튼</td></tr><tr><th>조준경</th><td>우클릭 · F</td><td>조준 버튼</td></tr><tr><th>점프 · 앉기</th><td>스페이스 · C, Shift</td><td>점프 · 앉기 버튼</td></tr><tr><th>장전 · 무기</th><td>R · 1~4 또는 마우스 휠</td><td>장전 · 아래 무기 버튼</td></tr><tr><th>수류탄 · 섬광탄</th><td>G · V 누르고 조준, 놓기</td><td>한 번 눌러 조준, 다시 눌러 던지기</td></tr><tr><th>능력 고르기</th><td>1 · 2 · 3 또는 클릭</td><td>카드 누르기</td></tr><tr><th>로켓포</th><td>5 (보급품에서 획득)</td><td>로켓 버튼</td></tr><tr><th>채팅 · 이모티콘</th><td>Enter · B</td><td>위쪽 버튼</td></tr><tr><th>마이크</th><td>M</td><td>마이크 버튼</td></tr></table><button id="hx">닫기</button></div>
 <div id="shop" hidden><header id="shtop"><button id="sx" aria-label="상점 닫기">←</button><h1>상점</h1><b id="shcoin"><svg><use href="#i-coin"/></svg><span class="num" id="coin2">0</span></b></header>
 <nav id="cats" aria-label="상품 종류"><button data-c="skin"><i>🔫</i>총 스킨</button><button data-c="fit"><i>👕</i>옷</button><button data-c="hat"><i>🎩</i>모자</button><button data-c="aim"><i>🎯</i>조준점</button><button data-c="kfx"><i>💥</i>처치 효과</button><button data-c="log"><i>📜</i>킬로그</button><button data-c="emo"><i>😀</i>이모티콘</button><button data-c="prof"><i>🪪</i>프로필</button><button data-c="gacha"><i>🎁</i>뽑기</button></nav>
 <section id="shv"><canvas id="pv" width="340" height="190" aria-label="미리보기. 끌어서 돌리기"></canvas><div id="ap" hidden></div><div id="shinfo"><em id="shr"></em><h2 id="shn"></h2><p id="sd"></p><button id="buy"></button></div></section>
@@ -751,7 +751,7 @@ function preview(){
 const shT={};function shopThumb(c,id){if(!T)return'';if(c=='skin')return thumb(id);const sx=save.sex||'m',f=c=='fit'?id:save.fit||'basic',h=c=='hat'?id:save.hat,ok=RIG.ready(f,sx),key=[c,f,h,sx,ok].join();if(shT[key]!==undefined)return shT[key];
  try{thumbChar.on||(thumbChar.on=1);if(!cr_){cr_=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});cr_.setSize(240,264,false)}const sc=new T.Scene(),cm=new T.PerspectiveCamera(30,240/264,1,200);if(c=='hat'){cm.position.set(0,5.4,14.5);cm.lookAt(0,5.1,0)}else{cm.position.set(0,2.4,21);cm.lookAt(0,1.9,0)}
   sc.add(new T.HemisphereLight(0xffffff,0x555570,1));const dl=new T.DirectionalLight(0xffffff,.45);dl.position.set(1,2,2);sc.add(dl);const g=charModel(f,h,undefined,sx);g.rotation.y=.32;sc.add(g);cr_.render(sc,cm);freeBaked(g);return shT[key]=cr_.domElement.toDataURL()}catch(_){return shT[key]=''}}
-let BOARD=null,PROPS=null,CHAT=null;
+let BOARD=null,PROPS=null,CHAT=null,VOICE=null;
 let save={coin:0,own:['base'],use:'base'};
 try{const v=JSON.parse(localStorage.getItem('deadroad'));if(v&&Number.isFinite(v.coin)&&Array.isArray(v.own))save=v}catch(_){}
 let cloud=null,ready=false,pending=[],writing=false,again=false,myName='',headshots=0;
@@ -837,7 +837,7 @@ function choices(title,list,key,label,open){const box=el('div',undefined,'group'
 let chatN=Date.now()%1e9,seenChat=new Map();
 const emoOwned=e=>e[3]===0||save.own.includes('emo:'+e[0]);
 const myName_=()=>(save.nick||(acct||'생존자-'+myCode().slice(0,4))).slice(0,14);
-function emoteSprites(){if(CHAT)CHAT.bubbles();for(const o of all){const v=views&&views.get(o);if(!v)continue;const on_=o.emo&&o.emo.until>performance.now();
+function emoteSprites(){if(CHAT)CHAT.bubbles();if(VOICE)VOICE.heads();for(const o of all){const v=views&&views.get(o);if(!v)continue;const on_=o.emo&&o.emo.until>performance.now();
  if(on_&&v.emoCh!==o.emo.ch){if(v.spr)v.remove(v.spr);const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='100px system-ui';x.textAlign='center';x.textBaseline='middle';const q=GI&&GI.has(o.emo.ch)&&GI.img(o.emo.ch);if(q&&q.complete&&q.naturalWidth)x.drawImage(q,4,4,120,120);else x.fillText(o.emo.ch,64,70);
   v.spr=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));v.spr.scale.set(26,26,1);v.spr.position.set(0,79,0);v.add(v.spr);v.emoCh=o.emo.ch}
  if(!on_&&v.spr){v.remove(v.spr);v.spr=null;v.emoCh=null}}}
@@ -1662,7 +1662,7 @@ shop();profile();applyAim();login();
 $('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='3.3.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='3.4.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1712,4 +1712,4 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse')tone(sfx,'sine',520,ac.currentTime,.04,.06)});
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
-</script><script src="char/rig.js?v=2.5.0"></script><script src="world.js?v=3.1.1"></script><script src="fun.js?v=3.3.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.2.0"></script><script src="props.js?v=3.2.0"></script><script src="stage.js?v=2.7.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.3.0"></script><script src="invite.js?v=2.7.0"></script><script src="board.js?v=3.1.0"></script></body></html>
+</script><script src="char/rig.js?v=2.5.0"></script><script src="world.js?v=3.1.1"></script><script src="fun.js?v=3.3.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.2.0"></script><script src="props.js?v=3.2.0"></script><script src="stage.js?v=2.7.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.4.0"></script><script src="voice.js?v=3.4.0"></script><script src="invite.js?v=2.7.0"></script><script src="board.js?v=3.1.0"></script></body></html>

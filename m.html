@@ -15,7 +15,7 @@ iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#171
 if(!matchMedia('(pointer:coarse)').matches)location.replace('./'+location.search+location.hash);
 else{
  const f=document.createElement('iframe'),q=new URLSearchParams(location.search),turn=document.getElementById('turn');q.set('in','1');
- f.allow='fullscreen; autoplay; clipboard-write; clipboard-read; screen-wake-lock';f.title='데드로드';f.src='index.html?'+q+location.hash;
+ f.allow='fullscreen; autoplay; microphone; clipboard-write; clipboard-read; screen-wake-lock';f.title='데드로드';f.src='index.html?'+q+location.hash;
  let hint=0,was;
  function fit(){const w=innerWidth,h=innerHeight,s=getComputedStyle(document.getElementById('in')),n=k=>parseFloat(s['padding'+k])||0,up=h>w;
   // stay clear of the notch; the home bar only covers a thin strip, so it is left alone when the phone lies on its side
