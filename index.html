@@ -462,7 +462,7 @@ function start(mid,team){training=false;STAGE.stop();$('train').hidden=true;$('a
  all=Array.from({length:20},(_,i)=>({...spot(),vz:0,hp:100,w:i?['p','r','s'][i%3]:'p',ammo:MAG[i?['p','r','s'][i%3]:'p'],rl:0,cd:1+R(),a:0,bot:i>0,name:'봇 '+i,fit:['basic','vest','army'][i%3],hat:['yellow','red','white'][i%3],t:0}));
  me=all[0];me.cd=0;shots=[];
  items=Array.from({length:50},(_,i)=>({...spot(),k:['g','f','h'][i%3],id:i}));if(WORLD)WORLD.place(items);me.mags={};me.nade={g:0,f:0};me.blind=0;nades=[];aim=null;nadeHud();taken=new Set();others=new Map();met=false;
- zone={x:M/2,y:M/2,r:M*.75};me.a=Math.atan2(M/2-me.y,M/2-me.x);me.p=0;kick=0;duck=false;if(!multi)R=Math.random;FUN.start();TEAM.start(multi?team:save.mode=='team'&&!plain?{}:null);build();R=Math.random;gun();if(multi){if(!TEAM.on){Object.assign(me,spot(),{bot:false,cd:0});all=[me];me.a=Math.atan2(M/2-me.y,M/2-me.x);me.p=0}startAt=performance.now();room.presence({ready:false,go:goId===mid?mid:null,gn:null,k:null,n:myNick(),t:myTag,sx:save.sex||'m',h:save.hat,ks:save.klog||'basic',o:save.fit||'basic',m:match,hp:100,x:me.x,y:me.y,a:me.a,tk:[],f:null,mv:null,dk:0,bs:null,bd:null,wt:null,pt:0})}on=true;keys={};touch={};mouse.down=false;$('menu').style.display='none';$('shop').hidden=true;$('prof').hidden=true;$('evp').hidden=true;$('gp').hidden=true;$('rankp').hidden=true;$('passp').hidden=true;$('fp').hidden=true;$('authp').hidden=true;$('charp').hidden=true;headshots=0;tally={shots:0,hits:0,kills:0};$('res').hidden=true;document.body.classList.add('play');applyAim();resetFeel();lastHp=100;flashT=0;setScope(false);last=performance.now();requestAnimationFrame(loop)}
+ zone={x:M/2,y:M/2,r:M*.75};me.a=Math.atan2(M/2-me.y,M/2-me.x);me.p=0;kick=0;duck=false;if(!multi)R=Math.random;FUN.start();TEAM.start(multi?team:save.mode=='team'&&!plain?{}:null);build();R=Math.random;gun();if(multi){if(!TEAM.on){Object.assign(me,spot(),{bot:false,cd:0});all=[me];me.a=Math.atan2(M/2-me.y,M/2-me.x);me.p=0}startAt=performance.now();room.presence({ready:false,go:goId===mid?mid:null,gn:null,k:null,n:myNick(),t:myTag,sx:save.sex||'m',h:save.hat,ks:save.klog||'basic',o:save.fit||'basic',m:match,hp:100,x:me.x,y:me.y,a:me.a,tk:[],f:null,mv:null,dk:0,bs:null,bd:null,wt:null,pt:0})}on=true;if(CHAT)CHAT.reset();keys={};touch={};mouse.down=false;$('menu').style.display='none';$('shop').hidden=true;$('prof').hidden=true;$('evp').hidden=true;$('gp').hidden=true;$('rankp').hidden=true;$('passp').hidden=true;$('fp').hidden=true;$('authp').hidden=true;$('charp').hidden=true;headshots=0;tally={shots:0,hits:0,kills:0};$('res').hidden=true;document.body.classList.add('play');applyAim();resetFeel();lastHp=100;flashT=0;setScope(false);last=performance.now();requestAnimationFrame(loop)}
 // room to stand at (x,y) coming from height z: the step up onto the new floor needs head room as well
 const fits=(x,y,z)=>{if(blocked(x,y,15,z))return false;const f=floorAt(x,y,z);return f<=z||!blocked(x,y,15,f)};
 function move(e,dx,dy){const X=Math.max(15,Math.min(M-15,e.x+dx));if(fits(X,e.y,e.z))e.x=X;const Y=Math.max(15,Math.min(M-15,e.y+dy));if(fits(e.x,Y,e.z))e.y=Y}
@@ -751,7 +751,7 @@ function preview(){
 const shT={};function shopThumb(c,id){if(!T)return'';if(c=='skin')return thumb(id);const sx=save.sex||'m',f=c=='fit'?id:save.fit||'basic',h=c=='hat'?id:save.hat,ok=RIG.ready(f,sx),key=[c,f,h,sx,ok].join();if(shT[key]!==undefined)return shT[key];
  try{thumbChar.on||(thumbChar.on=1);if(!cr_){cr_=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});cr_.setSize(240,264,false)}const sc=new T.Scene(),cm=new T.PerspectiveCamera(30,240/264,1,200);if(c=='hat'){cm.position.set(0,5.4,14.5);cm.lookAt(0,5.1,0)}else{cm.position.set(0,2.4,21);cm.lookAt(0,1.9,0)}
   sc.add(new T.HemisphereLight(0xffffff,0x555570,1));const dl=new T.DirectionalLight(0xffffff,.45);dl.position.set(1,2,2);sc.add(dl);const g=charModel(f,h,undefined,sx);g.rotation.y=.32;sc.add(g);cr_.render(sc,cm);freeBaked(g);return shT[key]=cr_.domElement.toDataURL()}catch(_){return shT[key]=''}}
-let BOARD=null,PROPS=null;
+let BOARD=null,PROPS=null,CHAT=null;
 let save={coin:0,own:['base'],use:'base'};
 try{const v=JSON.parse(localStorage.getItem('deadroad'));if(v&&Number.isFinite(v.coin)&&Array.isArray(v.own))save=v}catch(_){}
 let cloud=null,ready=false,pending=[],writing=false,again=false,myName='',headshots=0;
@@ -834,28 +834,13 @@ const nameOf=(id,v)=>String(v.nick||(names[id]&&names[id].name)||'생존자').sl
 function choices(title,list,key,label,open){const box=el('div',undefined,'group'),row=el('div',undefined,'picks');box.append(el('h2',title),row);
  list.forEach((it,i)=>{const b=el('button'),ok=open(it);label(b,it,ok);b.disabled=!ok;if(save[key]===i)b.className='on';b.onclick=()=>{apply(v=>v[key]=i);profile()};row.append(b)});return box}
 // friends: found by friend code through the lobby connection (works on any host) and, on claude.ai, the player list
-let chatN=Date.now()%1e9,seenChat=new Map(),lastSend=0;
+let chatN=Date.now()%1e9,seenChat=new Map();
 const emoOwned=e=>e[3]===0||save.own.includes('emo:'+e[0]);
 const myName_=()=>(save.nick||(acct||'생존자-'+myCode().slice(0,4))).slice(0,14);
-function chatLine(name,text,emo,mine){const d=el('div',undefined,mine?'me':''),b=el('b',name+' ');d.append(b);if(emo)d.append(el('span',emo[1],'emo'));else d.append(text);
- const log=$('clog');log.append(d);while(log.children.length>6)log.firstChild.remove();setTimeout(()=>d.classList.add('old'),8000);
- if(audio()&&!mute)tone(sfx,'sine',emo?900:700,ac.currentTime,.08,.12,emo?1300:800)}
-function chatSend(text,emo){const now=Date.now();if(now-lastSend<700)return;text=String(text||'').trim().slice(0,60);if(!text&&!emo)return;lastSend=now;
- const e=emo&&EMOS.find(x=>x[0]===emo&&emoOwned(x));if(emo&&!e)return;chatLine(myName_(),text,e,true);
- const r=room||base;if(r)r.presence({ct:[++chatN,text,myName_(),e?e[0]:'']}).catch(()=>{});if(e)pop(e[1])}
-function pop(ch){const d=el('div',ch,'bigemo');document.body.append(d);setTimeout(()=>d.remove(),1600)}
-function chatPoll(){const rooms=new Set([room,base].filter(Boolean));for(const r of rooms)for(const p of r.peers()){if(p.sameTab)continue;const c=p.presence.ct;if(!Array.isArray(c)||!Number.isFinite(c[0])){if(!seenChat.has(p.peer))seenChat.set(p.peer,0);continue}
- const last=seenChat.get(p.peer);seenChat.set(p.peer,c[0]);if(last===undefined||last===c[0])continue;
- const e=EMOS.find(x=>x[0]===c[3]);chatLine(String(c[2]||'생존자').slice(0,14),String(c[1]||'').slice(0,60),e,false);
- const o=others.get(p.peer);if(e&&o)o.emo={ch:e[1],until:performance.now()+2500}}}
-setInterval(chatPoll,300);
-function emoteSprites(){for(const o of all){const v=views&&views.get(o);if(!v)continue;const on_=o.emo&&o.emo.until>performance.now();
+function emoteSprites(){if(CHAT)CHAT.bubbles();for(const o of all){const v=views&&views.get(o);if(!v)continue;const on_=o.emo&&o.emo.until>performance.now();
  if(on_&&v.emoCh!==o.emo.ch){if(v.spr)v.remove(v.spr);const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='100px system-ui';x.textAlign='center';x.textBaseline='middle';const q=GI&&GI.has(o.emo.ch)&&GI.img(o.emo.ch);if(q&&q.complete&&q.naturalWidth)x.drawImage(q,4,4,120,120);else x.fillText(o.emo.ch,64,70);
   v.spr=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));v.spr.scale.set(26,26,1);v.spr.position.set(0,79,0);v.add(v.spr);v.emoCh=o.emo.ch}
  if(!on_&&v.spr){v.remove(v.spr);v.spr=null;v.emoCh=null}}}
-function openChat(){$('cbox').hidden=false;$('epick').hidden=true;keys={};mouse.down=false;if(document.exitPointerLock)document.exitPointerLock();$('cin').focus()}
-function openEmo(){const p=$('epick');if(!p.hidden){p.hidden=true;return}$('cbox').hidden=true;if(document.exitPointerLock)document.exitPointerLock();
- p.replaceChildren(...EMOS.filter(emoOwned).map(e=>{const b=el('button',e[1]);b.title=e[2];b.setAttribute('aria-label',e[2]);b.onclick=()=>{p.hidden=true;b.blur();chatSend('',e[0])};return b}),el('small','더 많은 이모티콘은 상점에서'));p.hidden=false}
 function myCode(){if(!acct&&code)return code;if(!save.fc){const c=Math.random().toString(36).slice(2,8).padEnd(6,'0');apply(v=>{if(!v.fc)v.fc=c})}return save.fc}
 const okCode=c=>typeof c=='string'&&/^[a-z0-9]{4,10}$/.test(c);
 function clean(v){const i=n=>Number.isInteger(n)&&n>=0&&n<100?n:0,t=x=>typeof x=='string'?x.slice(0,20):'';
@@ -1667,10 +1652,6 @@ for(const b of $('chtabs').children)b.onclick=()=>{chTab=b.dataset.c;chSel=null;
 for(const b of $('banners').children)b.onclick=()=>{banner=b.dataset.b;gachaInfo()};
 const cv_=$('chv');cv_.onpointerdown=e=>{dragX=e.clientX;cv_.setPointerCapture(e.pointerId)};cv_.onpointermove=e=>{if(dragX!==null){spin_+=(e.clientX-dragX)*.012;dragX=e.clientX}};cv_.onpointerup=cv_.onpointercancel=()=>dragX=null;
 $('fpx').onclick=()=>$('fp').hidden=true;
-$('cbtn').onclick=e=>{e.target.blur();if($('cbox').hidden)openChat();else $('cbox').hidden=true};press($('ebtn'),openEmo);
-const sendIn=()=>{chatSend($('cin').value);$('cin').value='';$('cbox').hidden=true;$('cin').blur()};$('csend').onclick=sendIn;
-$('cin').onkeydown=e=>{e.stopPropagation();if(e.isComposing)return;if(e.key=='Enter'){e.preventDefault();sendIn()}if(e.key=='Escape'){$('cbox').hidden=true;$('cin').blur()}};
-addEventListener('keydown',e=>{if(!on||e.repeat||e.target===$('cin'))return;if(e.code=='Enter'){e.preventDefault();openChat()}if(e.code=='KeyB')openEmo()});
 $('tg').onclick=trainStart;$('texit').onclick=trainEnd;$('treset').onclick=e=>{e.target.blur();tally={shots:0,hits:0,kills:0};headshots=0;lastHit=''};
 addEventListener('keydown',e=>{if(training&&(e.code=='Backspace'||e.code=='KeyQ'&&e.shiftKey)&&e.target.tagName!='INPUT'){e.preventDefault();trainEnd()}});
 $('home').onclick=()=>{$('res').hidden=true;STAGE.stop();document.body.classList.remove('over')};$('again').onclick=()=>{$('res').hidden=true;start()};
@@ -1681,7 +1662,7 @@ shop();profile();applyAim();login();
 $('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='3.2.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='3.3.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1731,4 +1712,4 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse')tone(sfx,'sine',520,ac.currentTime,.04,.06)});
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
-</script><script src="char/rig.js?v=2.5.0"></script><script src="world.js?v=3.1.1"></script><script src="fun.js?v=3.0.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.2.0"></script><script src="props.js?v=3.2.0"></script><script src="stage.js?v=2.7.0"></script><script src="icons.js?v=2.3.0"></script><script src="invite.js?v=2.7.0"></script><script src="board.js?v=3.1.0"></script></body></html>
+</script><script src="char/rig.js?v=2.5.0"></script><script src="world.js?v=3.1.1"></script><script src="fun.js?v=3.3.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.2.0"></script><script src="props.js?v=3.2.0"></script><script src="stage.js?v=2.7.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.3.0"></script><script src="invite.js?v=2.7.0"></script><script src="board.js?v=3.1.0"></script></body></html>
