@@ -160,6 +160,7 @@ body.touch.play #joy:not([hidden]){display:block}
 #upn{font-size:64px;color:var(--tier);animation:slam .5s 1.1s both}
 #upc i{position:absolute;top:-20px;width:8px;height:14px;animation:fall linear infinite both}
 @keyframes rise{from{transform:scale(0) rotate(-540deg)}}
+@media(max-height:520px){#up{gap:0}#up p{font-size:30px;margin:4px 0}#up .shield{width:130px;height:130px}}
 @media(prefers-reduced-motion:reduce){#up *{animation:none!important}#upc{display:none}}
 html,body{height:100vh;height:100dvh}
 canvas#c{position:fixed;inset:0}
@@ -381,7 +382,7 @@ body.play #guns button{border:0;border-bottom:3px solid #0000;background:#0b0e14
 <header id="top"><div id="brand"><h1 id="t">데드로드</h1><p id="d">마지막 한 명이 되세요</p></div>
 <div id="tools"><button id="so2" class="chip" aria-label="코인 상점"><svg><use href="#i-coin"/></svg><b class="num" id="coin">0</b></button><button id="ev" class="chip"><svg><use href="#i-cal"/></svg><span>출석</span></button><button id="au" class="chip"><svg><use href="#i-user"/></svg><span id="aun">로그인</span></button><button id="hb" class="chip ico" aria-label="조작법" title="조작법"><svg><use href="#i-help"/></svg></button><button id="snd" class="chip ico"><svg><use href="#i-snd"/></svg></button><button id="fs" class="chip ico" aria-label="전체 화면" title="전체 화면"><svg><use href="#i-full"/></svg></button></div></header>
 <section id="me_" aria-label="내 정보"><button id="pf">프로필</button>
-<nav id="nav"><button id="ch"><svg><use href="#i-char"/></svg>내 캐릭터</button><button id="so"><svg><use href="#i-shop"/></svg>상점</button><button id="gc"><svg><use href="#i-gift"/></svg>랜덤 뽑기</button><button id="rp"><svg><use href="#i-pass"/></svg>로얄패스</button><button id="rk"><svg><use href="#i-rank"/></svg>랭크</button><button id="sc2"><svg><use href="#i-frnd"/></svg>친구</button></nav>
+<nav id="nav"><button id="ch"><svg><use href="#i-char"/></svg>내 캐릭터</button><button id="so"><svg><use href="#i-shop"/></svg>상점</button><button id="gc"><svg><use href="#i-gift"/></svg>랜덤 뽑기</button><button id="rp"><svg><use href="#i-pass"/></svg>로얄패스</button><button id="rk"><svg><use href="#i-rank"/></svg>순위표</button><button id="sc2"><svg><use href="#i-frnd"/></svg>친구</button></nav>
 <button id="dq" aria-label="오늘의 퀘스트"></button></section>
 <div id="stage" aria-label="내 캐릭터. 끌어서 돌리기"><small>끌어서 돌려 보기</small></div>
 <section id="play_" aria-label="게임 시작"><div class="tape"></div><h2>전장 선택</h2><div id="maps"></div>
@@ -407,14 +408,14 @@ body.play #guns button{border:0;border-bottom:3px solid #0000;background:#0b0e14
 <div class="pop" id="authp" hidden><h1>로그인</h1><p id="awho"></p><div id="aform"><input id="aid" maxlength="16" placeholder="아이디" aria-label="아이디" autocomplete="username"><input id="apw" type="password" maxlength="40" placeholder="비밀번호 (6자 이상)" aria-label="비밀번호" autocomplete="current-password"><button id="ain">로그인</button><button id="ajoin">회원가입</button></div><button id="aout">로그아웃</button><p id="amsg"></p><p><small>계정과 기록은 이 브라우저에만 저장돼요. 비밀번호를 잊으면 찾을 수 없어요.<br>다른 사이트에서 쓰는 비밀번호는 넣지 마세요.</small></p><button id="ax">닫기</button></div>
 <div class="pop" id="fp" hidden><div id="fpbody"></div><button id="fpdel">친구 삭제</button><button id="fpx">닫기</button></div>
 <div class="pop" id="passp" hidden><h1>로얄패스 · 시즌 1</h1><div id="ptabs"><button data-p="pass">패스</button><button data-p="quest">퀘스트</button></div><div id="pbox"></div><button id="qx">닫기</button></div>
-<div class="pop scr" id="rankp" hidden><header class="sctop"><button id="kx" aria-label="닫기">←</button><h1>랭크</h1></header><div id="rbody"></div></div>
+<div class="pop scr" id="rankp" hidden><header class="sctop"><button id="kx" aria-label="닫기">←</button><h1>순위표</h1><nav id="rtabs"><button data-v="board">순위표</button><button data-v="rank">내 등급</button></nav></header><div id="lbody"><div id="lme"></div><div id="lmain"><div id="lbar"></div><div id="llist"></div><div id="lpin"></div></div></div><div id="rbody" hidden></div></div>
 <div class="pop" id="evp" hidden><h1>출석 이벤트</h1><p>하루에 한 번, 7일마다 다시 시작해요. 빠진 날이 있어도 이어집니다.</p><div id="days"></div><button id="claim"></button><button id="ex">닫기</button></div>
 <div id="gp" hidden><header id="gtop"><button id="gx" aria-label="뽑기 닫기">←</button><h1>보급 상자 뽑기</h1><b class="cn"><svg><use href="#i-coin"/></svg><span class="num" id="gcoin">0</span></b></header>
 <nav id="banners" aria-label="상자 종류"><button data-b="all"><b>전체 보급 상자</b><small>옷, 모자, 총 스킨까지 모두</small></button><button data-b="skin"><b>총 스킨 상자</b><small>총 스킨만 들어 있음</small></button></nav>
 <section id="gstage"><canvas id="gcv" aria-hidden="true"></canvas><div id="got" aria-live="polite"></div><small id="ghint"></small></section>
 <aside id="gside"><h2>전설 보상</h2><div id="gshow"></div><h2>등급별 확률</h2><div id="odds"></div><p id="gnote"></p></aside>
 <footer id="gfoot"><div id="gpity"><small id="pity"></small><div class="meter"><i id="pbar"></i></div></div><button id="draw"></button><button id="draw10"></button></footer><div id="flash"></div><div id="confetti"></div></div>
-<div id="res" hidden><div id="rwipe" aria-hidden="true"><i></i><i></i><i></i></div><div id="mvpc" aria-live="polite"><small id="mvt"></small><b class="num">MVP</b><div class="num" id="mvn"></div><div id="mvs"></div><p>화면을 누르면 넘어가요</p></div><div id="rtop"><div class="num" id="rt"></div><div class="num" id="rr"></div></div><div id="rtab"></div><div id="rbot"><p id="rd"></p><div id="rst"></div><div class="num" id="rg"></div><div class="row"><button id="again">다시 하기</button><button id="home">메뉴로</button></div></div></div>
+<div id="res" hidden><div id="rwipe" aria-hidden="true"><i></i><i></i><i></i></div><div id="mvpc" aria-live="polite"><small id="mvt"></small><b class="num">MVP</b><div class="num" id="mvn"></div><div id="mvs"></div><p>화면을 누르면 넘어가요</p></div><div id="rtop"><div class="num" id="rt"></div><div class="num" id="rr"></div></div><div id="rtab"></div><div id="rbot"><p id="rd"></p><div id="rst"></div><div class="num" id="rg"></div><div id="rlb"></div><div class="row"><button id="again">다시 하기</button><button id="home">메뉴로</button></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const c=document.getElementById('c'),$=id=>document.getElementById(id);
@@ -741,6 +742,7 @@ function preview(){
 const shT={};function shopThumb(c,id){if(!T)return'';if(c=='skin')return thumb(id);const sx=save.sex||'m',f=c=='fit'?id:save.fit||'basic',h=c=='hat'?id:save.hat,ok=RIG.ready(f,sx),key=[c,f,h,sx,ok].join();if(shT[key]!==undefined)return shT[key];
  try{thumbChar.on||(thumbChar.on=1);if(!cr_){cr_=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});cr_.setSize(240,264,false)}const sc=new T.Scene(),cm=new T.PerspectiveCamera(30,240/264,1,200);if(c=='hat'){cm.position.set(0,5.4,14.5);cm.lookAt(0,5.1,0)}else{cm.position.set(0,2.4,21);cm.lookAt(0,1.9,0)}
   sc.add(new T.HemisphereLight(0xffffff,0x555570,1));const dl=new T.DirectionalLight(0xffffff,.45);dl.position.set(1,2,2);sc.add(dl);const g=charModel(f,h,undefined,sx);g.rotation.y=.32;sc.add(g);cr_.render(sc,cm);freeBaked(g);return shT[key]=cr_.domElement.toDataURL()}catch(_){return shT[key]=''}}
+let BOARD=null;
 let save={coin:0,own:['base'],use:'base'};
 try{const v=JSON.parse(localStorage.getItem('deadroad'));if(v&&Number.isFinite(v.coin)&&Array.isArray(v.own))save=v}catch(_){}
 let cloud=null,ready=false,pending=[],writing=false,again=false,myName='',headshots=0;
@@ -861,7 +863,7 @@ function beat(){if(!base)return;base.presence({fc:myCode(),card:myCard()}).catch
  const sig=JSON.stringify([Object.keys(d.out),[...d.online],save.friends]);if(sig!==fsig){fsig=sig;if(!$('prof').hidden&&tab=='friends')profile()}}
 function addFriend(c){if(!okCode(c)||c==myCode()||save.friends.includes(c))return;const v=directory().out[c];apply(x=>{x.friends=[...x.friends,c];if(v)x.fcards={...x.fcards,[c]:v}});click(true);profile()}
 function removeFriend(c){apply(x=>x.friends=x.friends.filter(f=>f!==c));$('fp').hidden=true;profile()}
-function viewFriend(c){const d=directory(),v=d.out[c]||(save.fcards[c]&&clean(save.fcards[c]));if(!v)return;
+function viewFriend(c){const d=directory(),v=d.out[c]||(BOARD&&BOARD.card(c))||(save.fcards[c]&&clean(save.fcards[c]));if(!v)return;
  const name=v.nick||'생존자-'+c.slice(0,4),grid=el('div',undefined,'stats'),out=[card(v,name),el('p',`${d.online.has(c)?'🟢 접속 중':'⚪ 오프라인 (마지막으로 본 기록)'} · 코드 ${c}`)];
  if(T)try{const u=thumbChar(v);if(u){const m=el('img',undefined,'fchar');m.src=u;m.alt='';out.push(m)}}catch(_){}
  for(const[k,x]of[['랭크',RANKS[rankOf(v.lv)][0]],['판 수',v.games],['우승',v.wins],['승률',v.games?Math.round(v.wins/v.games*100)+'%':'-'],['최고 순위',v.best?v.best+'등':'-'],['처치',v.kills],['헤드샷',v.hs],['총 스킨',skin(v.use).n],['옷',pick_(FITS,v.fit)[1]]]){const e=el('div');e.append(el('b',x),k);grid.append(e)}
@@ -1264,7 +1266,7 @@ function result(t,d){const star=TEAM.on&&t!='상대 없음'&&TEAM.mvp?TEAM.mvp()
  const run=none?'':FUN.over(win,rank);
  $('rd').textContent=none?d:tdm?`${TEAM.NM[TEAM.team]} · 5대5 데스매치${multi?'':' · '+diff().n}${mine?' · MVP 보너스 +50 코인':''}`:`${total}명 중 ${rank}등`+(win?'. 마지막까지 살아남았습니다.':'')+(multi?'':(run?' · 능력 모드':' · 일반 모드')+' · '+diff().n)+(run?` · 레벨 ${run.lv} ${run.perks}`:'');
  $('again').hidden=multi;
- const gain=none?0:tdm?30+kills*5+(win?70:0)+(mine?50:0):10+Math.max(0,total-rank)*5+(win?100:0);if(!none){const hs=headshots;apply(v=>{v.coin+=gain;v.games++;v.hs+=hs;v.shots+=tally.shots;v.hits+=tally.hits;v.kills+=kills;if(win)v.wins++;if(mine)v.mvp++;if(!tdm)v.best=v.best?Math.min(v.best,rank):rank})}if(!none)progress({games:1,wins:win?1:0,kills,hs:headshots,hits:tally.hits,top5:(tdm?win:rank<=5)?1:0,nades:tally.n||0},win);shop();profile();
+ const gain=none?0:tdm?30+kills*5+(win?70:0)+(mine?50:0):10+Math.max(0,total-rank)*5+(win?100:0);if(!none){const hs=headshots;apply(v=>{v.coin+=gain;v.games++;v.hs+=hs;v.shots+=tally.shots;v.hits+=tally.hits;v.kills+=kills;if(win)v.wins++;if(mine)v.mvp++;if(!tdm)v.best=v.best?Math.min(v.best,rank):rank})}if(!none)progress({games:1,wins:win?1:0,kills,hs:headshots,hits:tally.hits,top5:(tdm?win:rank<=5)?1:0,nades:tally.n||0},win);$('rlb').textContent=!none&&BOARD?BOARD.score({rank,total,win,kills,team:tdm,mvp:mine,multi}):'';shop();profile();
  const tab=tdm?TEAM.table():[],my=tab.find(r=>r.me);$('rtab').replaceChildren(...(tdm?[0,1].map(k=>{const b=el('div',undefined,'side s'+k);b.append(el('b',TEAM.NM[k]));tab.filter(r=>r.team==k).forEach(r=>{const e=el('div',undefined,r.me?'me':'');e.append(el('span',r.name),...(star&&r.tag===star.tag?[el('em','MVP')]:[]),el('i',`${r.k} / ${r.d}`));b.append(e)});return b}):[]));
  $('rst').replaceChildren(...(none?[]:[['처치',kills],...(tdm?[['데스',my?my.d:0]]:[]),['헤드샷',headshots],['명중률',tally.shots?Math.min(100,Math.round(tally.hits/tally.shots*100))+'%':'-']]).map(([k,v])=>{const e=el('div');e.append(el('b',v),el('small',k));return e}));
  const reveal=()=>{box.classList.remove('mvp');
@@ -1551,27 +1553,30 @@ let base=null,joining=false;
 /*p2p-start*/
 const loadPeer=()=>window.Peer?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js';e.onload=ok;e.onerror=no;document.head.appendChild(e)});
 function p2pRoom(name){
- const hostId='deadroad-v1-'+name,me_=Math.random().toString(36).slice(2,10),mine={},others_=new Map(),seqs=new Map(),conns=new Set();let seq=0,peer=null,up=null,closed=false,queued=false,timer=0;
- const send=(c,m)=>{if(c&&c.open)c.send(m)},all_=(m,not)=>conns.forEach(c=>{if(c!==not)send(c,m)});
+ const hostId='deadroad-v1-'+name,me_=Math.random().toString(36).slice(2,10),mine={},others_=new Map(),seqs=new Map(),conns=new Set();let seq=0,peer=null,up=null,closed=false,queued=false,timer=0,miss=0,hb=false;
+ const send=(c,m)=>{if(c&&c.open)c.send(m)},lb=name==='public'?()=>BOARD:()=>null,greet=c=>{const l=lb()?lb().hello():[];for(let i=0;i<l.length;i+=20)send(c,{lb:l.slice(i,i+20)})},all_=(m,not)=>conns.forEach(c=>{if(c!==not)send(c,m)});
  const good=d=>d&&typeof d.id=='string'&&d.id!==me_;
  // messages can arrive out of order: an older state never replaces a newer one
  const take=d=>{if(d.gone){others_.delete(d.id);return true}if(!d.p||typeof d.p!='object'||d.s<seqs.get(d.id))return false;if(Number.isFinite(d.s))seqs.set(d.id,d.s);others_.set(d.id,d.p);return true};
  function retry(){if(closed||timer)return;others_.clear();conns.clear();up=null;if(peer)peer.destroy();timer=setTimeout(()=>{timer=0;host()},800+Math.random()*1500)}
  function host(){if(closed)return;const p=peer=new Peer(hostId);
-  p.on('connection',c=>{conns.add(c);c.on('open',()=>{send(c,{id:me_,p:mine,s:seq});others_.forEach((v,id)=>send(c,{id,p:v,s:seqs.get(id)}))});
-   c.on('data',d=>{if(!good(d))return;c.pid=d.id;if(take(d))all_(d,c)});
+  p.on('connection',c=>{conns.add(c);c.on('open',()=>{send(c,{id:me_,p:mine,s:seq});others_.forEach((v,id)=>send(c,{id,p:v,s:seqs.get(id)}));greet(c)});
+   c.on('data',d=>{if(d&&d.lb){const f=lb()?lb().take(d.lb):[];if(f.length)all_({lb:f},c);return}if(!good(d))return;c.pid=d.id;if(take(d))all_(d,c)});
    c.on('close',()=>{conns.delete(c);if(c.pid&&![...conns].some(x=>x.pid===c.pid)){others_.delete(c.pid);all_({id:c.pid,gone:true})}})});
   p.on('error',e=>{if(p!==peer)return;if(e.type=='unavailable-id'){p.destroy();guest()}else if(!p.open){if([...conns].some(c=>c.open))setTimeout(()=>{if(p===peer&&!p.destroyed&&p.disconnected)p.reconnect()},3000);else retry()}});
   p.on('disconnected',()=>{if(p===peer&&!p.destroyed)p.reconnect()})}
  function guest(){if(closed)return;const p=peer=new Peer();
-  p.on('open',()=>{const c=up=p.connect(hostId,{serialization:'json'});setTimeout(()=>{if(p===peer&&!c.open)retry()},12000);c.on('open',()=>send(c,{id:me_,p:mine,s:seq}));c.on('data',d=>{if(good(d))take(d)});c.on('close',()=>{if(p===peer)retry()})});
+  p.on('open',()=>{const c=up=p.connect(hostId,{serialization:'json'});setTimeout(()=>{if(p===peer&&!c.open)retry()},12000);c.on('open',()=>{send(c,{id:me_,p:mine,s:seq});greet(c)});c.on('data',d=>{miss=0;if(d&&d.hb)hb=true;else if(d&&d.lb){if(lb())lb().take(d.lb)}else if(good(d))take(d)});c.on('close',()=>{if(p===peer)retry()})});
   p.on('error',()=>{if(p===peer&&!(up&&up.open))retry()})}
  const flush=()=>{queued=false;const m={id:me_,p:mine,s:++seq};if(up)send(up,m);else all_(m)};
  host();
+ // lobby only: a host whose browser died never says goodbye, so guests look for a new one after four missed beats
+ const beat_=name==='public'?setInterval(()=>{if(!up){all_({hb:1});return}if(on||!up.open||!hb){miss=0;return}if(++miss>=4){miss=0;hb=false;retry()}},4000):0;
  addEventListener('pagehide',()=>{if(peer)peer.destroy()});
  return{peers:()=>[{peer:me_,sameTab:true,presence:mine},...[...others_].map(([id,p])=>({peer:id,sameTab:false,presence:p}))],
   presence(patch){Object.assign(mine,patch);if(!queued){queued=true;setTimeout(flush,40)}return Promise.resolve()},
-  onPeers(){},leave(){closed=true;clearTimeout(timer);if(peer)peer.destroy()},join:n=>Promise.resolve(p2pRoom(n))}}
+  share(l){const m={lb:l};if(up)send(up,m);else all_(m)},
+  onPeers(){},leave(){closed=true;clearTimeout(timer);clearInterval(beat_);if(peer)peer.destroy()},join:n=>Promise.resolve(p2pRoom(n))}}
 /*p2p-end*/
 const say=t=>$('ms').textContent=t;
 function idle(){$('mb').textContent='빠른 매칭';$('rb').textContent='입장';$('mb').disabled=$('rb').disabled=$('mk').disabled=!base;$('b').disabled=!T;$('lob').hidden=true}
@@ -1627,7 +1632,7 @@ for(const b of $('cats').children)b.onclick=()=>{cat=b.dataset.c;sel=null;shop()
 const openG=()=>{$('got').replaceChildren();$('got').className='';$('ghint').textContent='';$('confetti').innerHTML='';gachaInfo();$('gp').hidden=false;crate.show()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('gp').hidden&&!rolling)$('gp').hidden=true});
 $('gc').onclick=openG;document.querySelector('[data-c="gacha"]').onclick=openG;$('draw').onclick=()=>gachaPull(1);$('draw10').onclick=()=>gachaPull(10);$('gstage').onclick=()=>{if(rolling)skip=true;else if($('got').children.length){$('got').replaceChildren();$('got').className='';$('confetti').innerHTML='';crate.go('idle')}};$('gx').onclick=()=>$('gp').hidden=true;
 $('ev').onclick=()=>{attend();$('evp').hidden=false};$('claim').onclick=claim;$('ex').onclick=()=>$('evp').hidden=true;
-$('rk').onclick=()=>{ranks();$('rankp').hidden=false};$('kx').onclick=()=>$('rankp').hidden=true;addEventListener('keydown',e=>{if(e.key!='Escape'||on)return;const o=['fp','charp','rankp','prof'].find(i=>!$(i).hidden);if(o)$(o).hidden=true});
+$('rk').onclick=()=>{BOARD?BOARD.open():ranks();$('rankp').hidden=false};$('kx').onclick=()=>$('rankp').hidden=true;addEventListener('keydown',e=>{if(e.key!='Escape'||on)return;const o=['fp','charp','rankp','prof'].find(i=>!$(i).hidden);if(o)$(o).hidden=true});
 $('sc2').onclick=()=>{tab='friends';profile();$('nick').value=save.nick;$('prof').hidden=false;profChar()};
 $('rp').onclick=()=>{passUI();$('passp').hidden=false};$('qx').onclick=()=>$('passp').hidden=true;for(const b of $('ptabs').children)b.onclick=()=>{ptab=b.dataset.p;passUI()};
 const hx=c=>'#'+c.toString(16).padStart(6,'0'),SCENE=['<path d="M96 60V8h4v52M70 12h50v3H70zM78 14v12h2V14M10 60V38h22v22M36 60V30h16v30M116 60V42h26v18"/>','<path d="M20 60l12-34 12 34zM40 60l9-24 9 24zM100 60l14-38 14 38zM66 60V44h26v16"/>','<path d="M50 60l36-42 36 42zM22 60V34h5v10h5v-6h4v10h-9v12z"/>','<path d="M12 60V20h20v40M40 60V32h16v28M92 60V12h22v48M122 60V28h18v32"/><path fill="#ff3ea5" d="M62 24h24v10H62z"/><path fill="#2ff3e0" d="M96 20h14v3H96zM16 26h12v3H16z"/>'];
@@ -1665,7 +1670,7 @@ shop();profile();applyAim();login();
 $('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='3.0.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='3.1.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1715,4 +1720,4 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse')tone(sfx,'sine',520,ac.currentTime,.04,.06)});
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
-</script><script src="char/rig.js?v=2.5.0"></script><script src="world.js?v=3.0.0"></script><script src="fun.js?v=3.0.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.0.0"></script><script src="stage.js?v=2.7.0"></script><script src="icons.js?v=2.3.0"></script><script src="invite.js?v=2.7.0"></script></body></html>
+</script><script src="char/rig.js?v=2.5.0"></script><script src="world.js?v=3.0.0"></script><script src="fun.js?v=3.0.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.0.0"></script><script src="stage.js?v=2.7.0"></script><script src="icons.js?v=2.3.0"></script><script src="invite.js?v=2.7.0"></script><script src="board.js?v=3.1.0"></script></body></html>

@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-3.0.0_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-3.1.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -75,6 +75,12 @@
 - **혼자서도, 친구와도** 할 수 있습니다. 방에서는 방장이 팀전을 고르고, 원하는 팀으로 옮길 수 있습니다. 빈자리는 봇이 채웁니다.
 - **MVP:** 이긴 팀에서 가장 많이 처치한 사람이 무대에 먼저 나옵니다. 내가 뽑히면 50코인을 더 받고, 프로필에 횟수가 쌓입니다.
 - 같은 팀은 서로 피해를 주지 않습니다. 머리 위 화살표가 우리 팀 표시입니다.
+
+## 순위표
+
+- **이번 주**와 **전체 기간** 순위를 점수, 우승, 처치, 레벨로 봅니다. 친구만 따로 볼 수도 있습니다. 이번 주 순위는 월요일 0시(한국 시간)에 새로 시작합니다.
+- **점수:** 처치 1명에 10점, 등수가 높거나 우승하면 추가 점수를 받습니다. 보통은 1.5배, 어려움과 친구 대전은 2배입니다.
+- 중앙 서버 없이, 접속한 사람끼리 기록을 주고받아 채워집니다. 오프라인인 사람의 기록도 남습니다.
 
 ## 혼자 하기: 봇 19명과 생존전
 
@@ -174,6 +180,7 @@ gfx.js          총 모델, 빛 번짐과 색 보정, 바닥 장식
 team.js         5대5 팀전: 진영, 부활, 점수, 방에서 봇 동기화
 stage.js        승리·패배 무대
 invite.js       친구를 방으로 초대하기
+board.js        서버 없이 기록을 주고받는 순위표
 icons.js        직접 그린 아이콘과 이모티콘
 char/rig.js     캐릭터 조립, 만화풍 셰이더, 실시간 애니메이션
 char/geo.bin    캐릭터 형상 (원거리용 간소화 모델 포함)
