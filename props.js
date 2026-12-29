@@ -2,7 +2,7 @@
    Every model is built once and shared, so fifty pickups cost little. */
 PROPS=(()=>{
  if(!T||!GFX.matte)return null;
- const {metal,matte}=GFX,V3=(x,y,z)=>new T.Vector3(x,y,z),lit=c=>new T.MeshBasicMaterial({color:c}),proto={},COL={g:0xffb52e,f:0x43e6ff,h:0xff5a66};
+ const {metal,matte,cloth}=GFX,V3=(x,y,z)=>new T.Vector3(x,y,z),lit=c=>new T.MeshBasicMaterial({color:c}),proto={},COL={g:0xffb52e,f:0x43e6ff,h:0xff5a66};
  let M_=null;const mats_=()=>M_||(M_={olive:matte(0x6b8240),dark:matte(0x46562a),steel:metal(0xc3ccd6),gun:metal(0x565d68),black:matte(0x23272e),yel:matte(0xffc62e),blue:matte(0x3b8fd6),body:metal(0x8794a5),white:matte(0xf7f9fc),grey:matte(0xaab4c0),red:matte(0xe8354a),glow:lit(0xbdf6ff),spark:lit(0xffe08a)});
  function merge(src){const out=new T.Group();src.updateMatrixWorld(true);const by=new Map(),n=new T.Matrix3(),p=V3(0,0,0);src.traverse(m=>{if(m.isMesh){if(!by.has(m.material))by.set(m.material,[]);by.get(m.material).push(m)}});
   for(const[mt,l]of by){const P=[],N=[];for(const m of l){const g=m.geometry,a=g.attributes.position,b=g.attributes.normal,ix=g.index;n.getNormalMatrix(m.matrixWorld);for(let i=0,c=ix?ix.count:a.count;i<c;i++){const j=ix?ix.getX(i):i;p.fromBufferAttribute(a,j).applyMatrix4(m.matrixWorld);P.push(p.x,p.y,p.z);p.fromBufferAttribute(b,j).applyMatrix3(n).normalize();N.push(p.x,p.y,p.z)}}
@@ -46,7 +46,7 @@ PROPS=(()=>{
  let H=null,kind=null,t0=0,out=0,last=null;
  function hand(dt){const u=views.gun,h=on&&me.hp>0&&!scope;if(aim){if(kind!==aim||out){kind=aim;t0=0;out=0;swap(true)}last=aim}else if(kind&&!out){out=me.cd>.35&&last?.0001:9}
   if(!kind||!h||out>.26){if(H)H.visible=false;if(kind&&(!h||out>.26)){kind=null;out=0;raise=Math.max(raise,.7)}return}
-  t0+=dt;if(out)out+=dt;if(!H||H.parent!==cam)swap(!(t0>.32||out));if(t0>.32&&H.userData.pin&&!out){swap(false);beep(1900,0,.05,.25);beep(1300,.05,.06,.2)}
+  t0+=dt;if(out)out+=dt;if(!H||H.parent!==cam)swap(!(t0>.32||out));if(t0>.32&&H.userData.pin&&!out){swap(false);if(!uiSound('pin')){beep(1900,0,.05,.25);beep(1300,.05,.06,.2)}}
   const a=Math.min(1,t0/.2),e=1-(1-a)*(1-a),f=out?out/.26:0,s=Math.sin(performance.now()/620)*.12;H.visible=true;u.g.visible=false;
   H.position.set(6.2-f*3,-6.2-(1-e)*9+Math.sin(f*Math.PI)*4-f*f*15+s,-15-f*6);H.rotation.set(.12+Math.sin(Math.min(1,f*2.2)*Math.PI)*.3-f*.55,-.3,-.12-(t0>.32&&!out?Math.max(0,.45-t0)*.8:0));H.userData.n.visible=f<.45}
  function swap(pin){if(H&&H.parent)H.parent.remove(H);H=new T.Group();H.userData.pin=pin;const n=H.userData.n=new T.Group(),m=get(kind||'g',pin);m.scale.setScalar(.3);m.rotation.y=-.9;m.position.y=-1.3;n.add(m);H.add(n);
@@ -61,7 +61,7 @@ PROPS=(()=>{
   else{glow.put(x,y+16,z,0,0,0,560,90,.16,0xffffff,1);glow.put(x,y+16,z,0,0,0,300,520,.42,0x9fe8ff,.5);for(let i=0;i<30;i++){const a=Math.random()*6.283,b=Math.random()*1.5,v=260+Math.random()*340;glow.put(x,y+8,z,Math.cos(a)*Math.cos(b)*v,Math.sin(b)*v,Math.sin(a)*Math.cos(b)*v,9,1,.35+Math.random()*.45,i%3?0xffffff:0x8fe9ff,1,200,1.6)}
    for(let i=0;i<14;i++){const a=i/14*6.283;smoke.put(x,n.z+4,z,Math.cos(a)*230,8,Math.sin(a)*230,20,66,.8,0xf2f8ff,.42,0,3.6)}}}
  function got(i){const c=COL[i.k],x=me.x,y=me.z,z=me.y;for(let k=0;k<16;k++){const a=k/16*6.283;glow.put(x+Math.cos(a)*20,y+6,z+Math.sin(a)*20,-Math.cos(a)*8,70+Math.random()*50,-Math.sin(a)*8,7,1,.55,c,.95)}
-  if(i.k=='h'){beep(620,0,.09,.3);beep(930,.09,.16,.3)}else{beep(430,0,.05,.3);beep(780,.05,.07,.28)}
+  if(i.k=='h'){if(!uiSound('heal')){beep(620,0,.09,.3);beep(930,.09,.16,.3)}else uiSound('level',{v:.28,d:.08})}else if(!uiSound('case',{v:.45,rate:1.2})){beep(430,0,.05,.3);beep(780,.05,.07,.28)}
   const b=E_({g:'ng',f:'nf',h:'hp'}[i.k]);if(b){b.classList.remove('gain');void b.offsetWidth;b.classList.add('gain')}}
  const E_=id=>document.getElementById(id),pics={};
  function icon(k){if(pics[k]!==undefined)return pics[k];try{if(!tr_){tr_=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})}

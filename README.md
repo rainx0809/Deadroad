@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-3.8.0_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-3.9.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -185,6 +185,8 @@ index.html      화면, 맵, 전투, 멀티플레이, 상점
 fun.js          혼자 하기 규칙: 능력, 봇 병과, 보스, 보급품, 이벤트
 world.js        맵 4개의 지형과 구조물, 봇 길 찾기
 gfx.js          총 모델, 빛 번짐과 색 보정, 햇살
+sound.js        효과음, 장전 소리, 발소리, 주변 소리, 배경음악
+snd/            실제로 녹음한 소리와 음악 파일
 pbr.js          맵 재질과 조명: 표면 질감, 물웅덩이·얼음 반사, 안개, 풀과 돌
 lobby.js        메뉴 배경과 캐릭터 무대
 intro.js        경기 시작 인트로
@@ -214,6 +216,14 @@ docs/           README 이미지
 ## 도움받은 것
 
 캐릭터의 바탕은 CC0로 공개된 VRoid 샘플 모델([vrm-samples](https://github.com/madjin/vrm-samples))입니다. 옷, 소품, 애니메이션은 이 게임에 맞게 새로 만들었습니다.
+
+### 소리 출처
+
+원본을 잘라 다듬고 음량을 맞춰서 썼습니다.
+
+- **총소리와 장전 소리:** The Free Firearm Sound Library(Ben Jaszczak 외), CC0
+- **폭발, 로켓, 모래 발소리, 바람, 배경음악:** [OpenGameArt](https://opengameart.org)의 CC0 작품
+- **발소리, 탄피, 목소리, 버튼, 도시·공사장·밤 소리, 승패 음악:** ["Oculus Audio Pack 01"](https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/) by Oculus VR, LLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), 편집함
 
 <div align="center">
 <br>

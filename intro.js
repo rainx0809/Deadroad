@@ -20,7 +20,7 @@ body.mintro .hud{visibility:hidden}body.mintro #cbtn,body.mintro #ebtn,body.mint
  function start(){stop();if(training||!me||!scene)return;t=0;clearTimeout(tm);
   tag.textContent=TEAM.on?'팀전 5:5':FUN.on?'능력 모드':'일반 모드';nm.textContent=TH.n;goal.textContent=TEAM.on?'20킬을 먼저 채운 팀이 이깁니다':multi?'마지막 한 명이 되세요':`${all.length}명 중 마지막 한 명이 되세요`;box.className='';box.hidden=false;document.body.classList.add('mintro');
   ch=charModel(save.fit||'basic',save.hat,me.w||'p');ch.scale.setScalar(1/.34);scene.add(ch);
-  if(audio()&&!mute){const n=ac.currentTime;tone(sfx,'sine',70,n,.9,.35,38);tone(sfx,'triangle',196,n+.12,.5,.12);tone(sfx,'triangle',294,n+.3,.6,.12)}}
+  if(audio()&&!mute&&SND&&SND.ok){SND.play('boomf',{v:.55,rate:1.15});SND.ui('whoosh',{d:.05});SND.ui('snare',{d:.1,v:.4})}else if(audio()&&!mute){const n=ac.currentTime;tone(sfx,'sine',70,n,.9,.35,38);tone(sfx,'triangle',196,n+.12,.5,.12);tone(sfx,'triangle',294,n+.3,.6,.12)}}
  function done(){if(t<0)return;t=-1;clear();document.body.classList.remove('mintro');box.classList.add('out');tm=setTimeout(()=>box.hidden=true,380)}
  function stop(){t=-1;clear();clearTimeout(tm);box.hidden=true;document.body.classList.remove('mintro')}
  // called after the normal camera has been placed; moves it while the flight lasts

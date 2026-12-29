@@ -33,7 +33,8 @@ body.touch #stabs [data-t=keys]{display:none}
  function choice(s,k,n,d,l,get=()=>v[k],set=q=>{v[k]=q;store();use(k)}){const r=row(s,n,d),g=el('div',undefined,'seg');for(const[q,t]of l){const b=el('button',t);b.type='button';b.dataset.s=k+':'+q;b.onclick=()=>{set(q);draw_();if(on)click()};g.append(b);draws.push(()=>{const y=get()===q;b.className=y?'on':'';b.setAttribute('aria-pressed',y)})}g.setAttribute('role','group');g.setAttribute('aria-label',n);r.append(g)}
  const ONOFF=[[1,'켜기'],[0,'끄기']];
  choice('sound','mute','모든 소리','',ONOFF,()=>mute?0:1,q=>{if(!!q===mute)E('snd').onclick()});
- slider('sound','bgm','배경음악','로비에서 나오는 음악');slider('sound','sfx','효과음','총소리, 발소리, 버튼 소리');slider('sound','voice','다른 사람 목소리','아이폰은 기기의 음량 버튼으로 조절해 주세요');
+ slider('sound','bgm','배경음악','로비와 경기 막판에 나오는 음악');slider('sound','sfx','효과음','총소리, 발소리, 버튼 소리');slider('sound','voice','다른 사람 목소리','아이폰은 기기의 음량 버튼으로 조절해 주세요');
+ {const p=el('p');p.style.cssText='margin:14px 0 0;font-size:12px;line-height:1.6;color:#8d97a8;text-align:left';p.innerHTML='소리 출처: The Free Firearm Sound Library (CC0), OpenGameArt (CC0), <a href="https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/" target="_blank" rel="noopener" style="color:inherit">Oculus Audio Pack 01</a> by Oculus VR, LLC (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, 편집함)';secs.sound.append(p)}
  slider('ctl','look','시점 속도','화면을 돌리는 빠르기');slider('ctl','zoom','조준할 때 시점 속도','조준 중에만 적용돼요');choice('ctl','flip','위아래 반대로','',ONOFF);
  choice('view','gfx','화질','자동은 끊기면 스스로 낮춰요',[['auto','자동'],['low','낮음'],['mid','보통'],['high','높음']]);slider('view','fov','시야각','클수록 넓게 보여요','°');choice('view','shake','화면 흔들림','폭발하거나 맞았을 때',ONOFF);choice('view','fps','초당 화면 수 표시','',ONOFF);
  if(E('vset'))secs.voice.append(E('vset'));if(E('kset'))secs.keys.append(E('kset'));

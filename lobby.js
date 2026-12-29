@@ -44,5 +44,5 @@ LOBBY=(()=>{
   m.uniforms.k.value=mix_*mix_*(3-2*mix_);m.uniforms.t.value=t*s;m.uniforms.s.value.set((ptr.sx*.006+Math.sin(t*.16)*.0045)*s,(-ptr.sy*.003+Math.sin(t*.23)*.0015)*s);
   ch.rotation.y=.3+lobSpin+Math.sin(t*.16)*.03*s;const b=ch.children[0];if(!ch.userData.rig){b.position.y=-11+Math.sin(t*1.9)*.09*s;b.rotation.z=Math.sin(t*.95)*.012*s}if(ch.userData.gun)animate(ch.userData.gun,t);lively(ch,t);
   if(mo){const u=mo.material.uniforms;u.t.value=t*s;u.e.value.copy(lcam.position);u.H.value=ren.domElement.height/2}
-  ren.setRenderTarget(null);ren.render(sc,lcam);document.body.classList.add('stage');return true}
+  ren.setRenderTarget(null);if(GFX.light)GFX.light(sc,ren);ren.render(sc,lcam);document.body.classList.add('stage');return true}
  load(save.map||0);return{draw,get ok(){return cur>=0},dbg:{sc,m,pic,bad}}})();

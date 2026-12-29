@@ -40,7 +40,7 @@ body.touch.play #chat{top:calc(128px + env(safe-area-inset-top,0px));width:min(3
  /* ---------- log ---------- */
  function line(name,text,emo,o={}){const d=el('div',undefined,o.me?'me':''),c=o.c||'all';d.style.setProperty('--ch',COL[c]);if(c!='all')d.append(el('i',c=='team'?'팀':'로비'));const b=el('b',name+' ');d.append(b);if(emo)d.append(el('span',emo[1],'emo'));else d.append(text);
   if(o.peer){d.dataset.p=o.peer;b.setAttribute('role','button');b.tabIndex=0;b.title='이 사람의 채팅 숨기기';b.onclick=()=>{if(!box.classList.contains('open'))return;muted.add(o.peer);for(const q of[...log.children])if(q.dataset.p===o.peer)q.remove();system(`${name}님을 숨겼어요. 새로고침하면 풀려요.`)}}
-  put(d);if(audio()&&!mute)tone(sfx,'sine',emo?900:700,ac.currentTime,.08,.12,emo?1300:800)}
+  put(d);if(audio()&&!mute&&!(SND&&SND.beep(emo?1047:784,0,.25,.2)))tone(sfx,'sine',emo?900:700,ac.currentTime,.08,.12,emo?1300:800)}
  function put(d){const end=log.scrollHeight-log.scrollTop-log.clientHeight<40;log.append(d);while(log.children.length>60)log.firstChild.remove();const l=[...log.children].filter(q=>!q.classList.contains('old'));if(l.length>6)l[0].classList.add('old');setTimeout(()=>d.classList.add('old'),9000);if(end)log.scrollTop=1e6}
  function system(t){put(el('div',t,'sys'))}
  /* ---------- sending ---------- */
