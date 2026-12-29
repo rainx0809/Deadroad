@@ -992,14 +992,14 @@ function glowPads(){if(!glows.length)return;const g=new T.InstancedMesh(new T.Pl
 function motes(){const[c,vy,vx,s,o]=air().mote,n=COARSE?160:320,P=new Float32Array(n*3);for(let i=0;i<P.length;i++)P[i]=Math.random()*600;const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));
  const m=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new T.Color(c)},w:{value:V(vx,vy,vx*.4)},e:{value:V(0,0,0)},t:{value:0},H:{value:300},s:{value:s},o:{value:o}},
  vertexShader:`uniform vec3 w,e;uniform float t,H,s;varying float f;void main(){vec3 q=position+w*t+vec3(sin(t+position.y)*8.,0.,cos(t*.8+position.x)*8.);q=mod(q-e,600.)-300.+e;vec4 m=viewMatrix*vec4(q,1.);f=smoothstep(8.,40.,-m.z)*(1.-smoothstep(180.,300.,-m.z));gl_Position=projectionMatrix*m;gl_PointSize=s*(.5+fract(position.x)*.7)*H*projectionMatrix[1][1]/max(1.,-m.z)*.5;}`,
- fragmentShader:'uniform vec3 c;uniform float o;varying float f;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(c,o*f*smoothstep(.5,.1,r));}'});
+ fragmentShader:'uniform vec3 c;uniform float o;varying float f;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(c,o*f*(1.-smoothstep(.1,.5,r)));}'});
  const p=new T.Points(g,m);p.frustumCulled=false;p.userData.keep=p.userData.baked=true;scene.add(p);return p}
 // particles: three pooled Points objects instead of one mesh per spark
 class Pool{constructor(n,soft,additive){this.n=n;this.l=[];this.P=new Float32Array(n*3);this.C=new Float32Array(n*4);this.S=new Float32Array(n);const g=this.g=new T.BufferGeometry();
   for(const[k,a,s]of[['position',this.P,3],['tone',this.C,4],['size',this.S,1]]){const b=new T.BufferAttribute(a,s);b.setUsage(T.DynamicDrawUsage);g.setAttribute(k,b)}
   this.m=new T.Points(g,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:additive?T.AdditiveBlending:T.NormalBlending,uniforms:{H:{value:300}},
    vertexShader:'attribute vec4 tone;attribute float size;uniform float H;varying vec4 k;void main(){k=tone;vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(900.,size*H*projectionMatrix[1][1]/max(1.,-m.z));}',
-   fragmentShader:`varying vec4 k;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(k.rgb,k.a*smoothstep(.5,${soft.toFixed(2)},r));}`}));this.m.frustumCulled=false;this.m.userData.keep=true}
+   fragmentShader:`varying vec4 k;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(k.rgb,k.a*(1.-smoothstep(${soft.toFixed(2)},.5,r)));}`}));this.m.frustumCulled=false;this.m.userData.keep=true}
  put(x,y,z,vx,vy,vz,s0,s1,life,col,al,gr=0,drag=0){if(this.l.length>=this.n)this.l.shift();const c=col.isColor?col:new T.Color(col);this.l.push({x,y,z,vx,vy,vz,s0,s1,l:life,m:life,r:c.r,g:c.g,b:c.b,al,gr,drag})}
  step(dt){let i=0;const w=[];for(const p of this.l){if((p.l-=dt)<=0)continue;w.push(p);const d=Math.exp(-p.drag*dt);p.vx*=d;p.vz*=d;p.vy=p.vy*d-p.gr*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.gr>0&&p.y<.6){p.y=.6;p.vy*=-.35;p.vx*=.6;p.vz*=.6}
    const f=p.l/p.m;this.P[i*3]=p.x;this.P[i*3+1]=p.y;this.P[i*3+2]=p.z;this.C[i*4]=p.r;this.C[i*4+1]=p.g;this.C[i*4+2]=p.b;this.C[i*4+3]=p.al*Math.min(1,f*2);this.S[i]=p.s1+(p.s0-p.s1)*f;i++}
@@ -1229,6 +1229,11 @@ $('nick').onchange=e=>{const n=e.target.value.trim();apply(v=>v.nick=n);profile(
 shop();profile();applyAim();login();
 $('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
+// bump VERSION on every release: an open page that is older than the site reloads itself
+const VERSION='1.2.0';{const v=document.createElement('small');v.id='ver';v.textContent='버전 '+VERSION+' · 그래픽 업데이트';v.style.color='#ffc21a';$('d').after(v)}
+async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
+ if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
+freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
 authUI();{let u='';try{u=localStorage.getItem('deadroad-user')||''}catch(_){}if(u&&accounts()[u])useAccount(u)}
 let noiseBuf=null,jingle=0;
 function noise(t,len,vol,freq,type){if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
