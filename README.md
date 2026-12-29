@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-2.3.0_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-2.4.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -39,6 +39,9 @@
 </tr>
 <tr>
 <td colspan="2"><img src="docs/shop.webp" alt="총 스킨을 3D로 돌려 보며 고르는 상점"><br><b>3D 상점</b><br>총, 옷, 모자를 직접 돌려 보고 고르세요. 모든 상품은 게임에서 모은 코인으로 삽니다.</td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/character.webp" alt="옷과 모자, 총 스킨을 고르는 내 캐릭터 화면"><br><b>내 캐릭터</b><br>성별과 옷, 모자, 총 스킨을 입혀 보고 돌려 봅니다.</td>
 </tr>
 <tr>
 <td colspan="2"><img src="docs/crate.webp" alt="보급 상자가 열리며 카드가 나오는 뽑기 화면"><br><b>보급 상자 뽑기</b><br>게임에서 모은 코인으로 상자를 엽니다. 등급별 확률이 화면에 나오고, 30번 안에 전설이 하나 나옵니다.</td>
