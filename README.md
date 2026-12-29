@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-3.6.1_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-3.8.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -184,7 +184,10 @@ python3 -m http.server 8000 --directory Deadroad
 index.html      화면, 맵, 전투, 멀티플레이, 상점
 fun.js          혼자 하기 규칙: 능력, 봇 병과, 보스, 보급품, 이벤트
 world.js        맵 4개의 지형과 구조물, 봇 길 찾기
-gfx.js          총 모델, 빛 번짐과 색 보정, 바닥 장식
+gfx.js          총 모델, 빛 번짐과 색 보정, 햇살
+pbr.js          맵 재질과 조명: 표면 질감, 물웅덩이·얼음 반사, 안개, 풀과 돌
+lobby.js        메뉴 배경과 캐릭터 무대
+intro.js        경기 시작 인트로
 team.js         5대5 팀전: 진영, 부활, 점수, 방에서 봇 동기화
 props.js        수류탄, 섬광탄, 구급상자 모델과 폭발 효과
 stage.js        승리·패배 무대
@@ -197,10 +200,12 @@ icons.js        직접 그린 아이콘과 이모티콘
 char/rig.js     캐릭터 조립, 만화풍 셰이더, 실시간 애니메이션
 char/geo.bin    캐릭터 형상 (원거리용 간소화 모델 포함)
 char/*.webp     옷과 머리 텍스처
+bg/             블렌더로 만든 메뉴 배경과 깊이 정보
+tex/            맵 표면 질감 11종
 docs/           README 이미지
 ```
 
-- **그래픽:** [Three.js](https://threejs.org/) r128. 효과음과 음악도 코드로 만듭니다.
+- **그래픽:** [Three.js](https://threejs.org/) r128. 물리 기반 재질, 평면 반사, HDR 빛 번짐, 빛줄기, 인스턴싱을 쓰고, 기기가 느리면 자동으로 가벼운 화면으로 바뀝니다. 효과음과 음악도 코드로 만듭니다.
 - **멀티플레이:** [PeerJS](https://peerjs.com/) P2P. 같은 매치 번호로 모두 같은 맵을 만듭니다.
 - **저장:** 계정과 진행 상황은 브라우저에만 저장되며, 다른 기기로 옮겨지지 않습니다.
 

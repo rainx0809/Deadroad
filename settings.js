@@ -41,7 +41,7 @@ body.touch #stabs [data-t=keys]{display:none}
  function show(){if(tab=='keys'&&document.body.classList.contains('touch'))tab='sound';for(const k in secs)secs[k].hidden=k!==tab;for(const b of tabs.children){b.className=b.dataset.t===tab?'on':'';b.setAttribute('aria-current',b.dataset.t===tab)}body.scrollTop=0;if(CHAT)CHAT.bindOff();draw_()}
  /* ---------- applying ---------- */
  function use(k){if((!k||k=='sfx')&&ac)sfx.gain.setTargetAtTime(v.sfx/100,ac.currentTime,.02);
-  if(!k||k=='gfx'){const q={auto:0,high:0,mid:1,low:2}[v.gfx];if(!k&&v.gfx=='auto')return;qual=lobQ=q;vw=0;lobW='';slow=frames=lobSlow=lobN=0;if(GFX)GFX.post.on=v.gfx=='high'||v.gfx=='auto'&&bloom0}
+  if(!k||k=='gfx'){const q={auto:0,high:0,mid:1,low:2}[v.gfx];if(!k&&v.gfx=='auto')return;qual=lobQ=q;vw=0;lobW='';slow=frames=lobSlow=lobN=0;if(PBR)PBR.level(v.gfx=='low');if(GFX)GFX.post.on=v.gfx=='high'||v.gfx=='auto'&&bloom0}
   if(k=='fov'&&me&&on)fit()}
  re.onclick=()=>{Object.assign(v,DEF);store();use('sfx');use('gfx');use('fov');draw_()};
  /* ---------- opening ---------- */
