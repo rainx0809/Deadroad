@@ -14,7 +14,7 @@ TEAM=(()=>{
  function start(info){S.on=!!info;bar.hidden=!S.on;dead.hidden=true;document.body.classList.toggle('team',S.on);if(!S.on)return;
   S.t=0;S.over=null;bots=[];src={};stat={};down=[];sent=0;shown='';fin=0;winAt=0;looseT=0;leadT=0;bd=[0,0];zone={x:M/2,y:M/2,r:AREA};items=[];
   // keep both bases clear; the pieces move outside the arena so that every wall keeps its model
-  walls.forEach((w,i)=>{if(BASE.some(b=>near(w,b[0],b[1],165))){w.x=120+(i*151)%2100;w.y=i%2?25:M-25-w.h}});
+  if(!WORLD)walls.forEach((w,i)=>{if(BASE.some(b=>near(w,b[0],b[1],165))){w.x=120+(i*151)%2100;w.y=i%2?25:M-25-w.h}});
   const solo=!info.tm;tm=solo?{}:info.tm;order=solo?[]:info.gp;mine=solo?'me':peerId();me.team=solo?0:tm[mine]===1?1:0;me.name=who(me);
   const names=[...(FUN.NAMES||[])].map(n=>[R(),n]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),fits=[['basic','cyber','army','suit'],['basic','ninja','knight','hero']],n=[0,0];if(solo)n[0]=1;else for(const p of order)n[tm[p]===1?1:0]++;
   // one spare per player: it takes the seat when that player leaves
@@ -23,7 +23,7 @@ TEAM=(()=>{
   hosting=solo||order[0]===mine;for(const b of bots){b.remote=!hosting;if(!b.res)place(b)}
   all=[me,...bots.filter(b=>!b.res)];place(me);S.team=me.team;S.solo=solo;bar.className='hud mine'+me.team;hud()}
  function place(e){const b=BASE[e.team];let x=b[0],y=b[1];for(let i=0;i<30;i++){const a=Math.random()*6.283,r=Math.random()*105,p=b[0]+Math.cos(a)*r,q=b[1]+Math.sin(a)*r;if(!blocked(p,q,18)&&!(all||[]).some(o=>o!==e&&o.hp>0&&D(o.x-p,o.y-q)<32)){x=p;y=q;break}}
-  Object.assign(e,{x,y,z:0,vz:0,hp:100,a:e.team?Math.PI:0,p:0,rl:0,cd:.4,last:null,blind:0,safe:S.t+SAFE,goal:null,t:0,hunt:false,sees:0,los:0,dead:false,mx:0,my:0});
+  Object.assign(e,{x,y,z:ground(x,y),vz:0,hp:100,a:e.team?Math.PI:0,p:0,rl:0,cd:.4,last:null,blind:0,safe:S.t+SAFE,goal:null,t:0,hunt:false,sees:0,los:0,dead:false,mx:0,my:0});
   if(e===me){e.w=me.w=='b'?'r':S.t?me.w:'r';e.mags={};e.ammo=MAG[e.w];e.nade={g:1,f:1};nadeHud();e.hq=100}else e.ammo=MAG[e.w]}
  /* true when a hit from b must pass a */
  const skip=(a,b)=>S.on&&(a.hp<=0||a.safe>S.t||!!b&&a!==b&&b.team!==undefined&&a.team===b.team);
@@ -31,7 +31,7 @@ TEAM=(()=>{
  const enemyBase=t=>BASE[1-t];
  /* where a bot walks without a target: at the nearest enemy, a little spread out, or along a lane */
  function goal(e){let n=null,b=1e9;for(const o of all)if(o.team!==e.team&&!skip(o,e)){const d=D(o.x-e.x,o.y-e.y);if(d<b){b=d;n=o}}
-  const lane=((e.bi*37)%5-2)*190;if(n&&Math.random()<.65)return{x:n.x+rs(180),y:n.y+rs(180)};const f=Math.random();return{x:M/2+(e.team?-1:1)*(f*330-120),y:M/2+lane+rs(90)}}
+  const lane=((e.bi*37)%5-2)*190;if(n&&Math.random()<.65)return WORLD?{x:n.x+rs(60),y:n.y+rs(60),z:n.z}:{x:n.x+rs(180),y:n.y+rs(180)};const f=Math.random();return{x:M/2+(e.team?-1:1)*(f*330-120),y:M/2+lane+rs(90)}}
  function los(e,f,dt){if(!f){e.los=0;return}e.lt=(e.lt||0)-dt;if(e.lt<=0||e.lf!==f){if(e.lf!==f)e.los=0;e.lf=f;e.lt=.15;e.see=seen({x:e.x,y:e.y,z:(e.z||0)+25},f)}e.los=e.see?(e.los||0)+dt:0}
  function shot(e,a,p,z){e.ft=S.t;if(!S.solo&&hosting)e.fe=[(e.fe?e.fe[0]:0)+1,Math.round(e.x),Math.round(e.y),+a.toFixed(3),e.w,+p.toFixed(3),Math.round(z)]}
  const killer=k=>k&&k.by?(k.by===me?myTag:k.by.tag):undefined,vtag=e=>e===me?myTag:e.tag;

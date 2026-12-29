@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-2.7.0_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-3.0.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -47,6 +47,19 @@
 <td colspan="2"><img src="docs/crate.webp" alt="보급 상자가 열리며 카드가 나오는 뽑기 화면"><br><b>보급 상자 뽑기</b><br>게임에서 모은 코인으로 상자를 엽니다. 등급별 확률이 화면에 나오고, 30번 안에 전설이 하나 나옵니다.</td>
 </tr>
 </table>
+
+## 전장 4곳
+
+<img src="docs/maps.webp" alt="공사장, 설원 항구, 사막 유적, 네온 야시장의 실제 게임 화면">
+
+| 전장 | 지형 | 핵심 장소 |
+|:--|:--|:--|
+| **공사장** | 깊은 구덩이와 흙더미 | 구덩이 위 다리, 옥상까지 오르는 골조 건물, 컨테이너 미로 |
+| **설원 항구** | 얼어붙은 강과 눈 언덕 | 얼음에 갇힌 배, 통나무집, 감시탑. 얼음 위에서는 미끄러집니다 |
+| **사막 유적** | 모래 언덕과 오아시스 | 오를 수도 통과할 수도 있는 피라미드, 열주, 무너진 집 |
+| **네온 야시장** | 움푹한 광장과 도심 골목 | 옥상을 잇는 구름다리, 고가 보행로, 노점 |
+
+양 팀 진영은 중앙을 기준으로 대칭이라 어느 쪽에서 시작해도 공평합니다.
 
 ## 팀전: 5대5 데스매치
 
@@ -156,6 +169,7 @@ python3 -m http.server 8000 --directory Deadroad
 ```text
 index.html      화면, 맵, 전투, 멀티플레이, 상점
 fun.js          혼자 하기 규칙: 능력, 봇 병과, 보스, 보급품, 이벤트
+world.js        맵 4개의 지형과 구조물, 봇 길 찾기
 gfx.js          총 모델, 빛 번짐과 색 보정, 바닥 장식
 team.js         5대5 팀전: 진영, 부활, 점수, 방에서 봇 동기화
 stage.js        승리·패배 무대
