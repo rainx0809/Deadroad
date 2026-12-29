@@ -61,6 +61,7 @@ GFX=(()=>{
   const blade=new T.BufferGeometry(),v=[];for(let i=0;i<7;i++){const a=i*.9,l=.7+((i*37)%10)/18,x=Math.cos(a),z=Math.sin(a);v.push(x*.1-z*.09,0,z*.1+x*.09,x*.1+z*.09,0,z*.1-x*.09,x*.62*l,l,z*.62*l)}blade.setAttribute('position',new T.Float32BufferAttribute(v,3));blade.computeVertexNormals();
   if(!neon)inst(blade,Math.round(1000*q),(o,c,x,y)=>{const s=4+r()*7;o.position.set(x,0,y);o.rotation.set(0,r()*6,0);o.scale.set(s,s*(.7+r()*.6),s);c.setHex(snow?0x9fb6a8:sand?0xb59a4a:0x8a8446).lerp(new T.Color(snow?0xe8f0f6:0x6b7a3a),r()*.6)});
   inst(new T.BoxGeometry(1,1,1),Math.round(160*q),(o,c,x,y)=>{o.position.set(x,.6,y);o.rotation.set(0,r()*6,(r()-.5)*.08);const p=r();o.scale.set(p<.5?16+r()*14:5,1,p<.5?3:4);c.setHex(p<.5?0x8a6438:[0xb5452f,0x6b7178,0xd9a53a][Math.floor(r()*3)]).multiplyScalar(.7+r()*.4)})}
- return{gun,barrel,hands,render,scatter,post:P,metal,matte}})();
+ const tone=()=>{const f=FITS.find(x=>x[0]==(save.fit||'basic'))||FITS[0];return{sl:matte(new T.Color(f[3]).lerp(new T.Color(0x3a4250),.28)),gl:matte({suit:0xf2f2f2,knight:0xb9c2d0,gold:0xe9c25a,hero:0xc4242c,basic:0xe0a030}[f[0]]||0x2a2f38)}};
+ return{gun,barrel,hands,tone,render,scatter,post:P,metal,matte}})();
 // anything drawn before this file arrived is rebuilt with the new look
 if(GFX.gun){lobMap=-1;lobKey='';for(const k in thumbs)delete thumbs[k]}

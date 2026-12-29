@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-3.1.1_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-3.2.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -178,6 +178,7 @@ fun.js          혼자 하기 규칙: 능력, 봇 병과, 보스, 보급품, 이
 world.js        맵 4개의 지형과 구조물, 봇 길 찾기
 gfx.js          총 모델, 빛 번짐과 색 보정, 바닥 장식
 team.js         5대5 팀전: 진영, 부활, 점수, 방에서 봇 동기화
+props.js        수류탄, 섬광탄, 구급상자 모델과 폭발 효과
 stage.js        승리·패배 무대
 invite.js       친구를 방으로 초대하기
 board.js        서버 없이 기록을 주고받는 순위표
