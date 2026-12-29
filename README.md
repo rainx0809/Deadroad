@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-2.6.0_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-2.6.1_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -57,7 +57,7 @@
 </tr>
 </table>
 
-- **50킬을 먼저 채운 팀이 이깁니다.** 쓰러지면 3초 뒤 우리 진영에서 부활하고, 부활 직후 2초 남짓은 피해를 받지 않습니다.
+- **20킬을 먼저 채운 팀이 이깁니다.** 쓰러지면 3초 뒤 우리 진영에서 부활하고, 부활 직후 2초 남짓은 피해를 받지 않습니다.
 - **혼자서도, 친구와도** 할 수 있습니다. 방에서는 방장이 팀전을 고르고, 원하는 팀으로 옮길 수 있습니다. 빈자리는 봇이 채웁니다.
 - 같은 팀은 서로 피해를 주지 않습니다. 머리 위 화살표가 우리 팀 표시입니다.
 
@@ -126,7 +126,7 @@
 | 조준 · 발사 | 마우스 · 클릭 | 오른쪽 끌기 · 발사 |
 | 조준경 | 우클릭 · `F` | 조준 |
 | 점프 | `Space` | 점프 |
-| 장전 · 무기 | `R` · `1`~`5` | 장전 · 무기 버튼 |
+| 장전 · 무기 | `R` · `1`~`5` 또는 마우스 휠 | 장전 · 무기 버튼 |
 | 수류탄 · 섬광탄 | `G` · `V` | 눌러 조준, 다시 눌러 투척 |
 | 능력 고르기 | `1` `2` `3` | 카드 누르기 |
 

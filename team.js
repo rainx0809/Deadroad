@@ -1,11 +1,11 @@
-/* 5 v 5 team deathmatch: respawn at the team base, first team to 50 kills wins. Shares globals with index.html.
+/* 5 v 5 team deathmatch: respawn at the team base, first team to 20 kills wins. Shares globals with index.html.
    Everybody decides their own death. One device (the first of the match order still present) runs the bots and
    sends them to the others; if it leaves, the next one takes over. */
 TEAM=(()=>{
- const GOAL=50,SIZE=5,BACK=3,SAFE=2.2,AREA=930,BASE=[[520,1200],[1880,1200]],HEX=[0x3fa9ff,0xe4574c],CSS=['#4db4ff','#ff6054'],NM=['파랑팀','빨강팀'],E=id=>document.getElementById(id);
+ const GOAL=20,SIZE=5,BACK=3,SAFE=2.2,AREA=930,BASE=[[520,1200],[1880,1200]],HEX=[0x3fa9ff,0xe4574c],CSS=['#4db4ff','#ff6054'],NM=['파랑팀','빨강팀'],E=id=>document.getElementById(id);
  const S={on:false,GOAL,NM,CSS};
  const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
- const bar=mk('div','hud');bar.id='tscore';bar.innerHTML='<div class="t0"><b class="num">0</b><i></i></div><span>50킬</span><div class="t1"><i></i><b class="num">0</b></div>';
+ const bar=mk('div','hud');bar.id='tscore';bar.innerHTML='<div class="t0"><b class="num">0</b><i></i></div><span>'+GOAL+'킬</span><div class="t1"><i></i><b class="num">0</b></div>';
  const dead=mk('div','hud');dead.id='tdead';dead.hidden=true;dead.innerHTML='<small></small><b class="num"></b><span>우리 진영에서 부활합니다</span>';document.body.append(bar,dead);
  let bots,src,stat,down,order,tm,mine,hosting,sent,shown,fin,winAt,bd,looseT,leadT;
  const peerId=()=>{const p=room&&room.peers().find(p=>p.sameTab);return p&&p.peer};
