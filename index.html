@@ -26,9 +26,6 @@ body:not(.play) .hud{display:none!important}
 #hurt{inset:0;box-shadow:inset 0 0 90px 30px #e0222a;opacity:0}
 #cr{left:50%;top:50%;translate:-50% -50%;font-size:28px}
 #hm{left:50%;top:42%;translate:-50% -50%;font-size:24px}
-#menu{position:fixed;inset:0;overflow:auto;display:grid;place-content:safe center;padding:24px 16px;background:linear-gradient(#2b3566,#b8627a 55%,#ffb36b)}
-#panel{width:min(380px,calc(100vw - 32px));box-sizing:border-box;background:var(--ink);padding:0 20px 20px;display:grid;gap:10px;text-align:center;box-shadow:0 20px 60px #0007}
-.tape{height:14px;margin:0 -20px;background:repeating-linear-gradient(-45deg,var(--y) 0 14px,var(--ink) 14px 28px)}
 h1{font-size:52px;margin:8px 0 0;color:var(--y)}p{margin:0;line-height:1.6}
 #b{background:var(--y);color:var(--ink);border-color:var(--y);font-size:18px;padding:14px}
 .row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
@@ -65,34 +62,9 @@ h2{font-size:16px;margin:4px 0;color:var(--y)}.xp{height:10px;background:#0008}.
 .friend{display:grid;gap:4px}
 #feed{right:12px;top:calc(140px + env(safe-area-inset-top,0px));display:grid;justify-items:end;gap:4px;font-size:13px;white-space:pre}
 #feed div{background:var(--pane);padding:4px 8px;border-right:4px solid #ffffff50}#feed .me{border-color:var(--y);color:var(--y)}
-#lob{display:grid;gap:8px;border:2px dashed var(--y);padding:12px}#lob[hidden]{display:none}#rc{font-size:40px;letter-spacing:6px;color:var(--y);user-select:all}#go{background:var(--y);color:var(--ink)}
 #cats{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}#cats button{padding:8px 10px}#cats .on{background:var(--y);color:var(--ink)}
 #ap{width:min(340px,calc(100vw - 32px));height:130px;display:grid;place-content:center;font-size:64px;border:2px solid var(--y)}#ap[hidden],#pv[hidden]{display:none}
-/* lobby */
-#menu{background:linear-gradient(#171433 0,#6a2d4f 45%,#e0673a 75%,#ffb04a);justify-content:start;padding:20px clamp(16px,6vw,90px);isolation:isolate}
-#bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-#sun{position:absolute;right:14%;bottom:18%;width:34vmin;height:34vmin;border-radius:50%;background:radial-gradient(#fff3b0,#ff9a3c 65%);box-shadow:0 0 90px 40px #ff8a3c80}
-#skyline{position:absolute;inset:auto 0 0;width:100%;height:85%}
-#embers i{position:absolute;bottom:-10px;width:4px;height:4px;background:#ffd27a;box-shadow:0 0 8px 2px #ff7a1a;animation:ember linear infinite}
-@keyframes ember{to{transform:translate(60px,-100vh) rotate(360deg);opacity:0}}
-#panel{width:min(400px,calc(100vw - 32px));background:linear-gradient(105deg,#0d0f16f2,#171b22d9);border-left:6px solid var(--y);padding:0 24px 22px;text-align:left;backdrop-filter:blur(6px);animation:enter .5s cubic-bezier(.2,1,.3,1) both}
-@keyframes enter{from{transform:translateX(-40px);opacity:0}}
-.tape{margin:0 -24px 0 -24px;animation:roll 1.2s linear infinite;background-size:39.6px 39.6px}
-.tape{background:repeating-linear-gradient(-45deg,var(--y) 0 14px,var(--ink) 14px 28px)}
-.kicker{font:400 15px "Black Han Sans",sans-serif;letter-spacing:.6em;color:#ff5a3c;margin-top:10px}
-#menu h1{font-size:clamp(54px,15vw,76px);line-height:1;margin:-6px 0 0;transform:skewX(-8deg);color:#fff;text-shadow:4px 4px 0 #c6292e,8px 8px 0 #000a}
-#d{color:#c9ced8}
-#panel button{clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);border:0;background:#2a303c;text-align:left;padding:12px 22px;transition:transform .15s,filter .15s}
-#panel button:not(:disabled):hover,#panel button:focus-visible{transform:translateX(8px);filter:brightness(1.3)}
-#panel button:focus-visible{outline:0;box-shadow:inset 0 -4px 0 #fff}
-#panel #b{background:linear-gradient(90deg,#ffc21a,#ff8a1a);color:#171b22;font:400 26px "Black Han Sans",sans-serif;padding:16px 26px;animation:beat 1.8s ease-in-out infinite}
 @keyframes beat{50%{filter:brightness(1.2) drop-shadow(0 0 10px #ffc21a)}}
-#panel #mb{background:linear-gradient(90deg,#c6292e,#7d1a2b);font-size:18px}
-#panel #pf{background:#ffffff14;border-left:4px solid var(--y)}
-#panel #so{background:linear-gradient(90deg,#4b2a8a,#1f6f8a)}
-#panel #go{background:var(--y);color:#171b22}
-@media(min-width:800px){#panel{margin:0}}
-@media(prefers-reduced-motion:reduce){#menu *{animation:none!important}}
 /* profile */
 #prof{background:repeating-linear-gradient(-45deg,#ffffff05 0 20px,transparent 20px 40px),radial-gradient(circle at 50% 0,#4a2a55,#0d0f16 70%)}
 .card{position:relative;overflow:hidden;min-height:96px;border:2px solid var(--tier);box-shadow:0 0 22px -4px var(--tier);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
@@ -114,11 +86,6 @@ h2{border-left:5px solid #c6292e;padding-left:8px}
 #claim,#draw{background:linear-gradient(90deg,#ffc21a,#ff8a1a);color:#171b22;border:0;font-size:18px;width:min(300px,80vw)}
 #reel{width:min(300px,80vw);height:150px;display:grid;place-content:center;gap:6px;border:4px solid var(--y);font-size:22px;background:#0d0f14}#reel b{font:400 28px "Black Han Sans",sans-serif}
 #reel.spin{animation:beat .2s infinite}#reel.win{box-shadow:0 0 40px currentColor;animation:slam .4s}
-#panel #pf{padding:0;background:none;border:0;clip-path:none;position:relative;animation:none}
-#pf .card{min-height:0;padding:12px 14px}#pf .card b{font:400 22px "Black Han Sans",sans-serif}#pf .ava{width:54px;height:54px;font-size:30px;box-shadow:0 0 14px var(--tier)}
-.pfxp{display:block;height:6px;background:#0008;margin-top:4px}.pfxp i{display:block;height:100%;background:linear-gradient(90deg,#ff5a3c,#ffc21a)}
-.pfgo{display:block;text-align:right;font-size:11px;color:#c9ced8;margin-top:2px}
-#panel #ev{background:#1f5a46}#panel #ev.new{background:#c6292e;animation:beat 1s infinite}#panel #gc{background:linear-gradient(90deg,#8a2a7a,#c46b1f)}
 .ava.art{padding:0;overflow:hidden;box-shadow:0 0 18px var(--glow)!important;animation:aura 1.8s ease-in-out infinite}
 @keyframes aura{50%{filter:brightness(1.35)}}
 .pick{display:block;width:52px;height:52px;margin:auto;border-radius:50%;overflow:hidden;font-size:30px;line-height:52px}.pick.art{box-shadow:0 0 10px var(--glow)}
@@ -128,7 +95,6 @@ h2{border-left:5px solid #c6292e;padding-left:8px}
 .t4{--g:linear-gradient(90deg,#ff4d6d,#ff9a9a)}.t5{--g:linear-gradient(90deg,#c46bff,#ff5ad0,#c46bff);animation:flow 2.5s linear infinite}.t6{--g:linear-gradient(90deg,#ffc21a,#fff6c8,#ff8a1a,#ffc21a);animation:flow 1.8s linear infinite;letter-spacing:1px}
 @keyframes flow{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.ava.art,.title{animation:none!important}}
-#panel #rk{background:linear-gradient(90deg,#2a3f7a,#6a2a8a)}
 #rbody{display:grid;gap:12px;width:min(380px,calc(100vw - 32px))}
 .shield{display:block;width:56px;height:56px;flex:none}.shield svg{width:100%;height:100%}
 .rankhead{display:grid;justify-items:center;gap:6px;padding:16px;border:2px solid var(--tier);box-shadow:0 0 24px -6px var(--tier)}.rankhead .shield{width:120px;height:120px;filter:drop-shadow(0 0 14px var(--tier))}
@@ -151,12 +117,10 @@ h2{border-left:5px solid #c6292e;padding-left:8px}
 #confetti i{position:fixed;top:-20px;width:8px;height:14px;pointer-events:none;animation:fall linear both;z-index:1}
 #gp.quake{animation:shake .12s 6}
 @media(prefers-reduced-motion:reduce){#flash,#confetti{display:none}#gp.quake,#cdn{animation:none!important}}
-#panel #rp{background:linear-gradient(90deg,#8a6200,#a8321f)}#panel #rp.new{animation:beat 1.2s infinite}
 #pbox{display:grid;gap:10px;width:min(400px,calc(100vw - 24px))}#ptabs{display:flex;gap:6px}#ptabs .on,#pbox .gold{background:linear-gradient(90deg,#ffc21a,#ff8a1a);color:#171b22}
 #pbox .prem{background:linear-gradient(90deg,#8a5cff,#ff5ad0);border:0}
 .track{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;align-items:center}.track button{font-size:12px;padding:8px 4px;min-height:44px}.track .ok{border-color:var(--y);box-shadow:0 0 12px var(--y)}.track .got{border-color:#62d26f}
 .quest{display:flex;gap:10px;align-items:center;text-align:left;background:#ffffff0d;padding:10px}.quest>div{flex:1;display:grid;gap:5px}.quest .xp{height:8px}
-#maps{flex-wrap:wrap}#panel #maps button{flex:1 1 40%;padding:8px;font-size:13px}#panel #maps .on{background:var(--y);color:#171b22}
 #fire,#joy{display:none}
 body.touch{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body.touch button{touch-action:manipulation}
@@ -174,7 +138,6 @@ body.touch #guns{gap:4px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body
 body.touch #map{width:84px;height:84px}body.touch #feed{top:104px;font-size:11px}
 #joy{position:fixed;width:110px;height:110px;margin:-55px;border-radius:50%;border:3px solid #fff7;background:#0003;pointer-events:none}#joy i{position:absolute;inset:30px;border-radius:50%;background:#ffc21acc}
 body.touch.play #joy:not([hidden]){display:block}
-@media(max-height:520px){#menu{padding:8px}#panel{width:min(700px,calc(100vw - 24px));grid-template-columns:1fr 1fr;align-content:start}#panel>.tape,#panel>h1,#panel>.kicker{grid-column:1/-1}#menu h1{font-size:36px}#d{display:none}}
 #up{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:8px;overflow:hidden;background:radial-gradient(circle,color-mix(in srgb,var(--tier) 45%,#000),#05060a 70%);animation:fade .3s}
 #up[hidden]{display:none}#up p{font:400 40px "Black Han Sans",sans-serif;animation:slam .5s both}
 #upb .shield{width:190px;height:190px;filter:drop-shadow(0 0 30px var(--tier));animation:rise 1.2s .3s cubic-bezier(.2,1.6,.4,1) both}
@@ -184,9 +147,7 @@ body.touch.play #joy:not([hidden]){display:block}
 @media(prefers-reduced-motion:reduce){#up *{animation:none!important}#upc{display:none}}
 html,body{height:100vh;height:100dvh}
 canvas#c{position:fixed;inset:0}
-#panel #fs[hidden]{display:none}
 @media(orientation:portrait){body.touch #fire{width:76px;height:76px}body.touch #guns button{font-size:11px;padding:9px 6px}body.touch #alive b{font-size:22px}body.touch #hp{top:calc(64px + env(safe-area-inset-top,0px));width:34vw}body.touch #ng,body.touch #nf{top:118px}}
-#panel #ch{background:linear-gradient(90deg,#1f6f8a,#2a3f7a)}
 #chv{width:300px;height:330px;max-width:100%;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 85%,#ffc21a55,transparent 40%),radial-gradient(circle,#3a4160,#0d0f14 75%);border:2px solid var(--y)}
 #chtabs,#banners{display:flex;gap:6px}#chtabs .on,#banners .on{background:var(--y);color:#171b22}
 #chbuy{background:linear-gradient(90deg,#ffc21a,#ff8a1a);color:#171b22;border:0;width:min(300px,80vw)}
@@ -204,7 +165,7 @@ canvas#c{position:fixed;inset:0}
 .rw i{width:52px;height:52px;border-radius:50%;overflow:hidden;font:normal 34px/52px system-ui}.rw img{width:100px;height:65px}.rw em{position:absolute;top:3px;right:6px;font-style:normal;font-weight:700;color:#ffc21a}
 #passp .rw.ok{border-color:#fff;animation:beat 1s infinite}#passp .rw.got{opacity:.5}
 @media(prefers-reduced-motion:reduce){.hero img,#passp .rw.ok{animation:none}}
-#aform{display:grid;gap:8px;width:min(300px,80vw)}#aform[hidden],#aout[hidden]{display:none}#aform input{user-select:text}#ain{background:var(--y);color:#171b22}#panel #au{background:#2a4a3a}
+#aform{display:grid;gap:8px;width:min(300px,80vw)}#aform[hidden],#aout[hidden]{display:none}#aform input{user-select:text}#ain{background:var(--y);color:#171b22}
 #feed .kl:not(.kl-basic),#ap .kl{border:0;border-radius:3px;padding:6px 12px;font-weight:700;text-shadow:0 1px 3px #000;animation:killin .35s cubic-bezier(.2,1.5,.4,1)}
 #ap .kl{font-size:15px;text-shadow:0 1px 3px #000;color:#fff}
 @keyframes killin{from{transform:translateX(120%)}}
@@ -247,6 +208,64 @@ body.touch #train{top:calc(62px + env(safe-area-inset-top,0px))}
 #kb{left:50%;top:27%;translate:-50% -50%;font-size:38px;color:#fff;opacity:0;white-space:nowrap}#kb.k2{color:#ffc21a;font-size:46px}#kb.k3{color:#ff8a1a;font-size:52px}#kb.k4,#kb.k5{color:#ff4d4d;font-size:60px}#kb.go{animation:kbf 1.3s cubic-bezier(.2,1.4,.4,1)}@keyframes kbf{0%{opacity:0;transform:scale(2.4)}15%,65%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-20px)}}
 #fill{transition:width .18s;background-image:linear-gradient(#ffffff50,transparent 55%)}
 @media(prefers-reduced-motion:reduce){.dn,#kb.go{animation-timing-function:steps(1)}}
+
+@keyframes enter{from{transform:translateX(-40px);opacity:0}}
+/* lobby */
+#menu{--cut:14px;--pan:#0e1118e0;position:fixed;inset:0;overflow:hidden auto;box-sizing:border-box;display:grid;grid-template:"top top top" auto "me stage play" minmax(0,1fr) "ver ver ver" auto/minmax(280px,340px) minmax(0,1fr) minmax(300px,372px);gap:14px 0;padding:max(16px,env(safe-area-inset-top,0px)) max(clamp(14px,2.4vw,40px),env(safe-area-inset-right,0px)) 10px max(clamp(14px,2.4vw,40px),env(safe-area-inset-left,0px));isolation:isolate}
+#menu::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#0a0c12d9,transparent 22%),linear-gradient(90deg,#0a0c12d0,transparent 34%,transparent 66%,#0a0c12d0),linear-gradient(transparent 80%,#0a0c12b0)}
+#bg{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(#171433 0,#6a2d4f 45%,#e0673a 75%,#ffb04a);transition:opacity .7s}body.stage #bg{opacity:0}
+#menu [hidden]{display:none!important}
+#tools svg,#nav svg,#play_ .row svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#menu button{border:0;border-radius:0;transition:filter .15s,transform .15s,background-color .15s}
+#menu button:not(:disabled):hover{filter:brightness(1.22)}#menu button:not(:disabled):active{transform:scale(.97)}#menu button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+#menu h2{border:0;padding:0;margin:0;font:700 13px "IBM Plex Sans KR",system-ui,sans-serif;color:#aab2c2}
+#top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#brand{display:flex;align-items:baseline;gap:18px;white-space:nowrap}#menu h1{font-size:clamp(34px,4vw,58px);line-height:1;margin:0;transform:skewX(-8deg);transform-origin:0 100%;color:#fff;text-shadow:3px 3px 0 #c6292e}#d{color:#dfe3ea;text-shadow:0 1px 4px #000}
+#tools{display:flex;gap:6px}
+#menu .chip{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;background:var(--pan);font-size:14px;white-space:nowrap}.chip.ico{width:44px;padding:0!important;justify-content:center}
+#so2{color:var(--y)}#so2 b{font-size:20px}#aun{max-width:9em;overflow:hidden;text-overflow:ellipsis}
+#menu #ev.new{background:var(--y);color:var(--ink)}
+#menu #snd.off{color:#ff8a80}
+#me_{grid-area:me;display:flex;flex-direction:column;gap:10px;min-width:0;animation:inl .5s cubic-bezier(.2,1,.3,1) both}
+#play_{grid-area:play;align-self:end;display:flex;flex-direction:column;gap:10px;min-width:0;background:var(--pan);padding:0 16px 14px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%);animation:inr .5s cubic-bezier(.2,1,.3,1) both}
+@keyframes inl{from{transform:translateX(-40px);opacity:0}}@keyframes inr{from{transform:translateX(40px);opacity:0}}
+.tape{height:10px;margin:0 -16px 4px;background:repeating-linear-gradient(-45deg,var(--y) 0 10px,var(--ink) 10px 20px)}
+#pf{display:block;padding:0;background:none;text-align:left;width:100%}#pf .card{min-height:0;padding:12px 14px;animation:none}#pf .card b{font:400 22px "Black Han Sans",sans-serif;overflow:hidden;text-overflow:ellipsis}#pf .ava{width:54px;height:54px;font-size:30px;flex:none;box-shadow:0 0 14px var(--tier)}#pf .card>div{min-width:0}#pf .lvbadge{order:3}
+.pfxp{display:block;height:6px;background:#0009;margin-top:4px}.pfxp i{display:block;height:100%;background:linear-gradient(90deg,#ff5a3c,#ffc21a)}
+#nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#nav button{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;background:var(--pan);text-align:left;font-size:15px}
+#nav button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--y);transform:scaleY(0);transition:transform .15s}#nav button:hover::before,#nav button:focus-visible::before{transform:none}
+#nav svg{color:var(--y);width:26px;height:26px}
+#nav button[data-n]::after{content:attr(data-n);position:absolute;right:8px;top:8px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:10px;background:#e0322f;font:700 12px/20px system-ui;text-align:center}
+#dq{display:grid;gap:10px;padding:14px;background:var(--pan);text-align:left;font-weight:500;font-size:13px}#dq h2{display:flex;justify-content:space-between}
+#dq>span{display:grid;grid-template-columns:1fr auto;gap:4px 10px}#dq i{grid-column:1/-1;height:4px;background:#ffffff1f}#dq i::before{content:"";display:block;height:100%;width:var(--p);background:var(--y)}#dq .ok{color:#7ee08a}#dq .ok i::before{background:#62d26f}
+#stage{grid-area:stage;position:relative;touch-action:none;cursor:grab;min-height:120px}#stage:active{cursor:grabbing}
+#stage small{position:absolute;left:50%;bottom:62px;translate:-50%;white-space:nowrap;color:#dfe3ea;text-shadow:0 1px 4px #000;transition:opacity .4s}#stage.used small{opacity:0}
+#maps{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#menu #maps button{position:relative;height:74px;padding:0 0 6px 10px;display:flex;align-items:flex-end;overflow:hidden;font-size:14px;text-shadow:0 1px 3px #000,0 0 8px #000;box-shadow:inset 0 0 0 1px #ffffff26}
+#menu #maps svg{position:absolute;inset:0;width:100%;height:100%;stroke:none;z-index:0}#maps span{position:relative}
+#menu #maps button:not(.on){filter:saturate(.55) brightness(.62)}#menu #maps button:not(.on):hover{filter:brightness(.9)}#maps .on::after{content:"";position:absolute;inset:0;border:3px solid var(--y)}
+#menu #b{position:relative;overflow:hidden;background:var(--y);color:var(--ink);padding:14px 20px;text-align:left;display:grid;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}#b b{font:400 34px/1.1 "Black Han Sans",system-ui,sans-serif}#b small{font-weight:700;opacity:.75}
+#b::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff9 50%,transparent 60%);transform:translateX(-100%);animation:shine 3.5s infinite}
+#play_ .row{gap:6px}#play_ .row button,#play_ #go{height:48px;padding:0 10px;background:#2a303c;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}#play_ #mb{background:#c6292e}#play_ #go{background:var(--y);color:var(--ink)}#play_ #go[hidden]{display:none}
+#fr{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#fr:has(+#lob:not([hidden])){display:none}#play_ #rb{flex:.7}#code{width:0;height:48px;box-sizing:border-box;padding:0 12px;border-radius:0;background:#05070b;user-select:text;font-size:16px}
+#lob{display:grid;gap:8px;padding:12px;background:#ffffff0f}#rc{font-size:32px;letter-spacing:5px;color:var(--y);user-select:all;align-self:center}#lob #cp{flex:none;width:72px}#members{font-size:14px;display:grid;gap:2px}
+#ms{font-size:13px;color:#c9ced8;min-height:1.4em;line-height:1.4}
+#ver{grid-area:ver;color:#ffffff8c;font-size:12px}
+#help table{border-collapse:collapse;width:min(560px,calc(100vw - 32px));text-align:left;font-size:14px}#help td,#help th{padding:9px 8px;border-bottom:1px solid #ffffff1f}#help th{color:var(--y);white-space:nowrap}
+body:not(.play) #cbtn{right:auto;left:calc(50% - 50px)}body:not(.play) #ebtn{right:auto;left:calc(50% + 4px)}body:not(.play) #chat{right:auto;left:50%;translate:-50%}
+@media(min-width:760px) and (max-height:700px){#dq{display:none}}
+@media(min-width:760px) and (max-height:520px){#menu{--cut:10px;grid-template-columns:250px minmax(0,1fr) 290px;gap:8px 0;padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:6px}#menu h1{font-size:30px}#d,#ver,#play_ h2,#play_ .tape{display:none}#menu .chip{height:38px;font-size:13px;padding:0 10px}.chip.ico{width:38px}
+ #play_{padding:10px;gap:6px;align-self:center}#menu #maps button{height:42px;font-size:12px}#maps{gap:4px}#menu #b{padding:8px 14px}#b b{font-size:25px}#b small{font-size:11px}#play_ .row button,#code,#play_ #go{height:38px;font-size:13px}#code{font-size:16px}#ms{font-size:11px}
+ #me_{gap:6px;align-self:center}#pf .card{padding:8px 10px;gap:9px}#pf .ava{width:42px;height:42px;font-size:24px}#pf .card b{font-size:18px}#pf .lvbadge{font-size:24px}#nav button{min-height:46px;padding:4px 10px;gap:8px;font-size:13px}#nav svg{width:21px;height:21px}#stage small{display:none}}
+@media(max-width:759px){#menu{grid-template:"top" auto "stage" minmax(150px,1fr) "me" auto "play" auto "ver" auto/minmax(0,1fr);gap:8px;padding-inline:12px;min-height:100%}#menu::before{background:linear-gradient(#0a0c12d9,transparent 16%,transparent 34%,#0a0c12e6 56%)}
+ #top{flex-wrap:wrap;gap:8px}#d{display:none}#tools{gap:4px;flex:1;justify-content:flex-end}#menu .chip{height:40px;padding:0 9px;font-size:12px;gap:5px}.chip.ico{width:40px}#tools svg{width:19px;height:19px}#so2 b{font-size:17px}#ev span,#aun{display:none}#menu h1{font-size:28px}
+ #stage{touch-action:pan-y}#stage small{bottom:4px}#dq{display:none}#nav{grid-template-columns:repeat(3,1fr);gap:4px}#nav button{flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:6px 2px;font-size:12px;text-align:center}#me_{gap:6px}
+ #pf .card{padding:8px 12px}#pf .ava{width:44px;height:44px;font-size:25px}#pf .card b{font-size:19px}#pf .lvbadge{font-size:26px}
+ #play_{padding:0 10px 8px;gap:7px}#play_ h2{display:none}#play_ .tape{height:7px;margin:0 -10px 2px}#maps{grid-template-columns:repeat(4,1fr);gap:4px}#menu #maps button{height:52px;padding:0 0 4px 6px;font-size:11px;letter-spacing:-.04em}#menu #b{padding:10px 16px}#b b{font-size:28px}#play_ .row button,#code{height:44px;font-size:14px}#code{font-size:16px}
+ body:not(.play) #cbtn{left:auto;right:12px;bottom:auto;top:64px}body:not(.play) #ebtn{left:auto;right:12px;bottom:auto;top:116px}body:not(.play) #chat{left:12px;translate:none;top:64px;bottom:auto}}
+@media(max-width:759px) and (max-height:700px){#menu{grid-template-rows:auto 150px auto auto auto}}
+@media(prefers-reduced-motion:reduce){#menu *,#b::after{animation:none!important}}
 </style></head><body>
 <canvas id="c"></canvas><div class="hud" id="hurt"></div>
 <div id="ads"><i></i><b></b><u></u></div><div id="sc" style="display:none;position:fixed;inset:0;pointer-events:none;background:linear-gradient(#000,#000) center/2px 100% no-repeat,linear-gradient(#000,#000) center/100% 2px no-repeat,radial-gradient(circle at center,transparent 0 36vmin,#000 36.5vmin)"></div>
@@ -254,11 +273,37 @@ body.touch #train{top:calc(62px + env(safe-area-inset-top,0px))}
 <div class="hud" id="alive">생존 <b class="num" id="an"></b></div><canvas class="hud" id="map" width="240" height="240"></canvas><div class="hud" id="warn" hidden>자기장 밖입니다. 안으로 이동하세요</div>
 <div class="hud" id="hp"><span class="num" id="hpt"></span><div id="track"><div id="fill"></div></div></div>
 <div class="hud num" id="ammo"></div><div class="hud" id="guns"><button data-w="p">1 권총</button><button data-w="s">2 산탄총</button><button data-w="r">3 소총</button><button data-w="n">4 저격총</button></div><button class="hud act" id="rl" style="bottom:calc(72px + env(safe-area-inset-bottom,0px))">장전 R</button><button class="hud act" id="zb" style="bottom:calc(122px + env(safe-area-inset-bottom,0px))">조준 F</button><button class="hud act" id="jb" style="bottom:calc(172px + env(safe-area-inset-bottom,0px))">점프</button><button class="hud act" id="cb" style="bottom:calc(222px + env(safe-area-inset-bottom,0px))">앉기</button>
-<div class="hud" id="feed"></div><div class="hud" id="blind" style="inset:0;background:#fff;opacity:0"></div><button class="hud" id="ng" style="left:12px;bottom:calc(196px + env(safe-area-inset-bottom,0px))"></button><button class="hud" id="nf" style="left:12px;bottom:calc(144px + env(safe-area-inset-bottom,0px))"></button><div class="hud num" id="cdn"></div><div id="joy" hidden><i></i></div><button class="hud" id="fire">발사</button><div id="up" hidden><div id="upc"></div><p>승급!</p><div id="upb"></div><b class="num" id="upn"></b><small>눌러서 계속</small></div><div id="chat"><div id="clog"></div><div id="cbox" hidden><input id="cin" maxlength="60" placeholder="메시지 입력 후 Enter" aria-label="채팅"><button id="csend">보내기</button></div><div id="epick" hidden></div></div><button id="cbtn" aria-label="채팅">💬</button><button id="ebtn" aria-label="이모티콘">😀</button><div id="train" class="hud" hidden><b>훈련장</b><div id="tstat"></div><div id="tlast"></div><button id="treset">기록 초기화</button><button id="texit">나가기</button></div><div id="menu"><div id="bg" aria-hidden="true"><div id="sun"></div><svg id="skyline" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#3a1f33" opacity=".7"><rect x="0" y="458" width="49" height="142"/><rect x="75" y="439" width="43" height="161"/><rect x="150" y="522" width="74" height="78"/><rect x="225" y="516" width="63" height="84"/><rect x="300" y="526" width="72" height="74"/><rect x="375" y="486" width="42" height="114"/><rect x="450" y="518" width="67" height="82"/><rect x="525" y="433" width="44" height="167"/><rect x="600" y="479" width="45" height="121"/><rect x="675" y="432" width="43" height="168"/><rect x="750" y="509" width="54" height="91"/><rect x="825" y="525" width="76" height="75"/><rect x="900" y="439" width="43" height="161"/><rect x="975" y="484" width="42" height="116"/><rect x="1050" y="506" width="58" height="94"/><rect x="1125" y="433" width="49" height="167"/><rect x="1200" y="402" width="47" height="198"/></g><g stroke="#140b14" stroke-width="5" fill="#140b14"><path d="M880 600V140M904 600V140M960 140H620M880 90L620 140M880 90L960 140M680 140v90" /><path d="M880 140l24 40M904 140l-24 40"/><path d="M880 180l24 40M904 180l-24 40"/><path d="M880 220l24 40M904 220l-24 40"/><path d="M880 260l24 40M904 260l-24 40"/><path d="M880 300l24 40M904 300l-24 40"/><path d="M880 340l24 40M904 340l-24 40"/><path d="M880 380l24 40M904 380l-24 40"/><path d="M880 420l24 40M904 420l-24 40"/><path d="M880 460l24 40M904 460l-24 40"/><path d="M880 500l24 40M904 500l-24 40"/><path d="M880 540l24 40M904 540l-24 40"/><rect x="650" y="230" width="60" height="14"/><path d="M1090 600V260M1114 600V260M1170 260H830M1090 210L830 260M1090 210L1170 260M890 260v90" /><path d="M1090 260l24 40M1114 260l-24 40"/><path d="M1090 300l24 40M1114 300l-24 40"/><path d="M1090 340l24 40M1114 340l-24 40"/><path d="M1090 380l24 40M1114 380l-24 40"/><path d="M1090 420l24 40M1114 420l-24 40"/><path d="M1090 460l24 40M1114 460l-24 40"/><path d="M1090 500l24 40M1114 500l-24 40"/><path d="M1090 540l24 40M1114 540l-24 40"/><rect x="860" y="350" width="60" height="14"/><path d="M130 600V280M154 600V280M50 280H390M130 230L390 280M130 230L50 280M330 280v90" /><path d="M130 280l24 40M154 280l-24 40"/><path d="M130 320l24 40M154 320l-24 40"/><path d="M130 360l24 40M154 360l-24 40"/><path d="M130 400l24 40M154 400l-24 40"/><path d="M130 440l24 40M154 440l-24 40"/><path d="M130 480l24 40M154 480l-24 40"/><path d="M130 520l24 40M154 520l-24 40"/><path d="M130 560l24 40M154 560l-24 40"/><rect x="300" y="370" width="60" height="14"/></g></svg><div id="embers"><i style="left:73%;animation-delay:-2.8s;animation-duration:10.9s"></i><i style="left:23%;animation-delay:-0.9s;animation-duration:9.4s"></i><i style="left:24%;animation-delay:-3.4s;animation-duration:9.3s"></i><i style="left:8%;animation-delay:-5.1s;animation-duration:9.7s"></i><i style="left:63%;animation-delay:-6.1s;animation-duration:8.6s"></i><i style="left:40%;animation-delay:-4.2s;animation-duration:11.5s"></i><i style="left:46%;animation-delay:-2.7s;animation-duration:10.8s"></i><i style="left:89%;animation-delay:-7.0s;animation-duration:6.5s"></i><i style="left:38%;animation-delay:-4.7s;animation-duration:11.3s"></i><i style="left:93%;animation-delay:-4.0s;animation-duration:9.7s"></i><i style="left:9%;animation-delay:-1.1s;animation-duration:8.5s"></i><i style="left:96%;animation-delay:-3.1s;animation-duration:11.6s"></i><i style="left:53%;animation-delay:-0.4s;animation-duration:10.0s"></i><i style="left:97%;animation-delay:-5.0s;animation-duration:10.7s"></i><i style="left:40%;animation-delay:-3.1s;animation-duration:8.1s"></i><i style="left:63%;animation-delay:-5.2s;animation-duration:8.7s"></i><i style="left:11%;animation-delay:-8.5s;animation-duration:8.8s"></i><i style="left:85%;animation-delay:-0.6s;animation-duration:10.4s"></i><i style="left:39%;animation-delay:-5.8s;animation-duration:12.0s"></i><i style="left:57%;animation-delay:-2.6s;animation-duration:8.3s"></i><i style="left:85%;animation-delay:-3.1s;animation-duration:11.6s"></i><i style="left:45%;animation-delay:-1.5s;animation-duration:6.7s"></i><i style="left:7%;animation-delay:-2.0s;animation-duration:7.7s"></i><i style="left:94%;animation-delay:-2.2s;animation-duration:8.3s"></i><i style="left:63%;animation-delay:-0.7s;animation-duration:8.7s"></i><i style="left:70%;animation-delay:-2.5s;animation-duration:6.8s"></i><i style="left:55%;animation-delay:-7.8s;animation-duration:7.7s"></i><i style="left:53%;animation-delay:-8.9s;animation-duration:10.1s"></i></div></div><div id="panel"><div class="tape"></div><div class="kicker">DEAD ROAD</div><h1 id="t">데드로드</h1><p id="d">해 질 녘 공사장에서 마지막 한 명이 되세요.</p>
-<button id="pf">프로필</button><div id="maps" class="row"></div><button id="au">🔐 로그인 / 회원가입</button><button id="tg">🎯 훈련장</button><button id="b">혼자 하기 (봇전)</button><button id="mb" disabled>빠른 매칭</button>
-<button id="mk" disabled>방 코드 만들기</button><div class="row"><input id="code" maxlength="12" placeholder="방 코드 입력" aria-label="방 코드"><button id="rb" disabled>입장</button></div><div id="lob" hidden><p>방 코드</p><b class="num" id="rc"></b><button id="cp">복사</button><div id="members"></div><button id="go" disabled>게임 시작</button></div>
-<div class="row"><button id="ev">📅 출석 이벤트</button><button id="gc">🎁 랜덤 뽑기</button></div><button id="sc2">👥 친구</button><button id="rp">🎖 로얄패스 · 퀘스트</button><button id="rk">🏆 랭크 · 진행도</button><button id="ch">🧍 내 캐릭터</button><button id="so">상점 · 코인 <span id="coin">0</span></button><button id="fs">⛶ 전체 화면</button><button id="snd"></button><p id="ms">멀티 연결 확인 중…</p>
-<details><summary>조작법</summary><p>이동 WASD, 조준 마우스, 발사 클릭<br>달리기 W 두 번 빠르게 (누르고 유지), 달리는 중 앉기로 슬라이딩<br>점프 스페이스, 앉기 C 또는 Shift<br>조준경 우클릭 또는 F, 장전 R, 총 1~4, 채팅 Enter, 이모티콘 B, 수류탄 G, 섬광탄 V (누르고 조준, 놓으면 던지기, 우클릭 취소)<br>터치: 왼쪽 끌기 이동 (끝까지 밀면 달리기), 오른쪽 누르면 사격, 끌면 조준</p></details></div></div>
+<div class="hud" id="feed"></div><div class="hud" id="blind" style="inset:0;background:#fff;opacity:0"></div><button class="hud" id="ng" style="left:12px;bottom:calc(196px + env(safe-area-inset-bottom,0px))"></button><button class="hud" id="nf" style="left:12px;bottom:calc(144px + env(safe-area-inset-bottom,0px))"></button><div class="hud num" id="cdn"></div><div id="joy" hidden><i></i></div><button class="hud" id="fire">발사</button><div id="up" hidden><div id="upc"></div><p>승급!</p><div id="upb"></div><b class="num" id="upn"></b><small>눌러서 계속</small></div><div id="chat"><div id="clog"></div><div id="cbox" hidden><input id="cin" maxlength="60" placeholder="메시지 입력 후 Enter" aria-label="채팅"><button id="csend">보내기</button></div><div id="epick" hidden></div></div><button id="cbtn" aria-label="채팅">💬</button><button id="ebtn" aria-label="이모티콘">😀</button><div id="train" class="hud" hidden><b>훈련장</b><div id="tstat"></div><div id="tlast"></div><button id="treset">기록 초기화</button><button id="texit">나가기</button></div><div id="menu"><div id="bg" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 5-4 5-4-5z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+<symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21q0-7 8-7t8 7"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 10v5M4.500 12.500h5M15 13.500h.01M18 11.500h.01"/></symbol>
+<symbol id="i-char" viewBox="0 0 24 24"><path d="M6 9q0-6 6-6t6 6zM4 9h16M8 12q0 4 4 4t4-4M5 21q1-4 5-4h4q4 0 5 4"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 8h13l5 0v3h-6v2h-4l-1 5H5l1.500-6H3z"/><path d="M18 8V6"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8Q7 8 7 5t5 3q5-6 5-3t-5 3"/></symbol>
+<symbol id="i-pass" viewBox="0 0 24 24"><path d="M8 3l4 6 4-6M12 9l1.800 3.700 4 .6-2.900 2.800.7 4-3.600-1.9-3.600 1.9.7-4-2.900-2.800 4-.6z"/></symbol>
+<symbol id="i-rank" viewBox="0 0 24 24"><path d="M7 4h10v5q0 5-5 5T7 9zM7 6H3q0 5 4.500 5M17 6h4q0 5-4.500 5M12 14v4M8 21h8M9 21q0-3 3-3t3 3"/></symbol>
+<symbol id="i-frnd" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2 20q0-6 7-6t7 6M16 5q3 0 3 3t-3 3M18 14q4 1 4 6"/></symbol>
+<symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></symbol>
+<symbol id="i-vs" viewBox="0 0 24 24"><path d="M4 4l12 12M20 4L8 16M13 19l6-6M11 19l-6-6M4 20l3-3M20 20l-3-3"/></symbol>
+</defs></svg>
+<header id="top"><div id="brand"><h1 id="t">데드로드</h1><p id="d">마지막 한 명이 되세요</p></div>
+<div id="tools"><button id="so2" class="chip" aria-label="코인 상점"><svg><use href="#i-coin"/></svg><b class="num" id="coin">0</b></button><button id="ev" class="chip"><svg><use href="#i-cal"/></svg><span>출석</span></button><button id="au" class="chip"><svg><use href="#i-user"/></svg><span id="aun">로그인</span></button><button id="hb" class="chip ico" aria-label="조작법" title="조작법"><svg><use href="#i-help"/></svg></button><button id="snd" class="chip ico"><svg><use href="#i-snd"/></svg></button><button id="fs" class="chip ico" aria-label="전체 화면" title="전체 화면"><svg><use href="#i-full"/></svg></button></div></header>
+<section id="me_" aria-label="내 정보"><button id="pf">프로필</button>
+<nav id="nav"><button id="ch"><svg><use href="#i-char"/></svg>내 캐릭터</button><button id="so"><svg><use href="#i-shop"/></svg>상점</button><button id="gc"><svg><use href="#i-gift"/></svg>랜덤 뽑기</button><button id="rp"><svg><use href="#i-pass"/></svg>로얄패스</button><button id="rk"><svg><use href="#i-rank"/></svg>랭크</button><button id="sc2"><svg><use href="#i-frnd"/></svg>친구</button></nav>
+<button id="dq" aria-label="오늘의 퀘스트"></button></section>
+<div id="stage" aria-label="내 캐릭터. 끌어서 돌리기"><small>끌어서 돌려 보기</small></div>
+<section id="play_" aria-label="게임 시작"><div class="tape"></div><h2>전장 선택</h2><div id="maps"></div>
+<button id="b"><b>게임 시작</b><small>혼자 하기 · 봇 19명</small></button>
+<div class="row"><button id="mb" disabled>빠른 매칭</button><button id="tg"><svg><use href="#i-aim"/></svg>훈련장</button></div>
+<div id="fr"><h2>친구와 하기</h2><div class="row"><input id="code" maxlength="12" placeholder="방 코드" aria-label="방 코드"><button id="rb" disabled>입장</button><button id="mk" disabled>방 만들기</button></div></div>
+<div id="lob" hidden><div class="row"><b class="num" id="rc"></b><button id="cp">복사</button></div><div id="members"></div><button id="go" disabled>게임 시작</button></div>
+<p id="ms" role="status">멀티 연결 확인 중…</p></section><small id="ver"></small></div>
+<div class="pop" id="help" hidden><h1>조작법</h1><table><tr><th>이동</th><td>W A S D</td><td>왼쪽 화면 끌기</td></tr><tr><th>달리기</th><td>W 빠르게 두 번</td><td>스틱 끝까지 밀기</td></tr><tr><th>슬라이딩</th><td>달리다 앉기</td><td>달리다 앉기</td></tr><tr><th>조준</th><td>마우스</td><td>오른쪽 화면 끌기</td></tr><tr><th>발사</th><td>클릭</td><td>발사 버튼</td></tr><tr><th>조준경</th><td>우클릭 · F</td><td>조준 버튼</td></tr><tr><th>점프 · 앉기</th><td>스페이스 · C, Shift</td><td>점프 · 앉기 버튼</td></tr><tr><th>장전 · 무기</th><td>R · 1~4</td><td>장전 · 아래 무기 버튼</td></tr><tr><th>수류탄 · 섬광탄</th><td>G · V 누르고 조준, 놓기</td><td>한 번 눌러 조준, 다시 눌러 던지기</td></tr><tr><th>채팅 · 이모티콘</th><td>Enter · B</td><td>위쪽 버튼</td></tr></table><button id="hx">닫기</button></div>
 <div id="shop" hidden><h1>상점</h1><div id="cats"><button data-c="skin">총 스킨</button><button data-c="fit">옷</button><button data-c="hat">모자</button><button data-c="aim">조준점</button><button data-c="log">킬로그</button><button data-c="emo">이모티콘</button><button data-c="kfx">처치 효과</button><button data-c="prof">프로필</button><button data-c="gacha">🎁 뽑기</button></div><p>보유 코인 <b id="coin2">0</b></p><canvas id="pv" width="340" height="190"></canvas><div id="ap" hidden></div><p id="sd"></p><button id="buy"></button><div id="list"></div><p>한 판마다 10코인, 앞선 순위 1명당 5코인, 우승 시 100코인 추가</p><button id="sx">닫기</button></div>
 <div id="prof" hidden><div id="mycard"></div><input id="nick" maxlength="12" placeholder="닉네임 바꾸기" aria-label="닉네임">
 <div id="tabs"><button data-t="info">스펙</button><button data-t="deco">꾸미기</button><button data-t="friends">친구</button></div>
@@ -283,7 +328,7 @@ let me,all,shots,items,walls,zone,on=false,keys={},mouse={x:0,y:0,down:false},to
 const rnd=()=>80+R()*(M-160);
 const near=(w,x,y,r)=>D(x-Math.max(w.x,Math.min(x,w.x+w.w)),y-Math.max(w.y,Math.min(y,w.y+w.h)))<r;
 const blocked=(x,y,r,z=0)=>walls.some(w=>w.top-15>z&&near(w,x,y,r));
-function spot(){let x,y;do{x=rnd();y=rnd()}while(blocked(x,y,30));return{x,y}}
+let clear=0;function spot(){let x,y;do{x=rnd();y=rnd()}while(blocked(x,y,30)||clear&&D(x-1230,y-1420)<clear);return{x,y}}
 let room=null,match=0,multi=false,lobby=false,used=0,shotNo=0,taken=new Set(),others=new Map(),met=false;
 function seeded(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
 const MAPS=[
@@ -658,7 +703,7 @@ function thumbChar(v){if(!cr_){cr_=new T.WebGLRenderer({alpha:true,antialias:tru
  const sc=new T.Scene(),cm=new T.PerspectiveCamera(36,240/264,1,200);cm.position.set(0,5,48);cm.lookAt(0,0,0);sc.add(new T.HemisphereLight(0xffffff,0x333344,1));
  const g=charModel(v.fit,v.hat,v.use);g.rotation.y=.5;sc.add(g);cr_.render(sc,cm);return cr_.domElement.toDataURL()}
 function profile(){const lv=level(save),xp=save.games*20+save.wins*100+save.hs*5,name=save.nick||myName||'생존자';
- {const bar=el('span',undefined,'pfxp'),f=el('i');f.style.width=xp%200/2+'%';bar.append(f);$('pf').replaceChildren(card(myCard(),name),bar,el('span','프로필 보기 ▶','pfgo'))}badges();
+ {const bar=el('span',undefined,'pfxp'),f=el('i');f.style.width=xp%200/2+'%';bar.append(f);$('pf').replaceChildren(card(myCard(),name),bar);$('pf').title='프로필 보기'}badges();
  $('mycard').replaceChildren(card(myCard(),name));
  for(const b of $('tabs').children)b.className=b.dataset.t==tab?'on':'';
  const body=$('pbody'),out=[];
@@ -697,7 +742,7 @@ function useAccount(id,first){acct=id;const v=readJSON(slot(id));
  if(!id){cloud=gRef;ready=!!gRef}
  try{localStorage.setItem('deadroad-user',id)}catch(_){}
  keep();$('sync').textContent=id?`아이디 ‘${id}’의 기록을 이 브라우저에 저장 중`:'손님 기록을 사용 중';authUI();shop();profile();applyAim();maps()}
-function authUI(){$('au').textContent=acct?`👤 ${acct} 로그인 중`:'🔐 로그인 / 회원가입';$('aout').hidden=!acct;$('aform').hidden=!!acct;$('awho').textContent=acct?`‘${acct}’ 계정으로 저장하고 있어요.`:'로그인하지 않으면 손님 기록에 저장돼요.'}
+function authUI(){$('aun').textContent=acct||'로그인';$('au').setAttribute('aria-label',acct?`${acct} 계정`:'로그인 / 회원가입');$('aout').hidden=!acct;$('aform').hidden=!!acct;$('awho').textContent=acct?`‘${acct}’ 계정으로 저장하고 있어요.`:'로그인하지 않으면 손님 기록에 저장돼요.'}
 let authBusy=false;
 async function auth(join){if(authBusy)return;const id=$('aid').value.trim().toLowerCase(),pw=$('apw').value,msg=t=>$('amsg').textContent=t;
  if(!/^[a-z0-9가-힣_]{2,16}$/.test(id))return msg('아이디는 2~16자의 한글, 영문, 숫자, _ 만 쓸 수 있어요.');
@@ -793,7 +838,10 @@ const CATS={skin:()=>SKINS.filter(k=>!k.pass||save.own.includes(k.id)).map(k=>({
 const REWARDS=[50,80,100,150,200,250,500],COST=200;
 const day=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const claimed=()=>!!save.att&&save.att.d>=day();
-function badges(){$('ev').textContent=claimed()?'📅 출석 완료':'📅 출석 보상 받기';$('ev').classList.toggle('new',!claimed());$('coin').textContent=save.coin;const c=claimables(),n=c.pass.length+c.q.length+c.w.length;$('rp').textContent=n?`🎖 로얄패스 · 퀘스트 (보상 ${n})`:'🎖 로얄패스 · 퀘스트';$('rp').classList.toggle('new',n>0)}
+function badges(){const e=$('ev'),done=claimed();e.classList.toggle('new',!done);e.lastChild.textContent=done?'출석 완료':'출석 보상 받기';e.setAttribute('aria-label',e.lastChild.textContent);$('coin').textContent=save.coin.toLocaleString();
+ const c=claimables(),n=c.pass.length+c.q.length+c.w.length;if(n)$('rp').dataset.n=n;else delete $('rp').dataset.n;$('rp').setAttribute('aria-label',n?`로얄패스 · 퀘스트, 받을 보상 ${n}개`:'로얄패스 · 퀘스트');
+ const q=qstate(save),h=el('h2','오늘의 퀘스트'),rows=DAILY.map(t=>[t,Math.min(t[2],q.p[t[0]]||0),q.got.includes(t[0])]).sort((a,b)=>a[2]-b[2]||b[1]/b[0][2]-a[1]/a[0][2]).slice(0,3);h.append(el('span',`${q.got.length}/${DAILY.length}`));
+ $('dq').replaceChildren(h,...rows.map(([t,v,got])=>{const r=el('span',undefined,v>=t[2]?'ok':''),b=el('i');b.style.setProperty('--p',v/t[2]*100+'%');r.append(el('span',t[1]),el('b',got?'완료':v>=t[2]?'받기':`${v}/${t[2]}`),b);return r}))}
 function attend(){const n=save.att?save.att.n:0,done=claimed(),cur=done?(n-1)%7:n%7;
  $('days').replaceChildren(...REWARDS.map((r,i)=>{const got=i<cur||(done&&i==cur),d=el('div',undefined,got?'got':i==cur?'today':'');d.append(el('small',`${i+1}일차`),el('b',got?'✔':i==6?'🎁':'🪙'),el('span',`${r} 코인`));return d}));
  $('claim').disabled=done;$('claim').textContent=done?'내일 다시 오세요':`${REWARDS[cur]} 코인 받기`}
@@ -881,7 +929,7 @@ function passUI(){const p=pstate(save),q=qstate(save),lv=plevel(p),c=claimables(
   for(const t of list){const n=Math.min(t[2],prog[t[0]]||0),row=el('div',undefined,'quest'),info=el('div'),bar=el('div',undefined,'xp'),f=el('i'),done=got.includes(t[0]);f.style.width=n/t[2]*100+'%';bar.append(f);
    info.append(el('b',t[1]),bar,el('small',`${n} / ${t[2]} · 보상 ${weekly?'300 XP + 200':'100 XP + 60'} 코인`));const b=el('button',done?'✔':'받기',!done&&n>=t[2]?'gold':'');b.disabled=done||n<t[2];b.onclick=()=>quest(t,weekly);row.append(info,b);out.push(row)}}
  body.replaceChildren(...out)}
-function shop(){$('coin').textContent=$('coin2').textContent=save.coin;
+function shop(){$('coin2').textContent=save.coin;badges();
  const items=CATS[cat](),has=k=>k.price===0||save.own.includes(k.key),used=k=>(save[k.slot]||'basic')===k.val;
  const k=items.find(x=>x.id===sel)||items.find(used)||items[0];sel=k.id;
  for(const b of $('cats').children)b.className=b.dataset.c==cat?'on':'';
@@ -1031,7 +1079,7 @@ let trauma=0,bob=0,bobK=0,dip=0,roll=0,swayX=0,swayY=0,pa=0,pp=0,raise=0,fovT=72
 function shake(v){if(!CALM)trauma=Math.min(1,trauma+v)}
 function dmgNum(h,v,head){const p=V(h.x,(h.z||0)+(h.c?32:56),h.y).project(cam);if(p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1)return;const e=document.createElement('div');e.className='dn'+(head?' hd':'');e.textContent=Math.round(v);e.style.left=(p.x+1)*50+Math.random()*3-1.5+'%';e.style.top=(1-p.y)*50+'%';$('dns').append(e);setTimeout(()=>e.remove(),700)}
 function streak(){const now=performance.now();combo=now-comboT<6000?combo+1:1;comboT=now;punch=1;shake(.18);const k=$('kb');k.textContent=['','처치!','더블 킬!','트리플 킬!','쿼드라 킬!','학살!'][Math.min(5,combo)];k.className='hud num k'+Math.min(5,combo);void k.offsetWidth;k.classList.add('go')}
-function resetFeel(){trauma=bob=bobK=dip=roll=swayX=swayY=fovX=punch=slideT=slideCd=combo=comboT=lightE=0;sprint=dash=false;seenLast=null;pa=me.a;pp=me.p;$('dns').replaceChildren();$('kb').className='hud num'}
+function resetFeel(){cam.visible=true;vw=0;trauma=bob=bobK=dip=roll=swayX=swayY=fovX=punch=slideT=slideCd=combo=comboT=lightE=0;sprint=dash=false;seenLast=null;pa=me.a;pp=me.p;$('dns').replaceChildren();$('kb').className='hud num'}
 function hurtDir(){if(me.last&&me.last!==seenLast){seenLast=me.last;const b=me.last.by;if(b&&b!==me){shake(.28);const e=$('dir');e.style.transform=`rotate(${Math.atan2(b.y-me.y,b.x-me.x)-me.a}rad)`;e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}}}
 function feel(dt,t){trauma=Math.max(0,trauma-dt*1.7);punch=Math.max(0,punch-dt*4);raise=Math.max(0,raise-dt*4);dip*=Math.exp(-9*dt);
  const sp=me.sp||0,run=me.vz==0&&!scope&&slideT<=0?Math.min(1.35,sp/190):0;bobK+=(run-bobK)*Math.min(1,dt*9);const step=Math.floor(bob/Math.PI);bob+=sp*dt*.052;
@@ -1124,6 +1172,38 @@ function draw(){
  ren.render(scene,cam);
  hud()}
 function loop(t){if(!on)return;pace(t-last);update(Math.max(0,Math.min(.05,(t-last)/1000)));last=t;draw();if(on)requestAnimationFrame(loop)}
+// lobby: the selected map rendered live with the player's own character in it
+const lcam=new T.PerspectiveCamera(34,1,2,4000);
+let lobScene=null,lobMap=-1,lobKey='',lobChar=null,lobSpin=.5,lobDrag=null,lobT=0,lobSlow=0,lobN=0,lobQ=0,lobW='',ptr={x:0,y:0,sx:0,sy:0};
+const POPS=['shop','prof','evp','gp','rankp','passp','fp','authp','charp','res','up','help'];
+function lobbyBuild(){lobMap=save.map||0;TH=MAPS[lobMap]||MAPS[0];zone={x:M/2,y:M/2,r:6000};R=seeded(40+lobMap);
+ // walls cycle container, tower, rebar by index; the hand-placed ones frame the character
+ walls=[[930,900,150,60,62],[1420,780,95,95,70],[1090,700,150,70,57],[1330,930,150,56,62],[800,740,90,90,70],[1230,560,150,80,57]].map(([x,y,w,h,top])=>({x,y,w,h,top}));
+ while(walls.length<36){const x=rnd(),y=rnd();if(y<1500&&(D(x-1200,y-1000)<560))R();else walls.push({x,y,w:40+R()*110,h:40+R()*110,top:[62,70,57][walls.length%3]})}
+ walls.push(...[[1098,1030,40,40,30],[1068,1078,40,40,34],[1290,1040,55,55,35],[1350,1036,55,55,70],[1262,985,90,22,26]].map(([x,y,w,h,top])=>({x,y,w,h,top,box:true})));
+ clear=320;build();clear=0;R=Math.random;cam.visible=false;views.zone.visible=false;lobScene=scene;lobChar=null;lobKey='';
+ const p=(r,h,y,c)=>add(scene,'disc',c,r,h,r,1200,y,1200);p(44,3,1.5,0x23272e);p(39,1,3.2,0x3a404b);const g=add(scene,'tor',new T.MeshBasicMaterial({color:0xffc21a}),41,41,5,1200,3.4,1200);g.rotation.x=Math.PI/2;
+ const f=views.fill=new T.SpotLight(0xfff0dc,1.05,460,.5,.7,1);f.position.set(1275,115,1345);f.target.position.set(1200,28,1200);scene.add(f,f.target)}
+function lobbyChar(){const k=[save.fit,save.hat,save.use].join();if(k===lobKey)return;lobKey=k;if(lobChar)scene.remove(lobChar);
+ const h=lobChar=charModel(save.fit||'basic',save.hat,save.use);h.scale.setScalar(1/.34);h.position.set(1200,3.7+11/.34,1200);scene.add(h);
+ const b=add(scene,'pad',new T.MeshBasicMaterial({map:tex('soft'),color:0,transparent:true,opacity:.7,depthWrite:false}),52,52,1,0,-10.95,0);b.scale.setScalar(17);b.rotation.x=-Math.PI/2;h.add(b)}
+function lobbyFrame(now){requestAnimationFrame(lobbyFrame);
+ if(on||document.hidden||$('menu').style.display=='none'||POPS.some(i=>!$(i).hidden)){lobT=0;return}
+ if(lobT&&now-lobT<(COARSE?30:14))return;const ms=lobT?now-lobT:16;lobT=now;
+ if(scene!==lobScene||lobMap!==(save.map||0)){lobbyBuild();lobT=0}lobbyChar();
+ if(ms<400){lobSlow+=ms;if(++lobN>=45){if(lobSlow/lobN>48&&lobQ<2){lobQ++;lobW=''}lobSlow=lobN=0}}
+ const w=c.clientWidth,h=c.clientHeight,tall=w<760,key=w+'x'+h+lobQ;if(!w||!h)return;
+ if(key!==lobW){lobW=key;ren.setPixelRatio(Math.min(devicePixelRatio||1,[1.5,1,.6][lobQ]));ren.setSize(w,h,false);lcam.aspect=w/h;lcam.clearViewOffset();const r=$('stage').getBoundingClientRect(),m=$('menu').getBoundingClientRect(),cy=r.top-m.top+r.height/2;
+  lcam.userData.d=(tall?66*h/Math.max(130,r.height):h<520?84:100)/2/Math.tan(lcam.fov*Math.PI/360);lcam.setViewOffset(w,h,w/2-(r.left+r.width/2),h/2-cy,w,h)}
+ const t=now/1000,s=CALM?0:1,k=Math.min(1,ms/250);ptr.sx+=(ptr.x-ptr.sx)*k;ptr.sy+=(ptr.y-ptr.sy)*k;
+ const a=.3+Math.sin(t*.16)*.05*s+ptr.sx*.06*s,d=lcam.userData.d;lcam.position.set(1200+Math.sin(a)*d,33+Math.sin(t*.23)*1.2*s-ptr.sy*4*s,1200+Math.cos(a)*d);lcam.lookAt(1200,31,1200);
+ lobChar.rotation.y=a+lobSpin;const m=lobChar.children[0];m.position.y=-11+Math.sin(t*1.9)*.09*s;m.rotation.z=Math.sin(t*.95)*.012*s;if(lobChar.userData.gun)animate(lobChar.userData.gun,t);
+ views.sky.position.copy(lcam.position);views.sky.material.uniforms.t.value=t;const u=views.motes.material.uniforms;u.t.value=t;u.e.value.copy(lcam.position);u.H.value=ren.domElement.height/2;
+ ren.render(scene,lcam);document.body.classList.add('stage')}
+requestAnimationFrame(lobbyFrame);
+{const s=$('stage');s.onpointerdown=e=>{lobDrag=e.clientX;s.setPointerCapture(e.pointerId);s.classList.add('used')};s.onpointermove=e=>{if(lobDrag!==null){lobSpin+=(e.clientX-lobDrag)*.012;lobDrag=e.clientX}};s.onpointerup=s.onpointercancel=()=>lobDrag=null;
+ addEventListener('pointermove',e=>{if(!on&&e.pointerType=='mouse'){ptr.x=e.clientX/innerWidth*2-1;ptr.y=e.clientY/innerHeight*2-1}})}
+$('so2').onclick=()=>$('so').click();$('hb').onclick=()=>$('help').hidden=false;$('hx').onclick=()=>$('help').hidden=true;$('dq').onclick=()=>{ptab='quest';$('rp').click()};
 onkeydown=e=>{keys[e.code]=true;if(on&&(e.code.startsWith('Arrow')||e.code=='Space'))e.preventDefault()};onkeyup=e=>keys[e.code]=false;
 addEventListener('keydown',e=>{if(e.repeat||e.code!='KeyW'&&e.code!='ArrowUp')return;const t=performance.now();dash=t-lastW<300;lastW=t});addEventListener('keyup',e=>{if(e.code=='KeyW'||e.code=='ArrowUp')dash=false});
 addEventListener('keydown',e=>{const k={Digit1:'p',Digit2:'s',Digit3:'r',Digit4:'n'}[e.code];if(k)pick(k);if(!e.repeat&&e.code=='KeyG')aimNade('g');if(!e.repeat&&e.code=='KeyV')aimNade('f');if(on&&e.code=='KeyF'&&!e.repeat)setScope(!scope)});
@@ -1201,7 +1281,9 @@ $('ev').onclick=()=>{attend();$('evp').hidden=false};$('claim').onclick=claim;$(
 $('rk').onclick=()=>{ranks();$('rankp').hidden=false};$('kx').onclick=()=>$('rankp').hidden=true;
 $('sc2').onclick=()=>{tab='friends';profile();$('nick').value=save.nick;$('prof').hidden=false};
 $('rp').onclick=()=>{passUI();$('passp').hidden=false};$('qx').onclick=()=>$('passp').hidden=true;for(const b of $('ptabs').children)b.onclick=()=>{ptab=b.dataset.p;passUI()};
-function maps(){$('maps').replaceChildren(...MAPS.map((m,i)=>{const b=el('button',m.n,(save.map||0)==i?'on':'');b.onclick=()=>{apply(v=>v.map=i);maps()};return b}))}
+const hx=c=>'#'+c.toString(16).padStart(6,'0'),SCENE=['<path d="M96 60V8h4v52M70 12h50v3H70zM78 14v12h2V14M10 60V38h22v22M36 60V30h16v30M116 60V42h26v18"/>','<path d="M20 60l12-34 12 34zM40 60l9-24 9 24zM100 60l14-38 14 38zM66 60V44h26v16"/>','<path d="M50 60l36-42 36 42zM22 60V34h5v10h5v-6h4v10h-9v12z"/>','<path d="M12 60V20h20v40M40 60V32h16v28M92 60V12h22v48M122 60V28h18v32"/><path fill="#ff3ea5" d="M62 24h24v10H62z"/><path fill="#2ff3e0" d="M96 20h14v3H96zM16 26h12v3H16z"/>'];
+function maps(){$('maps').replaceChildren(...MAPS.map((m,i)=>{const sel_=(save.map||0)==i,b=el('button',undefined,sel_?'on':'');b.setAttribute('aria-pressed',sel_);
+ b.innerHTML=`<svg viewBox="0 0 150 72" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="mg${i}" x2="0" y2="1"><stop stop-color="${m.sky[0]}"/><stop offset=".6" stop-color="${m.sky[1]}"/><stop offset=".85" stop-color="${m.sky[2]}"/></linearGradient></defs><rect width="150" height="72" fill="url(#mg${i})"/><g fill="#12141c" opacity=".8">${SCENE[i]}</g><rect y="59" width="150" height="13" fill="${hx(m.ground)}"/></svg>`;b.append(el('span',m.n));b.onclick=()=>{apply(v=>v.map=i);maps()};return b}))}
 maps();$('up').onclick=()=>$('up').hidden=true;
 const fb=$('fire');fb.onpointerdown=e=>{e.preventDefault();if(!fireT)fireT={id:e.pointerId,x:e.clientX,y:e.clientY}};
 fb.onpointermove=e=>{if(fireT&&fireT.id==e.pointerId&&on){look((e.clientX-fireT.x)*2,(e.clientY-fireT.y)*2);fireT.x=e.clientX;fireT.y=e.clientY}};
@@ -1233,7 +1315,7 @@ shop();profile();applyAim();login();
 $('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='1.2.1';{const v=document.createElement('small');v.id='ver';v.textContent='버전 '+VERSION+' · 동시 터치 개선';v.style.color='#ffc21a';$('d').after(v)}
+const VERSION='1.3.0';$('ver').textContent='버전 '+VERSION+' · 새 로비';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1275,7 +1357,7 @@ function music(){if(!ac)return;const want=!on&&!mute&&!document.hidden&&performa
   if(LEAD[i]!==null&&Math.floor(step/64)%2)tone(bgm,'square',hz(LEAD[i]+r),next,.22,.05);
   step++;next+=.13}}
 function click(go){if(mute||!audio())return;const t=ac.currentTime;tone(sfx,'square',go?440:660,t,.07,.12,go?880:990);if(go)tone(sfx,'triangle',880,t+.07,.18,.18,1320)}
-function label(){$('snd').textContent=mute?'🔇 소리 꺼짐':'🔊 소리 켜짐'}
+function label(){const b=$('snd');b.classList.toggle('off',mute);b.querySelector('use').setAttribute('href',mute?'#i-mute':'#i-snd');b.title=mute?'소리 켜기':'소리 끄기';b.setAttribute('aria-label',b.title)}
 addEventListener('pointerdown',()=>{if(!mute)audio()});addEventListener('keydown',()=>{if(!mute)audio()});
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,summary');if(!b||on)return;click(['b','mb','go','again','buy'].includes(b.id))},true);
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse')tone(sfx,'sine',520,ac.currentTime,.04,.06)});
