@@ -35,7 +35,7 @@ GFX=(()=>{
  // barrel in the unit box the game scales, plus a muzzle device at the tip
  function barrel(type,sk,g,len){const s=new T.Group(),m=metal(sk.barrel),x=matte(0x15171b),C=(q,a,b,l,z)=>{const c=new T.Mesh(new T.CylinderGeometry(a,b,l,18),q);c.rotation.x=-Math.PI/2;c.position.set(0,.5,z);s.add(c)},r={p:.42,s:.78,r:.46,n:.6}[type]||.5;C(m,r,r*1.12,len,-4.5-len/2);if(type=='r'){C(x,.72,.72,2.2,-4.5-len);for(let i=0;i<3;i++)C(m,.76,.76,.18,-3.9-len-i*.6)}if(type=='n'){C(x,.95,.95,2.6,-4.5-len);C(m,1,1,.4,-5.4-len);C(m,1,1,.4,-3.8-len)}if(type=='s')C(x,.92,.92,.7,-4.6-len);merge(s,g)}
  // gloved hands and sleeves in the outfit's colours
- function hands(k,g){const f=FITS.find(x=>x[0]==(save.fit||'basic'))||FITS[0],sl=matte(new T.Color(f[3]).lerp(new T.Color(0x3a4250),.28)),gl=matte({suit:0xf2f2f2,knight:0xb9c2d0,gold:0xe9c25a,hero:0xc4242c,basic:0xe0a030}[f[0]]||0x2a2f38),out=[];
+ function hands(k,g){const f=FITS.find(x=>x[0]==(save.fit||'basic'))||FITS[0],sl=matte(new T.Color(f[3]).lerp(new T.Color(0x3a4250),.28)),gl=matte({suit:0xf2f2f2,knight:0xb9c2d0,gold:0xe9c25a,hero:0xc4242c,basic:0xe0a030,maid:0xffffff,mascot:0xffe6bd,clown:0xffffff}[f[0]]||0x2a2f38),out=[];
   const one=(x,y,z,tx,ty,tz,fl)=>{const h=new T.Group(),K=kit(h,1);K.B(gl,2.5,2,2.6,.75,x,y,z,.2);for(let i=0;i<4;i++)K.B(gl,.62,1.5,.72,.28,x-fl*1.2,y+.75,z-1+i*.68,0,0,fl*.25);K.B(gl,.75,.8,1.7,.3,x+fl*1.15,y+.7,z-.4,.2);K.L(gl,[x,y-.3,z+.8],[x+(tx-x)*.22,y+(ty-y)*.22,z+(tz-z)*.22],1.25,1.35);K.L(sl,[x+(tx-x)*.2,y+(ty-y)*.2,z+(tz-z)*.2],[tx,ty,tz],1.7,2.5);const o=new T.Group();merge(h,o);g.add(o);out.push(o)};
   one(.1,-4.1,k=='p'?2.9:3.9,3.5,-8.5,16,1);if(k=='p')one(-1,-4.3,2.2,-9,-9.5,14,-1);else one(-.1,k=='s'?-2.6:-1.9,k=='n'?-6.5:-7.8,-11,-10,8,-1);return out}
  /* post-processing */
@@ -61,7 +61,7 @@ GFX=(()=>{
   const blade=new T.BufferGeometry(),v=[];for(let i=0;i<7;i++){const a=i*.9,l=.7+((i*37)%10)/18,x=Math.cos(a),z=Math.sin(a);v.push(x*.1-z*.09,0,z*.1+x*.09,x*.1+z*.09,0,z*.1-x*.09,x*.62*l,l,z*.62*l)}blade.setAttribute('position',new T.Float32BufferAttribute(v,3));blade.computeVertexNormals();
   if(!neon)inst(blade,Math.round(1000*q),(o,c,x,y)=>{const s=4+r()*7;o.position.set(x,0,y);o.rotation.set(0,r()*6,0);o.scale.set(s,s*(.7+r()*.6),s);c.setHex(snow?0x9fb6a8:sand?0xb59a4a:0x8a8446).lerp(new T.Color(snow?0xe8f0f6:0x6b7a3a),r()*.6)});
   inst(new T.BoxGeometry(1,1,1),Math.round(160*q),(o,c,x,y)=>{o.position.set(x,.6,y);o.rotation.set(0,r()*6,(r()-.5)*.08);const p=r();o.scale.set(p<.5?16+r()*14:5,1,p<.5?3:4);c.setHex(p<.5?0x8a6438:[0xb5452f,0x6b7178,0xd9a53a][Math.floor(r()*3)]).multiplyScalar(.7+r()*.4)})}
- const tone=()=>{const f=FITS.find(x=>x[0]==(save.fit||'basic'))||FITS[0];return{sl:matte(new T.Color(f[3]).lerp(new T.Color(0x3a4250),.28)),gl:matte({suit:0xf2f2f2,knight:0xb9c2d0,gold:0xe9c25a,hero:0xc4242c,basic:0xe0a030}[f[0]]||0x2a2f38)}};
+ const tone=()=>{const f=FITS.find(x=>x[0]==(save.fit||'basic'))||FITS[0];return{sl:matte(new T.Color(f[3]).lerp(new T.Color(0x3a4250),.28)),gl:matte({suit:0xf2f2f2,knight:0xb9c2d0,gold:0xe9c25a,hero:0xc4242c,basic:0xe0a030,maid:0xffffff,mascot:0xffe6bd,clown:0xffffff}[f[0]]||0x2a2f38)}};
  return{gun,barrel,hands,tone,render,scatter,post:P,metal,matte}})();
 // anything drawn before this file arrived is rebuilt with the new look
 if(GFX.gun){lobMap=-1;lobKey='';for(const k in thumbs)delete thumbs[k]}

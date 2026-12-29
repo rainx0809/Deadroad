@@ -937,7 +937,7 @@ const HATS=[['yellow','노랑 안전모',0,0xffc21a],['red','반장 안전모',8
 const AIMS=[['plus','기본 십자',0,'+','#fff'],['dot','점',50,'•','#ff4d4d'],['ring','링',100,'◎','#2ff3e0'],['cross','녹색 십자',100,'✛','#7dff4d'],['heart','하트',200,'♥','#ff6fb0'],['skull','해골',350,'☠','#ffffff'],['star','별',400,'✦','#ffe36b']];
 const KFX=[['none','없음',0,[]],['party','색종이 폭죽',200,[0xffc21a,0x62d26f,0xff5a9a,0x2ff3e0]],['ghost','영혼 승천',400,[0xbfe9ff,0xffffff]],['fire','화염 폭발',550,[0xff4a0a,0xffc21a]],['gold','황금 비',900,[0xffe36b,0xe8b923]]];
 const pick_=(l,id)=>l.find(x=>x[0]===id)||l[0];
-const FITS=[['basic','기본 작업복',0,0x3fa9ff,0x333a40],['vest','안전 조끼',100,0xff7a1a,0x26303a,'vest'],['army','위장 전투복',250,0x55663a,0x333d24,'pack'],['suit','검은 정장',350,0x15151c,0x15151c,'tie'],['ninja','그림자 닌자',450,0x26243a,0x101018,'scarf'],['knight','강철 기사',650,0x9aa6b8,0x5a6476,'armor'],['hero','붉은 망토',800,0x2040a0,0x15204a,'cape'],['cyber','사이버 슈트',950,0x14102a,0x0d0b1a,'neon'],['gold','황금 천사',1600,0xe8b923,0x9a7400,'wings']];
+const FITS=[['basic','기본 작업복',0,0x3fa9ff,0x333a40],['vest','안전 조끼',100,0xff7a1a,0x26303a,'vest'],['army','위장 전투복',250,0x55663a,0x333d24,'pack'],['suit','검은 정장',350,0x15151c,0x15151c,'tie'],['ninja','그림자 닌자',450,0x26243a,0x101018,'scarf'],['knight','강철 기사',650,0x9aa6b8,0x5a6476,'armor'],['clown','알록달록 광대',700,0xff5a86,0x35aef2,'ruffle'],['hero','붉은 망토',800,0x2040a0,0x15204a,'cape'],['cyber','사이버 슈트',950,0x14102a,0x0d0b1a,'neon'],['maid','메이드복',1100,0x262633,0xffffff,'apron'],['mascot','곰돌이 인형탈',1300,0xb9824f,0xffe6bd,'plush'],['gold','황금 천사',1600,0xe8b923,0x9a7400,'wings']];
 // character model, anime style: painted face, strand hair, cel shading. x is forward, z is right.
 // hit areas are unchanged: body up to 34, head 34 to 48
 const SKIN=0xffe3cf,LOOK={
@@ -1006,7 +1006,7 @@ function hair(K,L,hat,q){const c=shiny(L.hair,.5),c2=shiny(dim(L.hair,.86),.4),b
  if(cut=='twin')both(z=>{K.G('tor',lite(0xff3ea5),1.7,1.7,5,-2.5,45.6,z*8.800,.5*z);for(let i=0;i<3;i++)K.H(i==1?c:c2,[-2.5,45.8,z*8.600],[-4+i*1.2,45,z*(16+i)],[-5+i*2.2,22+i*3,z*(14.500+i*.8)],2.300,1.7,[0,40,0])});
  if(bare){for(const[x,y,z,X,Y,Z,w]of [[-2,49.2,1,-7,51.6,3.6,1.2],[-2,49.2,-1.5,-7.5,51,-4,1.2]])K.H(c,[x,y,z],[(x+X)/2+1,(y+Y)/2+1.500,(z+Z)/2],[X,Y,Z],w,.95,[0,38,0]);
   K.H(c,[1,49.4,.4],[2.500,53.5,1.4],[5.5,53,3.2],.55,.4,[0,41,0])}}
-function hero(p,id,hatId,o={}){const f=pick_(FITS,id),k=f[0],q=o.fine?2:1,K=kit(p,q),{B,O,G,L,S,H}=K,main=k=='basic'&&o.team?o.team:f[3],ink=0x20232b,look=LOOK[k],apart=[],metal=k=='knight'||k=='gold';
+function hero(p,id,hatId,o={}){const f=pick_(FITS,id),k={maid:'suit',mascot:'basic',clown:'vest'}[f[0]]||f[0],q=o.fine?2:1,K=kit(p,q),{B,O,G,L,S,H}=K,main=k=='basic'&&o.team?o.team:f[3],ink=0x20232b,look=LOOK[k],apart=[],metal=k=='knight'||k=='gold';
  const C={basic:{top:0xf6f3ee,pant:0x39414f,boot:0x8a5a34,sole:0xf2ece0,glove:0xffc83d,sleeve:main},vest:{top:0x3d4656,pant:0x2f3644,boot:0xe8ebf0,sole:0xff8a2a,glove:0x262b34,sleeve:0x3d4656},army:{top:0x5d6b46,pant:0x4a5538,boot:0x5a4634,sole:0x2a241e,glove:0x2c3028,sleeve:0x5d6b46},
   suit:{top:0xfbfbfd,pant:0x20212b,boot:0x15151c,sole:0x4a1a20,glove:0xf4f4f8,sleeve:0x262733},ninja:{top:0x2b2d42,pant:0x23253a,boot:0x1a1b2a,sole:0xc7304a,glove:0x1f2032,sleeve:0x2b2d42},knight:{top:0x3b4c78,pant:0x34426a,boot:0xcfd8e6,sole:0x8d99ae,glove:0xcfd8e6,sleeve:0x3b4c78},
   hero:{top:0x2c4fae,pant:0x24386f,boot:0xd63a3f,sole:0xffd257,glove:0xd63a3f,sleeve:0x2c4fae},cyber:{top:0x1f1d33,pant:0x1a182b,boot:0xf0f2fa,sole:0x2ff3e0,glove:0x1f1d33,sleeve:0xeef0fa},gold:{top:0xfffaf0,pant:0xf3ead6,boot:0xf0c04a,sole:0xfffaf0,glove:0xfffaf0,sleeve:0xfffaf0}}[k],accent={basic:0xffc83d,vest:0xf1ff5c,army:0xc9b06a,suit:0xd8364a,ninja:0xe23a52,knight:0xf2c14e,hero:0xffd257,cyber:0x2ff3e0,gold:0xf0c04a}[k];
@@ -1662,7 +1662,7 @@ shop();profile();applyAim();login();
 $('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='3.5.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='3.6.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1712,4 +1712,4 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse')tone(sfx,'sine',520,ac.currentTime,.04,.06)});
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
-</script><script src="char/rig.js?v=2.5.0"></script><script src="world.js?v=3.1.1"></script><script src="fun.js?v=3.3.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.2.0"></script><script src="props.js?v=3.2.0"></script><script src="stage.js?v=2.7.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.5.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.5.0"></script><script src="invite.js?v=2.7.0"></script><script src="board.js?v=3.1.0"></script></body></html>
+</script><script src="char/rig.js?v=3.6.0"></script><script src="world.js?v=3.1.1"></script><script src="fun.js?v=3.6.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.6.0"></script><script src="props.js?v=3.2.0"></script><script src="stage.js?v=2.7.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.5.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.5.0"></script><script src="invite.js?v=2.7.0"></script><script src="board.js?v=3.1.0"></script></body></html>
