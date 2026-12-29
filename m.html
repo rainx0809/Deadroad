@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>데드로드</title><meta name="theme-color" content="#0b0e14"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0e14;overscroll-behavior:none;-webkit-text-size-adjust:none}
+iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#171b22}
+#in{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+#turn{position:fixed;left:50%;top:50%;translate:-50% -50%;display:grid;justify-items:center;gap:12px;padding:22px 26px;border-radius:14px;background:#0b0e14ee;color:#fff;font:700 17px system-ui,sans-serif;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+#turn[hidden]{display:none}#turn i{width:34px;height:60px;border:4px solid #ffc21a;border-radius:8px;animation:t 1.8s ease-in-out infinite}@keyframes t{0%,20%{rotate:0deg}60%,100%{rotate:-90deg}}@media(prefers-reduced-motion:reduce){#turn i{animation:none;rotate:-90deg}}
+</style></head><body><div id="in"></div><div id="turn" hidden><i></i>휴대폰을 옆으로 돌려 주세요</div>
+<script>
+/* The phone version is always landscape. The game runs in a frame that is as wide as the long side of the screen; when the
+   phone is held upright (or its rotation is locked) the frame is turned by 90 degrees. Turning the phone never reloads the game. */
+if(!matchMedia('(pointer:coarse)').matches)location.replace('./'+location.search+location.hash);
+else{
+ const f=document.createElement('iframe'),q=new URLSearchParams(location.search),turn=document.getElementById('turn');q.set('in','1');
+ f.allow='fullscreen; autoplay; clipboard-write; clipboard-read; screen-wake-lock';f.title='데드로드';f.src='index.html?'+q+location.hash;
+ let hint=0,was;
+ function fit(){const w=innerWidth,h=innerHeight,s=getComputedStyle(document.getElementById('in')),n=k=>parseFloat(s['padding'+k])||0,up=h>w;
+  // stay clear of the notch; the home bar only covers a thin strip, so it is left alone when the phone lies on its side
+  const l=n('Left'),r=n('Right'),t=n('Top'),b=up?n('Bottom'):0,W=w-l-r,H=h-t-b;
+  // very small phones get the layout of a slightly larger one, drawn smaller
+  const L=up?H:W,S=up?W:H,k=Math.min(1,L/700);
+  f.style.width=L/k+'px';f.style.height=S/k+'px';f.style.transform=(up?`translate(${l+W}px,${t}px) rotate(90deg)`:`translate(${l}px,${t}px)`)+` scale(${k})`;
+  if(up!==was){const first=was===undefined;was=up;clearTimeout(hint);turn.hidden=!up||!first;if(up&&first)hint=setTimeout(()=>{turn.style.opacity=0;hint=setTimeout(()=>turn.hidden=true,450)},3200)}}
+ fit();document.body.prepend(f);for(const e of['resize','orientationchange'])addEventListener(e,()=>{fit();setTimeout(fit,250);setTimeout(fit,700)});
+ f.onload=()=>{try{f.contentWindow.focus()}catch(_){}};
+ // the game asks for this from inside its frame
+ window.deadroadFull=()=>{const d=document.documentElement;if(document.fullscreenElement)return document.exitFullscreen();return d.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})};
+}
+</script></body></html>

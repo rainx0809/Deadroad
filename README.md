@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-2.5.0_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-2.6.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -113,6 +113,8 @@
 | 노을과 크레인 | 눈발과 침엽수 | 모래바람과 피라미드 | 별밤과 네온사인 |
 
 ## 조작법
+
+휴대폰에서는 **항상 가로 화면**으로 나옵니다. 화면 회전 잠금이 켜져 있어도 휴대폰을 옆으로 돌리기만 하면 됩니다.
 
 <img src="docs/phone.webp" alt="휴대폰 가로 화면의 터치 버튼" width="46%" align="right">
 
