@@ -1,4 +1,4 @@
-/* Solo mode: level-ups, perks, bot classes, boss, supply drops, barrels, jump pads and events.
+/* Solo "perk" mode (save.mode; "classic" turns it off): level-ups, perks, bot classes, boss, supply drops, barrels, jump pads and events.
    Shares globals with index.html. Multiplayer never turns this on, so both sides keep identical rules. */
 FUN=(()=>{
  const E=id=>document.getElementById(id),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
@@ -20,13 +20,14 @@ FUN=(()=>{
  function inZone(m=.7){for(let i=0;i<60;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*Math.max(80,zone.r*m),x=zone.x+Math.cos(a)*r,y=zone.y+Math.sin(a)*r;if(x>60&&y>60&&x<M-60&&y<M-60&&!blocked(x,y,32))return{x,y}}return{x:zone.x,y:zone.y}}
  const need_=l=>14+l*10;
  /* setup runs right after index.html placed walls, players and items */
- function start(){S.on=!multi&&!training;S.open=false;pick3.hidden=true;box.hidden=!S.on;S.rockets=0;E('ban').className='';E('boss').hidden=true;document.querySelector('#guns [data-w=b]').hidden=true;if(!S.on)return;
+ function start(){S.on=!multi&&!training&&save.mode!='classic';S.open=false;pick3.hidden=true;box.hidden=!S.on;S.rockets=0;E('ban').className='';E('boss').hidden=true;document.querySelector('#guns [data-w=b]').hidden=true;
+  // nobody starts on top of the player
+  if(!multi)for(const e of all)if(e.bot&&D(e.x-me.x,e.y-me.y)<330)for(let i=0;i<30;i++){const p=spot();if(D(p.x-me.x,p.y-me.y)>450){Object.assign(e,p);break}}
+  if(!S.on)return;
   lv=1;xp=0;need=need_(1);own={};queue=0;gems=[];barrels=[];pads=[];drops=[];strikes=[];fires=[];t=0;evN=0;ev=null;slowT=0;phoenix=false;drone=null;droneCd=0;nadeCd=0;air=0;airAt=0;finale=0;boss=null;bossDone=false;maxAr=50;hintT=save.games>2?0:1;me.ar=50;S.first=false;S.hurtT=0;S.god=0;built=null;
-  const df=Math.max(-2,Math.min(5,save.dda||0)),names=[...NAMES].sort(()=>Math.random()-.5),fits=['basic','suit','hero','cyber','gold'].sort(()=>Math.random()-.5).slice(0,2);S.df=df;
+  const df=Math.max(-2,Math.min({hard:5,norm:3}[save.diff]||1,save.dda||0)),names=[...NAMES].sort(()=>Math.random()-.5),fits=['basic','suit','hero','cyber','gold'].sort(()=>Math.random()-.5).slice(0,2);S.df=df;
   const kinds=['rush','rush','snip','snip','tank','tank','bomb','bomb'];
   all.forEach((e,i)=>{e.ar=0;if(!e.bot)return;const k=i<=kinds.length?kinds[i-1]:'n',c=CLS[k];e.cls=k;e.name=names[i%names.length];e.sx=Math.random()<.5?'f':'m';e.fit=c.fit||fits[i%2];e.hat=HATS[Math.floor(Math.random()*HATS.length)][0];if(c.w){e.w=c.w;e.ammo=MAG[c.w]}if(c.ar)e.ar=c.ar;e.bt=3+Math.random()*4});
-  // nobody starts on top of the player
-  for(const e of all)if(e.bot&&D(e.x-me.x,e.y-me.y)<330)for(let i=0;i<30;i++){const p=spot();if(D(p.x-me.x,p.y-me.y)>380){Object.assign(e,p);break}}
   const free=()=>{for(let i=0;i<50;i++){const p=spot();if(!blocked(p.x,p.y,26)&&D(p.x-me.x,p.y-me.y)>70)return p}return spot()};
   for(let i=0;i<34;i++)barrels.push({...free(),hp:16});for(let i=0;i<12;i++)pads.push(free());for(let i=0;i<70;i++)gems.push({...free(),v:4,z:0,b:Math.random()*6});ui();icons()}
  const rk=()=>{const b=document.querySelector('#guns [data-w=b]');b.hidden=S.rockets<=0;b.textContent=(document.body.classList.contains('touch')?'로켓 ':'5 로켓 ')+S.rockets};
@@ -91,7 +92,7 @@ FUN=(()=>{
  function event(){let q=EV[Math.floor(Math.random()*EV.length)];if(q[0]==S.lastEv)q=EV[(EV.indexOf(q)+1)%EV.length];S.lastEv=q[0];ev={k:q[0],t:q[3]};ban(q[1],q[2],q[0]=='strike'?'bad':'r1');sound('go');if(q[0]=='strike'){const c=Math.random()<.6?{x:me.x+rs(160),y:me.y+rs(160)}:inZone(.6);for(let i=0;i<9;i++){const a=Math.random()*6.283,r=Math.random()*230;strikes.push({x:c.x+Math.cos(a)*r,y:c.y+Math.sin(a)*r,t:2.600+i*.38})}}}
  const grav=()=>S.on&&ev&&ev.k=='moon'?.42:1;
  const o3=T?new T.Object3D():null,cA=T?new T.Color(0x5be1ff):null,cB=T?new T.Color(0xffd34d):null;
- function tick(dt){if(!S.on)return;t+=dt;slowT=Math.max(0,slowT-dt);S.god=Math.max(0,(S.god||0)-dt);if(me.vz==0)air=0;S.hurtT=(S.hurtT||0)+dt;if(S.hurtT>5&&me.hp<60)me.hp=Math.min(60,me.hp+6*dt);if(!S.first){S.first=true;S.god=6;queue++;offer()}if(has('reg'))me.hp=Math.min(100,me.hp+2*has('reg')*dt);
+ function tick(dt){if(!S.on)return;t+=dt;slowT=Math.max(0,slowT-dt);S.god=Math.max(0,(S.god||0)-dt);if(me.vz==0)air=0;S.hurtT=(S.hurtT||0)+dt;if(!S.first){S.first=true;S.god=6;queue++;offer()}if(has('reg'))me.hp=Math.min(100,me.hp+2*has('reg')*dt);
   if(hintT&&t>1.500){hintT=0;ban('파란 보석을 모으세요','레벨이 오르면 능력을 고를 수 있어요','r0')}
   if(has('nade')&&(nadeCd-=dt)<=0){nadeCd=10/has('nade');if(me.nade.g<3){me.nade.g++;nadeHud()}}
   if(ev&&(ev.t-=dt)<=0)ev=null;const sched=[[18,drop],[34,event],[46,()=>!bossDone&&all.length>3&&spawnBoss()],[58,drop],[72,event],[92,drop],[106,event],[126,event],[140,drop]];while(evN<sched.length&&t>=sched[evN][0])sched[evN++][1]();

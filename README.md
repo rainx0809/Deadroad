@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-2.0.0_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-2.1.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -41,6 +41,18 @@
 
 ## 혼자 하기: 봇 19명과 생존전
 
+로비에서 두 모드 중 하나를 고르세요.
+
+| | ⚡ 능력 모드 | 🎯 일반 모드 |
+|:--|:--|:--|
+| **승부** | 능력을 골라 점점 강해지기 | 능력 없이 총 실력만 |
+| **봇** | 병과 4종과 보스 | 모두 같은 조건 |
+| **맵 요소** | 보급품, 이벤트, 드럼통, 점프대 | 기본 아이템만 |
+
+난이도는 **쉬움 · 보통 · 어려움** 중에서 고릅니다. 쉬울수록 봇의 조준과 반응이 느리고, 한꺼번에 덤비는 수도 줄어듭니다. 처음에는 쉬움으로 시작합니다.
+
+아래 내용은 모두 **능력 모드**에 나옵니다.
+
 ### 능력 카드
 
 | 등급 | 능력 |
@@ -64,7 +76,7 @@
 
 - **보급품 투하:** 노란 빛기둥으로 달려가면 로켓포, 보호막, 희귀 이상 능력을 얻습니다.
 - **깜짝 이벤트:** 경험치 2배 골드 러시, 저중력, 폭격 경보 중 하나가 찾아옵니다.
-- **맞춤 난이도:** 이기면 봇이 강해지고, 일찍 탈락하면 약해집니다.
+- **맞춤 난이도:** 고른 난이도 안에서 이기면 봇이 조금 강해지고, 일찍 탈락하면 약해집니다.
 
 ## 함께 하기
 
