@@ -112,9 +112,9 @@ WORLD=(()=>{
  function place(items){loot.forEach(([x,y,z],i)=>{const o=items[items.length-1-i];if(o)Object.assign(o,{x,y,z:floorAt(x,y,z+4)})})}
  /* ---------- path finding: nodes on a 40-unit grid, several per cell where one can stand on different levels ---------- */
  const Q=60;
- function sim(x,y,z,X,Y){const d=D(X-x,Y-y),n=Math.max(1,Math.ceil(d/9));for(let i=1;i<=n;i++){const p=x+(X-x)*i/n,q=y+(Y-y)*i/n;if(blocked(p,q,14,z))return NaN;z=floorAt(p,q,z)}return z}
+ function sim(x,y,z,X,Y){const d=D(X-x,Y-y),n=Math.max(1,Math.ceil(d/9));for(let i=1;i<=n;i++){const p=x+(X-x)*i/n,q=y+(Y-y)*i/n;if(!fits(p,q,z))return NaN;z=floorAt(p,q,z)}return z}
  function nav(){const x=[],y=[],z=[],cell=Array.from({length:Q*Q},()=>[]),out=[],inn=[],put=(c,X,Y,Z)=>{for(const i of cell[c])if(Math.abs(z[i]-Z)<9)return i;const i=x.length;x.push(X);y.push(Y);z.push(Z);out.push([]);inn.push([]);cell[c].push(i);return i};
-  for(let c=0;c<Q*Q;c++){const X=(c%Q)*40+20,Y=(c/Q|0)*40+20,g=ground(X,Y);if(!blocked(X,Y,14,g))put(c,X,Y,floorAt(X,Y,g))}
+  for(let c=0;c<Q*Q;c++){const X=(c%Q)*40+20,Y=(c/Q|0)*40+20,g=ground(X,Y);if(fits(X,Y,g))put(c,X,Y,floorAt(X,Y,g))}
   for(let i=0;i<x.length&&i<9000;i++){const a=x[i]/40|0,b=y[i]/40|0;for(const[p,q]of[[1,0],[-1,0],[0,1],[0,-1]]){const A=a+p,B_=b+q;if(A<0||B_<0||A>=Q||B_>=Q)continue;const X=A*40+20,Y=B_*40+20,Z=sim(x[i],y[i],z[i],X,Y);if(Z!==Z)continue;const j=put(B_*Q+A,X,Y,Z);out[i].push(j);inn[j].push(i)}}
   return NAV={x,y,z,cell,out,inn,f:new Map()}}
  function node(X,Y,Z){const a=X/40|0,b=Y/40|0;let n=-1,s=1e9;for(let j=b-1;j<=b+1;j++)for(let i=a-1;i<=a+1;i++){if(i<0||j<0||i>=Q||j>=Q)continue;for(const k of NAV.cell[j*Q+i]){const v=D(NAV.x[k]-X,NAV.y[k]-Y)+Math.abs(NAV.z[k]-Z)*2.5;if(v<s&&NAV.out[k].length){s=v;n=k}}}return n}
