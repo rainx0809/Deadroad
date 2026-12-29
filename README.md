@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-2.6.1_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-2.7.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -55,10 +55,12 @@
 <td width="50%"><img src="docs/team.webp" alt="파랑팀과 빨강팀이 싸우고 위쪽에 팀 점수가 보이는 화면"></td>
 <td width="50%"><img src="docs/victory.webp" alt="승리한 팀 다섯 명이 무대에서 환호하는 결과 화면"></td>
 </tr>
+<tr><td colspan="2"><img src="docs/mvp.webp" alt="파랑팀 MVP가 조명을 받으며 환호하는 화면"></td></tr>
 </table>
 
 - **20킬을 먼저 채운 팀이 이깁니다.** 쓰러지면 3초 뒤 우리 진영에서 부활하고, 부활 직후 2초 남짓은 피해를 받지 않습니다.
 - **혼자서도, 친구와도** 할 수 있습니다. 방에서는 방장이 팀전을 고르고, 원하는 팀으로 옮길 수 있습니다. 빈자리는 봇이 채웁니다.
+- **MVP:** 이긴 팀에서 가장 많이 처치한 사람이 무대에 먼저 나옵니다. 내가 뽑히면 50코인을 더 받고, 프로필에 횟수가 쌓입니다.
 - 같은 팀은 서로 피해를 주지 않습니다. 머리 위 화살표가 우리 팀 표시입니다.
 
 ## 혼자 하기: 봇 19명과 생존전
@@ -103,7 +105,7 @@
 
 ## 함께 하기
 
-빠른 매칭으로 만나거나 방 코드로 친구를 부르세요. 채팅과 이모티콘도 됩니다.
+빠른 매칭으로 만나거나, 방에서 **친구 초대**를 눌러 접속 중인 친구를 바로 부르세요. 받은 사람은 알림에서 한 번만 누르면 들어옵니다. 방 코드로도 입장할 수 있고, 채팅과 이모티콘도 됩니다.
 멀티플레이는 능력 카드 없이 **모두 같은 조건**으로 겨루는 실력전입니다.
 
 ## 전장
@@ -157,6 +159,7 @@ fun.js          혼자 하기 규칙: 능력, 봇 병과, 보스, 보급품, 이
 gfx.js          총 모델, 빛 번짐과 색 보정, 바닥 장식
 team.js         5대5 팀전: 진영, 부활, 점수, 방에서 봇 동기화
 stage.js        승리·패배 무대
+invite.js       친구를 방으로 초대하기
 icons.js        직접 그린 아이콘과 이모티콘
 char/rig.js     캐릭터 조립, 만화풍 셰이더, 실시간 애니메이션
 char/geo.bin    캐릭터 형상 (원거리용 간소화 모델 포함)

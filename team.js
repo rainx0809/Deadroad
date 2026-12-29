@@ -43,7 +43,7 @@ TEAM=(()=>{
   setScope(false);aim=null;mouse.down=false;fireT=null;duck=false;dead.querySelector('small').textContent=by&&by!==me?`${who(by)}에게 당했습니다`:'쓰러졌습니다';dead.hidden=false}
  /* state of another human: score, bots if that device runs them, winner */
  function peer(id,q,o){if(o.team===undefined)o.team=tm[id]===1?1:0;o.safe=q.pt?1e9:0;if(Number.isFinite(q.dk)){const s=src[id]||(src[id]={t:o.team,n:0});s.n=Math.max(s.n,q.dk)}
-  if(!hosting&&id===lead()){if(Array.isArray(q.bd)&&q.bd.every(Number.isFinite)){bd=[0,1].map(t=>Math.max(bd[t],q.bd[t]));src.bots0={t:0,n:bd[0]};src.bots1={t:1,n:bd[1]}}if(Array.isArray(q.bs))q.bs.forEach(apply_);if(q.wt===0||q.wt===1)finish(q.wt)}}
+  if(!hosting&&id===lead()){if(Array.isArray(q.bd)&&q.bd.every(Number.isFinite)){bd=[0,1].map(t=>Math.max(bd[t],q.bd[t]));src.bots0={t:0,n:bd[0]};src.bots1={t:1,n:bd[1]}}if(Array.isArray(q.bs))q.bs.forEach(apply_);if(q.wt===0||q.wt===1)finish(q.wt,q.mv)}}
  function apply_(a){if(!Array.isArray(a)||!a.slice(1,7).every(Number.isFinite))return;const b=bots[a[0]],[,x,y,an,z,c,hp,safe,f,k]=a;if(!b||!b.remote)return;
   const far=D(x-b.x,y-b.y)>220;b.x+=(x-b.x)*(far?1:.35);b.y+=(y-b.y)*(far?1:.35);b.a=an;b.z=z;b.c=!!c;b.safe=safe?1e9:0;
   if(hp<=0&&!b.dead){b.dead=true;b.hp=0;all=all.filter(e=>e!==b);if(Array.isArray(k)){const own=k[4]===myTag;if(own){tally.kills++;boom(b)}feed(k[1]&&String(k[1]).slice(0,14),k[2],k[3],b.name,own,k[5]);note(b.tag,k[4]||undefined)}}
@@ -61,8 +61,11 @@ TEAM=(()=>{
   if(me.hp<=0)dead.querySelector('b').textContent=Math.max(1,Math.ceil(me.back-S.t));
   if(!S.solo){const pt=me.safe>S.t?1:0;if(pt!==S.pt){S.pt=pt;room.presence({pt})}
    if(hosting&&S.t-sent>.066){sent=S.t;room.presence({bd,bs:bots.map(b=>[b.bi,Math.round(b.x),Math.round(b.y),+b.a.toFixed(2),Math.round(b.z),b.c?1:0,Math.ceil(Math.max(0,b.hp)),b.safe>S.t?1:0,b.fe||0,b.kd||0])})}}
-  hud();const w=score[0]>=GOAL?0:score[1]>=GOAL?1:null;if(w!==null){if(S.solo||hosting){if(!S.solo)room.presence({wt:w});finish(w)}else if((looseT+=dt)>3)finish(w)}}
- function finish(w){if(S.over!==null)return;S.over=w;fin=.5;dead.hidden=true;hud()}
+  hud();const w=score[0]>=GOAL?0:score[1]>=GOAL?1:null;if(w!==null){if(S.solo||hosting){if(!S.solo)room.presence({wt:w,mv:best(w)});finish(w)}else if((looseT+=dt)>3)finish(w)}}
+ /* MVP: most kills in the winning team, fewer deaths on a tie. The device that runs the bots decides, so everybody sees the same one */
+ const best=w=>(table().find(r=>r.team===w)||{}).tag;
+ function mvp(){const L=table(),r=L.find(r=>r.tag===S.mv&&r.team===S.over)||L.find(r=>r.team===S.over);return r&&r.k>0?r:null}
+ function finish(w,mv){if(S.over!==null)return;S.over=w;S.mv=typeof mv=='string'?mv:best(w);fin=.5;dead.hidden=true;hud()}
  let score=[0,0];
  function hud(){score=[0,0];for(const k in src)score[1-src[k].t]+=src[k].n;S.score=score;const s=score.join();if(s===shown)return;const [a,b]=bar.querySelectorAll('div');for(const[i,e]of[[0,a],[1,b]]){const n=e.querySelector('b'),v=String(Math.min(GOAL,score[i]));if(n.textContent!==v){n.textContent=v;n.classList.remove('hit');void n.offsetWidth;if(shown!=='')n.classList.add('hit')}e.querySelector('i').style.setProperty('--v',Math.min(1,score[i]/GOAL))}
   if(shown!==''&&!S.over)for(const i of[0,1])if(score[i]===GOAL-5&&+shown.split(',')[i]<GOAL-5)toast(`${NM[i]} 승리까지 5킬!`,i);shown=s}
@@ -77,7 +80,7 @@ TEAM=(()=>{
    for(const s of[-1,1]){const px=x+(t?95:-95),pz=y+s*105;add(scene,'tube',0xd7dde8,2.4,96,2.4,px,48,pz);const g=new T.PlaneGeometry(40,24,10,1),P=g.attributes.position;for(let i=0;i<P.count;i++)P.setZ(i,Math.sin((P.getX(i)+20)*.2)*2.4);const q=new T.Mesh(g,new T.MeshLambertMaterial({color:HEX[t],side:T.DoubleSide}));q.position.set(px+(t?-21:21),82,pz);scene.add(q)}})}
  function map(g,k){if(!S.on)return;BASE.forEach(([x,y],t)=>{g.fillStyle=CSS[t]+'66';g.beginPath();g.arc(x*k,y*k,15,0,7);g.fill()});for(const o of all){if(o===me||o.hp<=0)continue;if(o.team!==me.team&&!(S.t-(o.ft??-9)<1.4))continue;g.fillStyle=CSS[o.team];g.beginPath();g.arc(o.x*k,o.y*k,5,0,7);g.fill()}}
  /* final table, best first inside each team */
- function table(){const L=[{tag:myTag,e:me,me:true},...bots.filter(b=>!b.res).map(e=>({tag:e.tag,e})),...[...others.values()].map(e=>({tag:e.tag,e}))];return L.map(({tag,e,me:m})=>({name:m?who(me):e.name,team:e.team||0,me:!!m,k:(stat[tag]||{k:0}).k,d:(stat[tag]||{d:0}).d,e})).sort((a,b)=>b.k-a.k||a.d-b.d)}
+ function table(){const L=[{tag:myTag,e:me,me:true},...bots.filter(b=>!b.res).map(e=>({tag:e.tag,e})),...[...others.values()].map(e=>({tag:e.tag,e}))];return L.map(({tag,e,me:m})=>({tag,name:m?who(me):e.name,team:e.team||0,me:!!m,k:(stat[tag]||{k:0}).k,d:(stat[tag]||{d:0}).d,e})).sort((a,b)=>b.k-a.k||a.d-b.d)}
  /* room: balanced teams; a player may ask for a side */
  function assign(q){const o={},n=[0,0],put=(p,t)=>{o[p.peer]=t;n[t]++};for(const p of q){const w=p.presence.tw;if((w===0||w===1)&&n[w]<SIZE)put(p,w)}for(const p of q)if(o[p.peer]===undefined)put(p,n[0]<=n[1]?0:1);return o}
- return Object.assign(S,{start,skip,fair,goal,los,shot,died,peer,note,tick,scale,color,dress,build,map,table,assign,finish,dbg:{get bots(){return bots},get hosting(){return hosting},get src(){return src},get stat(){return stat},BASE}})})();
+ return Object.assign(S,{start,mvp,skip,fair,goal,los,shot,died,peer,note,tick,scale,color,dress,build,map,table,assign,finish,dbg:{get bots(){return bots},get hosting(){return hosting},get src(){return src},get stat(){return stat},BASE}})})();
