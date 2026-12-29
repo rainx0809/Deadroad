@@ -69,5 +69,21 @@ RIG=(()=>{
   if(r.gh)r.gh.position.x=6.500-B[CH][0]-(m.kick||0)*.9}
  function idle(r,t,calm){const s=calm?0:1,b=r.b,B=r.B,q=Math.sin(t*1.900);b[H].position.y=B[H][1]+q*.05*s;b[H].position.z=B[H][2]-.35+Math.sin(t*.8)*.12*s;b[H].rotation.set(-.03,0,0);b[SP].rotation.set(.02,Math.sin(t*.5)*.02*s,-q*.008*s);b[CH].rotation.set(.02,0,.03+q*.012*s);b[HD].rotation.set(-.04+Math.sin(t*.7)*.03*s,Math.sin(t*.43)*.14*s,Math.sin(t*.9)*.025*s);
   const i=r.me.morphTargetInfluences,w=t%4.300,k=calm?0:w<.07?w/.07:w<.16?1-(w-.07)/.09:0;if(i){i[0]=k;i[1]=r.sex=='f'?.12:0;if(r.ink){r.ink.morphTargetInfluences[0]=i[0];r.ink.morphTargetInfluences[1]=i[1]}}}
+ /* end of a match. k picks the dance: jumping with both fists, a one-arm pump, or clapping overhead */
+ const face=(r,t,w,calm)=>{const i=r.me.morphTargetInfluences;if(!i)return;const q=t%3.7;i[0]=calm?0:Math.max(w,q<.07?q/.07:q<.16?1-(q-.07)/.09:0);if(r.ink){r.ink.morphTargetInfluences[0]=i[0]}};
+ function cheer(r,t,k,calm){const b=r.b,B=r.B,v=k%3,T_=calm?.3:t*(v==1?5.2:6.2),s=Math.sin(T_),hop=calm?0:Math.max(0,s),land=calm?0:Math.max(0,-s);
+  b[H].position.y=B[H][1]+(v==1?hop*1.1:hop*6.5)-land*2.4;b[H].position.z=B[H][2]+(v==1?Math.sin(T_*.5)*1.3:0);b[H].rotation.set(v==1?Math.sin(T_*.5)*.08:0,v==2?Math.sin(T_*.5)*.3:0,-land*.12);b[SP].rotation.set(0,Math.sin(T_*.5)*.1,-land*.08);b[CH].rotation.set(v==1?-Math.sin(T_*.5)*.1:0,0,.1+hop*.06);b[NK].rotation.z=.06;b[HD].rotation.set(Math.sin(T_*.5)*.1,Math.sin(T_*.25)*.16,.12+hop*.08);
+  const up=43+hop*2.4-land*3;
+  if(v==0){reach(r,1,[1.5,up,8.200],[-.6,-.1,1],[.1,1,.15],[1,0,-.2]);reach(r,-1,[1.5,up,-8.200],[-.6,-.1,-1],[.1,1,-.15],[1,0,.2])}
+  else if(v==1){const g=calm?1:.5+.5*s;reach(r,1,[4.5-g*2.5,33+g*11,6.4+g*1.2],[-.4,-.8,1],[.15,1,0],[.3,0,-1]);reach(r,-1,[1.2,22.900,-5.5*(r.sex=='f'?.9:1)],[-.75,.1,-1],[.75,-.55,.35],[.2,-.3,1])}
+  else{const g=calm?4:1.2+Math.abs(Math.sin(T_))*5.5;reach(r,1,[3,44,g],[-.6,-.1,1],[.1,1,-.1],[0,0,-1]);reach(r,-1,[3,44,-g],[-.6,-.1,-1],[.1,1,.1],[0,0,1])}
+  for(const[t_,k_,f,i]of[[LT,LK,LF,1],[RT,RK,RF,-1]]){const lift=v==1?Math.max(0,Math.sin(T_*.5)*i)*.5:hop*(i>0?.95:.35),a=lift+land*.5;b[t_].rotation.set(i*.07,0,a);b[k_].rotation.z=-(lift*1.5+land*.95);b[f].rotation.z=(v==1?0:-hop*.45)+land*.4}
+  face(r,t,0,calm)}
+ /* down on one knee, hand at the brow, a slow shake of the head and now and then a fist on the ground */
+ function slump(r,t,k,calm){const b=r.b,B=r.B,q=calm?0:Math.sin(t*1.5+k),go=calm?1:Math.min(1,Math.max(0,t-.25)/.7),e=go*go*(3-2*go),c=k%2?.0:1;
+  if(c){b[H].position.y=B[H][1]-9.6*e;b[H].rotation.set(0,0,-.22*e);b[LT].rotation.set(.08,0,1.78*e);b[LK].rotation.z=-1.72*e;b[LF].rotation.z=.16*e;b[RT].rotation.set(-.06,0,.62*e);b[RK].rotation.z=-1.98*e;b[RF].rotation.z=-.5*e;
+   b[SP].rotation.set(0,0,-.26*e);b[CH].rotation.set(0,0,(-.2+q*.02)*e);b[NK].rotation.z=-.2*e;b[HD].rotation.set(0,(calm?0:Math.sin(t*.9)*.14)*e,.44*e);reach(r,1,[6.2*e+2,22-1.5*e,4.4],[-.2,.1,1],[.7,-.7,-.1],[0,-1,0]);reach(r,-1,[7.6*e+1,21-1.5*e,-4.2],[-.2,.1,-1],[.7,-.7,.1],[0,-1,0])}
+  else{b[H].position.y=B[H][1]-.5*e;b[H].rotation.set(0,0,-.06*e);b[LT].rotation.set(.07,0,.12*e);b[LK].rotation.z=-.2*e;b[RT].rotation.set(-.07,0,.04);b[RK].rotation.z=-.12*e;b[SP].rotation.set(0,0,-.16*e);b[CH].rotation.set(0,0,(-.2+q*.02)*e);b[NK].rotation.z=-.2*e;b[HD].rotation.set(0,(calm?0:Math.sin(t*.8+k)*.16)*e,.16*e);reach(r,1,[3.2,19.5,5.6],[-.6,-.3,1],[.25,-1,0],[0,0,-1]);reach(r,-1,[3.2,19.5,-5.6],[-.6,-.3,-1],[.25,-1,0],[0,0,1])}
+  face(r,t,.35*e,calm)}
  const lod=(r,far)=>{if(r.fine||far===r.far)return;r.far=far;r.me.geometry=geom(r.bn,r.hn,far)};
- return{ready,make,move,idle,heroPose,lod,get stamp(){return stamp},get failed(){return failed},b:{H,CH,HD,LU,RU}}})();
+ return{ready,make,move,idle,cheer,slump,heroPose,lod,get stamp(){return stamp},get failed(){return failed},b:{H,CH,HD,LU,RU}}})();

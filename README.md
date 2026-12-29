@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-2.4.1_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-2.5.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -47,6 +47,19 @@
 <td colspan="2"><img src="docs/crate.webp" alt="보급 상자가 열리며 카드가 나오는 뽑기 화면"><br><b>보급 상자 뽑기</b><br>게임에서 모은 코인으로 상자를 엽니다. 등급별 확률이 화면에 나오고, 30번 안에 전설이 하나 나옵니다.</td>
 </tr>
 </table>
+
+## 팀전: 5대5 데스매치
+
+<table>
+<tr>
+<td width="50%"><img src="docs/team.webp" alt="파랑팀과 빨강팀이 싸우고 위쪽에 팀 점수가 보이는 화면"></td>
+<td width="50%"><img src="docs/victory.webp" alt="승리한 팀 다섯 명이 무대에서 환호하는 결과 화면"></td>
+</tr>
+</table>
+
+- **50킬을 먼저 채운 팀이 이깁니다.** 쓰러지면 3초 뒤 우리 진영에서 부활하고, 부활 직후 2초 남짓은 피해를 받지 않습니다.
+- **혼자서도, 친구와도** 할 수 있습니다. 방에서는 방장이 팀전을 고르고, 원하는 팀으로 옮길 수 있습니다. 빈자리는 봇이 채웁니다.
+- 같은 팀은 서로 피해를 주지 않습니다. 머리 위 화살표가 우리 팀 표시입니다.
 
 ## 혼자 하기: 봇 19명과 생존전
 
@@ -140,6 +153,8 @@ python3 -m http.server 8000 --directory Deadroad
 index.html      화면, 맵, 전투, 멀티플레이, 상점
 fun.js          혼자 하기 규칙: 능력, 봇 병과, 보스, 보급품, 이벤트
 gfx.js          총 모델, 빛 번짐과 색 보정, 바닥 장식
+team.js         5대5 팀전: 진영, 부활, 점수, 방에서 봇 동기화
+stage.js        승리·패배 무대
 icons.js        직접 그린 아이콘과 이모티콘
 char/rig.js     캐릭터 조립, 만화풍 셰이더, 실시간 애니메이션
 char/geo.bin    캐릭터 형상 (원거리용 간소화 모델 포함)

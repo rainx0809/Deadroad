@@ -21,7 +21,7 @@ FUN=(()=>{
  const need_=l=>16+l*11;
  const wk=s=>({n:2,s:.35}[s.w]||1)*[1,.72,.58][has('mult')]; // splash per bullet, scaled to the weapon
  /* setup runs right after index.html placed walls, players and items */
- function start(){S.on=!multi&&!training&&save.mode!='classic';S.open=false;pick3.hidden=true;box.hidden=!S.on;S.rockets=0;E('ban').className='';E('boss').hidden=true;document.querySelector('#guns [data-w=b]').hidden=true;
+ function start(){S.on=!multi&&!training&&save.mode!='classic'&&save.mode!='team';S.open=false;pick3.hidden=true;box.hidden=!S.on;S.rockets=0;E('ban').className='';E('boss').hidden=true;document.querySelector('#guns [data-w=b]').hidden=true;
   // nobody starts on top of the player
   if(!multi)for(const e of all)if(e.bot&&D(e.x-me.x,e.y-me.y)<330)for(let i=0;i<30;i++){const p=spot();if(D(p.x-me.x,p.y-me.y)>450){Object.assign(e,p);break}}
   if(!S.on){if(!multi){const f=['basic','suit','hero','cyber','gold','vest','army','ninja','knight'].sort(()=>Math.random()-.5).slice(0,4),nm=[...NAMES].sort(()=>Math.random()-.5);all.forEach((e,i)=>{if(e.bot){e.fit=f[i%4];e.sx=Math.random()<.5?'f':'m';e.hat=HATS[Math.floor(Math.random()*HATS.length)][0];e.name=nm[i%nm.length]}})}return}
@@ -124,5 +124,5 @@ FUN=(()=>{
  function map(g,k){if(!S.on)return;for(const d of drops)if(d.k=='box'){g.fillStyle='#ffc21a';g.fillRect(d.x*k-5,d.y*k-5,10,10)}for(const s of strikes){g.fillStyle='#ff3b3088';g.beginPath();g.arc(s.x*k,s.y*k,7,0,7);g.fill()}if(boss){g.fillStyle='#ff3b30';g.beginPath();g.arc(boss.x*k,boss.y*k,7,0,7);g.fill()}if(has('eye')){g.fillStyle='#ff6a5e';for(const e of all)if(e.bot&&!e.boss){g.beginPath();g.arc(e.x*k,e.y*k,4,0,7);g.fill()}}}
  function fired(e){if(e===me&&e.w=='b'){S.rockets--;rk();if(S.rockets<=0){setTimeout(()=>{if(on&&me.w=='b')pick('r')},250)}}}
  function over(won,place){box.hidden=true;pick3.hidden=true;S.open=false;if(!S.on)return'';S.on=false;apply(v=>{v.dda=Math.max(-2,Math.min(5,(v.dda||0)+(won?1:place<=5?0:place>12?-1:0)))});const l=PERKS.filter(p=>own[p[0]]);return{lv,perks:l.map(p=>p[1]+(own[p[0]]>1?own[p[0]]:'')).join(' ')}}
- return Object.assign(S,{start,tick,draw,scale,dmg,cd,mag,rel,spd,take,onHit,shot,wall,blastNear,kill,revive,win,jump,brain,sight,pace,keep,grav,map,fired,over,launcher,offer,choose,has,gain,extra:()=>has('mult'),dbg:{get own(){return own},set own(v){own=v;icons()},drop,event,spawnBoss,get st(){return{lv,xp,need,gems:gems.length,drops:drops.length,barrels:barrels.filter(b=>!b.dead).length,strikes:strikes.length,boss:!!boss,t}},setT(v){t=v},barrels:()=>barrels,pads:()=>pads,drops:()=>drops}})
+ return Object.assign(S,{NAMES,start,tick,draw,scale,dmg,cd,mag,rel,spd,take,onHit,shot,wall,blastNear,kill,revive,win,jump,brain,sight,pace,keep,grav,map,fired,over,launcher,offer,choose,has,gain,extra:()=>has('mult'),dbg:{get own(){return own},set own(v){own=v;icons()},drop,event,spawnBoss,get st(){return{lv,xp,need,gems:gems.length,drops:drops.length,barrels:barrels.filter(b=>!b.dead).length,strikes:strikes.length,boss:!!boss,t}},setT(v){t=v},barrels:()=>barrels,pads:()=>pads,drops:()=>drops}})
 })();
