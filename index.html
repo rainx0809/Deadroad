@@ -1106,12 +1106,12 @@ function trainStart(){if(base)cancel();save.map=save.map||0;plain=true;start();p
  dummies=[T_(1140,150),T_(1260,300),T_(1130,550),T_(1270,900),T_(1200,420,110),T_(1200,700,160)];all=[me,...dummies];build();gun();
  for(const t of dummies)if(!t.move){const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');g.font='bold 40px system-ui';g.textAlign='center';g.fillStyle='#ffc21a';g.strokeStyle='#000';g.lineWidth=6;const txt=Math.round((1800-t.y)/10)+'m';g.strokeText(txt,64,46);g.fillText(txt,64,46);
   const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c)}));sp.scale.set(40,20,1);sp.position.set(t.x,75,t.y);scene.add(sp)}
- lastHit='';headshots=0;tally={shots:0,hits:0,kills:0};$('train').hidden=false;$('alive').hidden=true}
+ lastHit='';headshots=0;tally={shots:0,hits:0,kills:0};$('train').hidden=false;$('alive').hidden=true;if(INTRO)INTRO.start()}
 function trainTick(dt){me.hp=100;if(!all.includes(me))all.unshift(me);zone.r=5000;
  if(me.nade.g<3||me.nade.f<3){me.nade={g:3,f:3};nadeHud()}
  for(const t of dummies)if(!all.includes(t)){t.back=(t.back??1.5)-dt;if(t.back<=0){t.back=undefined;t.hp=100;all.push(t)}}
  $('tstat').textContent=`발사 ${tally.shots} · 명중 ${tally.hits} (${tally.shots?Math.round(tally.hits/tally.shots*100):0}%) · 헤드샷 ${headshots} · 처치 ${tally.kills}`;$('tlast').textContent=lastHit||'표적을 맞혀 보세요'}
-function trainEnd(){on=false;training=false;setScope(false);if(document.exitPointerLock)document.exitPointerLock();$('train').hidden=true;document.body.classList.remove('play');$('menu').style.display=''}
+function trainEnd(){on=false;training=false;if(INTRO)INTRO.stop();setScope(false);if(document.exitPointerLock)document.exitPointerLock();$('train').hidden=true;document.body.classList.remove('play');$('menu').style.display=''}
 function makeHat(p,id,K){const h=pick_(HATS,id),c=h[3],k=h[0],{B,O,G}=K;
  if(['yellow','red','white'].includes(k)){G('dome',shiny(c,.8),10.6,9.4,10.6,-.2,44.4,0);G('disc',c,11.7,1,11.3,.2,44.6,0);O(c,6,1,7.400,8,44.5,0);G('dome',dim(c,.9),11.1,10.1,1.5,-.2,44.6,0);both(z=>G('dome',dim(c,.9),10.8,9.6,.8,-.2,44.6,z*4));B(k=='red'?0xffffff:0x23272e,1.2,3,3.6,.6,9.6,49,0,0,0,.35);O(lite(0xfff3b0),.7,1,1.200,10.2,49.2,0)}
  if(k=='cat')both(z=>{G('cone4',c,7.6,9.6,4.6,0,53.4,z*5.6,z*.28);G('cone4',0xff9fb8,4.6,6.4,2.4,1.700,52.8,z*5.6,z*.28)});
@@ -1678,7 +1678,7 @@ shop();profile();applyAim();login();
 $('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='3.9.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='3.9.1';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1728,4 +1728,4 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse'&&!uiSound('hover'))tone(sfx,'sine',520,ac.currentTime,.04,.06)});
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
-</script><script src="char/rig.js?v=3.9.0"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=3.9.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.9.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=3.9.0"></script><script src="sound.js?v=3.9.0"></script><script src="stage.js?v=3.9.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.9.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script><script src="lobby.js?v=3.9.0"></script><script src="intro.js?v=3.9.0"></script><script src="invite.js?v=3.9.0"></script><script src="board.js?v=3.1.0"></script></body></html>
+</script><script src="char/rig.js?v=3.9.0"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=3.9.0"></script><script src="team.js?v=3.0.0"></script><script src="gfx.js?v=3.9.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=3.9.0"></script><script src="sound.js?v=3.9.0"></script><script src="stage.js?v=3.9.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.9.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script><script src="lobby.js?v=3.9.0"></script><script src="intro.js?v=3.9.1"></script><script src="invite.js?v=3.9.0"></script><script src="board.js?v=3.1.0"></script></body></html>
