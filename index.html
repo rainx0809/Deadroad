@@ -160,6 +160,7 @@ h2{border-left:5px solid #c6292e;padding-left:8px}
 #fire,#joy{display:none}
 body.touch{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body.touch button{touch-action:manipulation}
+body.touch.play,body.touch.play button{touch-action:none;-webkit-user-select:none}body.touch input{-webkit-user-select:text}
 body.touch.play #fire{display:block;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));width:86px;height:86px;border-radius:50%;background:#c6292ecc;touch-action:none;font-size:18px}
 body.touch .act,body.touch #ng,body.touch #nf{width:56px!important;height:56px;border-radius:50%;padding:2px;font-size:12px;touch-action:none}
 body.touch #jb{right:110px!important;bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
@@ -1127,7 +1128,7 @@ onkeydown=e=>{keys[e.code]=true;if(on&&(e.code.startsWith('Arrow')||e.code=='Spa
 addEventListener('keydown',e=>{if(e.repeat||e.code!='KeyW'&&e.code!='ArrowUp')return;const t=performance.now();dash=t-lastW<300;lastW=t});addEventListener('keyup',e=>{if(e.code=='KeyW'||e.code=='ArrowUp')dash=false});
 addEventListener('keydown',e=>{const k={Digit1:'p',Digit2:'s',Digit3:'r',Digit4:'n'}[e.code];if(k)pick(k);if(!e.repeat&&e.code=='KeyG')aimNade('g');if(!e.repeat&&e.code=='KeyV')aimNade('f');if(on&&e.code=='KeyF'&&!e.repeat)setScope(!scope)});
 addEventListener('keyup',e=>{const t=e.code=='KeyG'?'g':e.code=='KeyV'?'f':null;if(t&&aim==t)toss(t)});
-onblur=()=>{aim=null;keys={};mouse.down=false;touch={};dash=false};
+onblur=()=>{aim=null;keys={};mouse.down=false;touch={};fireT=null;dash=false};
 c.onpointerdown=e=>{if(e.pointerType=='mouse'){if(e.button==0)mouse.down=true;try{const p=c.requestPointerLock();if(p)p.catch(()=>{})}catch(_){}}else touch[e.pointerId]={sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,left:e.clientX<innerWidth/2}};
 c.onmousedown=e=>{if(e.button==2){if(aim)aim=null;else setScope(!scope)}};c.oncontextmenu=e=>e.preventDefault();
 c.onpointermove=e=>{const t=touch[e.pointerId];if(t){t.x=e.clientX;t.y=e.clientY}else if(on&&e.pointerType=='mouse'){mouse.x=e.clientX;mouse.in=true;look(e.movementX,e.movementY)}};
@@ -1186,10 +1187,12 @@ $('go').onclick=()=>{if(room&&roomCode)room.presence({go:Date.now()+3000})};
 $('cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(roomCode.toUpperCase()).then(()=>say('코드를 복사했습니다.'),()=>say('코드를 직접 적어서 보내 주세요.'))};
 setInterval(tick,250);
 (window.claude?claude.use('room'):loadPeer().then(()=>p2pRoom('public'))).catch(()=>null).then(r=>{if(!r)return say('멀티 연결을 사용할 수 없습니다.');base=room=r;idle();announce();say('');r.onPeers(()=>{},()=>{base=room=null;lobby=false;idle();say('멀티 연결이 끊겼습니다.')})});
-for(const b of $('guns').children)b.onclick=()=>{b.blur();pick(b.dataset.w)};
-$('ng').onclick=e=>{e.target.blur();aim=='g'?toss('g'):aimNade('g')};$('nf').onclick=e=>{e.target.blur();aim=='f'?toss('f'):aimNade('f')};
-$('jb').onclick=e=>{e.target.blur();jump()};$('cb').onclick=e=>{e.target.blur();duck=!duck;e.target.textContent=duck?'일어서기':'앉기'};
-$('zb').onclick=e=>{e.target.blur();setScope(!scope)};$('rl').onclick=e=>{e.target.blur();reload()};
+// phones only send click for a lone finger, so in-game buttons act on pointerdown for touch and on click for mouse and keyboard
+function press(b,fn){let done=false;b.addEventListener('pointerdown',e=>{done=e.pointerType!='mouse';if(done){e.preventDefault();fn()}});b.onclick=()=>{b.blur();if(done){done=false;return}fn()}}
+for(const b of $('guns').children)press(b,()=>pick(b.dataset.w));
+press($('ng'),()=>aim=='g'?toss('g'):aimNade('g'));press($('nf'),()=>aim=='f'?toss('f'):aimNade('f'));
+press($('jb'),jump);press($('cb'),()=>{duck=!duck;$('cb').textContent=duck?'일어서기':'앉기'});
+press($('zb'),()=>setScope(!scope));press($('rl'),reload);
 $('so').onclick=()=>{cat='skin';sel=save.use;$('shop').hidden=false;shop();preview()};$('sx').onclick=()=>$('shop').hidden=true;
 for(const b of $('cats').children)b.onclick=()=>{cat=b.dataset.c;sel=null;shop();preview()};
 const openG=()=>{gachaInfo();$('gp').hidden=false};
@@ -1200,9 +1203,9 @@ $('sc2').onclick=()=>{tab='friends';profile();$('nick').value=save.nick;$('prof'
 $('rp').onclick=()=>{passUI();$('passp').hidden=false};$('qx').onclick=()=>$('passp').hidden=true;for(const b of $('ptabs').children)b.onclick=()=>{ptab=b.dataset.p;passUI()};
 function maps(){$('maps').replaceChildren(...MAPS.map((m,i)=>{const b=el('button',m.n,(save.map||0)==i?'on':'');b.onclick=()=>{apply(v=>v.map=i);maps()};return b}))}
 maps();$('up').onclick=()=>$('up').hidden=true;
-const fb=$('fire');fb.onpointerdown=e=>{e.preventDefault();fireT={id:e.pointerId,x:e.clientX,y:e.clientY}};
+const fb=$('fire');fb.onpointerdown=e=>{e.preventDefault();if(!fireT)fireT={id:e.pointerId,x:e.clientX,y:e.clientY}};
 fb.onpointermove=e=>{if(fireT&&fireT.id==e.pointerId&&on){look((e.clientX-fireT.x)*2,(e.clientY-fireT.y)*2);fireT.x=e.clientX;fireT.y=e.clientY}};
-fb.onpointerup=fb.onpointercancel=fb.onlostpointercapture=()=>fireT=null;
+fb.onpointerup=fb.onpointercancel=fb.onlostpointercapture=e=>{if(fireT&&fireT.id==e.pointerId)fireT=null};
 function joy(){const t=Object.values(touch).find(t=>t.left),j=$('joy');j.hidden=!on||!t;if(j.hidden)return;const x=t.x-t.sx,y=t.y-t.sy,k=Math.min(1,45/(Math.hypot(x,y)||1));
  j.style.left=t.sx+'px';j.style.top=t.sy+'px';j.firstChild.style.transform=`translate(${x*k}px,${y*k}px)`}
 setInterval(joy,33);
@@ -1216,7 +1219,7 @@ for(const b of $('chtabs').children)b.onclick=()=>{chTab=b.dataset.c;chSel=null;
 for(const b of $('banners').children)b.onclick=()=>{banner=b.dataset.b;gachaInfo()};
 const cv_=$('chv');cv_.onpointerdown=e=>{dragX=e.clientX;cv_.setPointerCapture(e.pointerId)};cv_.onpointermove=e=>{if(dragX!==null){spin_+=(e.clientX-dragX)*.012;dragX=e.clientX}};cv_.onpointerup=cv_.onpointercancel=()=>dragX=null;
 $('fpx').onclick=()=>$('fp').hidden=true;
-$('cbtn').onclick=e=>{e.target.blur();if($('cbox').hidden)openChat();else $('cbox').hidden=true};$('ebtn').onclick=e=>{e.target.blur();openEmo()};
+$('cbtn').onclick=e=>{e.target.blur();if($('cbox').hidden)openChat();else $('cbox').hidden=true};press($('ebtn'),openEmo);
 const sendIn=()=>{chatSend($('cin').value);$('cin').value='';$('cbox').hidden=true;$('cin').blur()};$('csend').onclick=sendIn;
 $('cin').onkeydown=e=>{e.stopPropagation();if(e.isComposing)return;if(e.key=='Enter'){e.preventDefault();sendIn()}if(e.key=='Escape'){$('cbox').hidden=true;$('cin').blur()}};
 addEventListener('keydown',e=>{if(!on||e.repeat||e.target===$('cin'))return;if(e.code=='Enter'){e.preventDefault();openChat()}if(e.code=='KeyB')openEmo()});
@@ -1230,7 +1233,7 @@ shop();profile();applyAim();login();
 $('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='1.2.0';{const v=document.createElement('small');v.id='ver';v.textContent='버전 '+VERSION+' · 그래픽 업데이트';v.style.color='#ffc21a';$('d').after(v)}
+const VERSION='1.2.1';{const v=document.createElement('small');v.id='ver';v.textContent='버전 '+VERSION+' · 동시 터치 개선';v.style.color='#ffc21a';$('d').after(v)}
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
