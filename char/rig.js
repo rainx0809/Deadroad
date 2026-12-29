@@ -26,7 +26,7 @@ RIG=(()=>{
    h.vertexShader='attribute float hy;varying float vHy;\n'+h.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vHy=hy;');
    h.fragmentShader='uniform float cut;varying float vHy;\n'+h.fragmentShader.replace('#include <map_fragment>','if(vHy>cut)discard;\n#include <map_fragment>\nfloat texA=diffuseColor.a;').replace('gl_FragColor = vec4( outgoingLight',`vec3 li=outgoingLight/max(diffuseColor.rgb,vec3(.02));float lm=max(li.r,max(li.g,li.b));li=mix(vec3(lm),li,.5);li*=clamp(lm,.56,1.)/max(lm,.001);
     float rim=smoothstep(.55,.95,1.-saturate(abs(dot(normalize(normal),normalize(vViewPosition)))));outgoingLight=diffuseColor.rgb*(li+rim*.22);if(texA<.9&&texA>.7&&vHy<-90.)outgoingLight=texture2D(map,vUv).rgb*1.12;
-    gl_FragColor = vec4( outgoingLight`).replace('vec4( outgoingLight, diffuseColor.a )','vec4( outgoingLight, 1. )')};m.customProgramCacheKey=()=>'rig'+(fine?1:0);return m}
+    gl_FragColor = vec4( outgoingLight`).replace('vec4( outgoingLight, diffuseColor.a )','vec4( outgoingLight, .984 )')};m.customProgramCacheKey=()=>'rig'+(fine?1:0);return m}
  let inkM=null;const ink=()=>inkM||(inkM=(()=>{const m=new T.MeshBasicMaterial({color:0x2a1a26,side:T.BackSide,skinning:true,morphTargets:true,polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:6});m.onBeforeCompile=h=>{h.vertexShader='attribute float hy;\n'+h.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed+=normalize(normal)*.085;')};return m})());
  /* two-bone reach in chest space. rest limbs point along dir; pole decides where the elbow goes */
  const q1=new T.Quaternion(),q2=new T.Quaternion();
