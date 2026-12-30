@@ -994,7 +994,7 @@ async function login(){
   cloud=ref;ready=true;pending=[];keep();shop();profile()}catch(_){$('sync').textContent='계정 기록을 불러오지 못해 이 브라우저에만 저장합니다.'}}
 const hex=n=>'#'+n.toString(16).padStart(6,'0');
 const owns=(p,it,lv)=>it[2]?save.own.includes(p+':'+(it[4]||it[0])):lv>=it[1];
-const HATS=[['yellow','노랑 안전모',0,0xffc21a],['red','반장 안전모',80,0xd8262c],['white','감독 안전모',150,0xf4f4f4],['cat','고양이 귀',250,0x222222],['top','신사 모자',350,0x14141c],['horn','악마 뿔',450,0xc0121a],['halo','천사 고리',600,0xffe36b],['crown','황금 왕관',900,0xe8b923]];
+const HATS=[['yellow','노랑 안전모',0,0xffc21a],['none','모자 없음',0,0x555b66],['red','반장 안전모',80,0xd8262c],['white','감독 안전모',150,0xf4f4f4],['cat','고양이 귀',250,0x222222],['top','신사 모자',350,0x14141c],['horn','악마 뿔',450,0xc0121a],['halo','천사 고리',600,0xffe36b],['crown','황금 왕관',900,0xe8b923]];
 const AIMS=[['plus','기본 십자',0,'+','#fff'],['dot','점',50,'•','#ff4d4d'],['ring','링',100,'◎','#2ff3e0'],['cross','녹색 십자',100,'✛','#7dff4d'],['heart','하트',200,'♥','#ff6fb0'],['skull','해골',350,'☠','#ffffff'],['star','별',400,'✦','#ffe36b']];
 const KFX=[['none','없음',0,[]],['party','색종이 폭죽',200,[0xffc21a,0x62d26f,0xff5a9a,0x2ff3e0]],['ghost','영혼 승천',400,[0xbfe9ff,0xffffff]],['fire','화염 폭발',550,[0xff4a0a,0xffc21a]],['gold','황금 비',900,[0xffe36b,0xe8b923]]];
 const pick_=(l,id)=>l.find(x=>x[0]===id)||l[0];
@@ -1173,7 +1173,7 @@ function trainTick(dt){me.hp=100;if(!all.includes(me))all.unshift(me);zone.r=500
  for(const t of dummies)if(!all.includes(t)){t.back=(t.back??1.5)-dt;if(t.back<=0){t.back=undefined;t.hp=100;all.push(t)}}
  $('tstat').textContent=`발사 ${tally.shots} · 명중 ${tally.hits} (${tally.shots?Math.round(tally.hits/tally.shots*100):0}%) · 헤드샷 ${headshots} · 처치 ${tally.kills}`;$('tlast').textContent=lastHit||'표적을 맞혀 보세요'}
 function trainEnd(){on=false;training=false;if(INTRO)INTRO.stop();setScope(false);if(document.exitPointerLock)document.exitPointerLock();$('train').hidden=true;document.body.classList.remove('play');$('menu').style.display=''}
-let HATFX=null;function makeHat(p,id,K){if(id==='-')return;const h=pick_(HATS,id),c=h[3],k=h[0],{B,O,G}=K;if(HATFX&&HATFX[k])return HATFX[k](K,c);
+let HATFX=null;function makeHat(p,id,K){if(id==='-'||id==='none')return;const h=pick_(HATS,id),c=h[3],k=h[0],{B,O,G}=K;if(HATFX&&HATFX[k])return HATFX[k](K,c);
  if(['yellow','red','white'].includes(k)){G('dome',shiny(c,.8),10.6,9.4,10.6,-.2,44.4,0);G('disc',c,11.7,1,11.3,.2,44.6,0);O(c,6,1,7.400,8,44.5,0);G('dome',dim(c,.9),11.1,10.1,1.5,-.2,44.6,0);both(z=>G('dome',dim(c,.9),10.8,9.6,.8,-.2,44.6,z*4));B(k=='red'?0xffffff:0x23272e,1.2,3,3.6,.6,9.6,49,0,0,0,.35);O(lite(0xfff3b0),.7,1,1.200,10.2,49.2,0)}
  if(k=='cat')both(z=>{G('cone4',c,7.6,9.6,4.6,0,53.4,z*5.6,z*.28);G('cone4',0xff9fb8,4.6,6.4,2.4,1.700,52.8,z*5.6,z*.28)});
  if(k=='top'){G('disc',c,12,.9,12,0,47.2,0);G('hat',c,7.8,13,7.8,0,54,0);G('disc',0xd8262c,8,2.6,8,0,49.2,0);B(0xffcf4a,.8,3,3.400,.4,7.900,49.2,0)}
@@ -1187,7 +1187,7 @@ const CATS={skin:()=>SKINS.filter(k=>!k.pass||save.own.includes(k.id)).map(k=>({
   fit:()=>FITS.map(f=>({nw:f[6],key:'fit:'+f[0],id:f[0],n:f[1],price:f[2],note:'멀티에서 상대에게도 보입니다.',sw:`linear-gradient(${hex(f[3])} 60%,${hex(f[4])} 60%)`,slot:'fit',val:f[0]})),
  log:()=>LOGS.map(l=>({nw:l[4],key:'log:'+l[0],id:l[0],n:l[1],price:l[2],note:'처치할 때 킬로그가 이 디자인으로 떠요. 멀티 상대에게도 보입니다.',sw:l[3],sym:'☠',color:l[3],slot:'klog',val:l[0]})),
  emo:()=>EMOS.map(e=>({nw:e[4],key:'emo:'+e[0],id:e[0],n:e[2],price:e[3],note:'채팅의 😀 버튼에서 사용해요. 멀티에서는 머리 위에도 떠요.',sym:e[1],color:'#fff',slot:'emo_',val:null})),
- hat:()=>HATS.map(h=>({nw:h[4],key:'hat:'+h[0],id:h[0],n:h[1],price:h[2],note:'멀티에서 상대에게도 보입니다.',sw:hex(h[3]),slot:'hat',val:h[0]})),
+ hat:()=>HATS.map(h=>({nw:h[4],key:'hat:'+h[0],id:h[0],n:h[1],price:h[2],note:h[0]=='none'?'모자를 벗어요. 머리 장식이 있는 옷은 그 장식이 보여요.':'멀티에서 상대에게도 보입니다.',sw:hex(h[3]),slot:'hat',val:h[0]})),
  aim:()=>AIMS.map(a=>({key:'aim:'+a[0],id:a[0],n:a[1],price:a[2],note:'화면 가운데 조준점 모양',sym:a[3],color:a[4],slot:'aim',val:a[0]})),
  acc:()=>ACCS.map(a=>({nw:a[4],key:'acc:'+a[0],id:a[0],n:a[1],price:a[2],note:a[2]?'몸에 다는 장신구예요. 어떤 옷에도 함께 입을 수 있고 친구에게도 보입니다.':'장신구를 달지 않아요.',sw:hex(a[3]),slot:'acc',val:a[0]})),
  kfx:()=>KFX.map(f=>({nw:f[4],key:'kfx:'+f[0],id:f[0],n:f[1],price:f[2],note:'상대를 처치하면 그 자리에서 터집니다.',sw:f[3].length?`linear-gradient(90deg,${[...f[3],f[3][0]].map(hex)})`:'#333',sym:'✹',color:f[3].length?hex(f[3][0]):'#555',slot:'kfx',val:f[0]})),
@@ -1753,7 +1753,7 @@ shop();profile();applyAim();login();
 $('areset').onclick=resetPw;$('asee').onclick=()=>{const s=$('apw').type=='password';$('apw').type=s?'text':'password';$('asee').textContent=s?'비밀번호 숨기기':'비밀번호 보기'};$('aid').addEventListener('input',noReset);$('au').onclick=()=>{noReset();hidePw();$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='4.1.1';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='4.1.2';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
