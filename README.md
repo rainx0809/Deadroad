@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-6.1.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-6.2.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -21,6 +21,15 @@
 <br>
 
 <img src="docs/fight.webp" alt="끊긴 고속도로에서 적을 처치하자 금화가 쏟아지는 장면" width="100%">
+
+## 앱으로 설치하기
+
+스토어 없이 홈 화면 아이콘으로 바로 들어갈 수 있습니다. 메뉴 위쪽의 **앱 설치**를 누르거나 [이 링크](https://rainx0809.github.io/Deadroad/?app=1)를 여세요.
+
+- **안드로이드**: Chrome에서 **설치하기**를 누릅니다.
+- **아이폰**: Safari의 공유 버튼에서 **홈 화면에 추가**를 누릅니다. 앱과 Safari의 기록은 따로 저장되니, 하던 기록은 **기록 백업** 코드로 옮기세요.
+
+한 번 실행한 뒤에는 인터넷이 없어도 혼자 하는 모드를 할 수 있습니다.
 
 ## 일곱 가지 모드
 
@@ -356,6 +365,8 @@ logo/           로고 원본(SVG)과 앱 아이콘
 killfx.js       처치 효과 그림과 움직임
 aims.js         조준점 17종 그림과 움직임
 mp.js           멀티플레이 창: 매칭, 방, 참가자 캐릭터
+app.js          앱 설치 버튼과 안내
+sw.js           앱이 빠르게, 인터넷 없이도 열리게 파일을 기기에 보관
 backup.js       기록 백업: 코드나 파일로 내보내고 불러오기
 melee.js        발리송 모델과 스킨 14종, 돌리기와 베기 동작
 props.js        수류탄, 섬광탄, 구급상자 모델과 폭발 효과

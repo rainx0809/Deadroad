@@ -1,9 +1,19 @@
 {
  "name": "데드로드",
  "short_name": "데드로드",
+ "description": "죽음이 달리는 길 위의 3D 총싸움 게임",
+ "lang": "ko",
  "start_url": "./",
  "scope": "./",
- "display": "standalone",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "categories": [
+  "games"
+ ],
  "background_color": "#0b0e14",
  "theme_color": "#0b0e14",
  "icons": [
@@ -18,6 +28,27 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  },
+  {
+   "src": "logo/icon-mask.png?v=1",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "docs/phone.webp",
+   "sizes": "1688x780",
+   "type": "image/webp",
+   "label": "설원 항구 전투"
+  },
+  {
+   "src": "docs/lobby.webp",
+   "sizes": "1280x720",
+   "type": "image/webp",
+   "form_factor": "wide",
+   "label": "메뉴 화면"
   }
  ]
 }

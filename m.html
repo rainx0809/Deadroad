@@ -14,6 +14,8 @@ iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#171
    phone is held upright (or its rotation is locked) the frame is turned by 90 degrees. Turning the phone never reloads the game. */
 if(!matchMedia('(pointer:coarse)').matches)location.replace('./'+location.search+location.hash);
 else{
+ // the browser offers the install to this page; app.js in the game shows the button
+ const A=window.deadroadApp={ask:null};addEventListener('beforeinstallprompt',e=>{e.preventDefault();A.ask=e;if(A.on)A.on()});addEventListener('appinstalled',()=>{A.ask=null;A.done=true;if(A.on)A.on()});
  const f=document.createElement('iframe'),q=new URLSearchParams(location.search),turn=document.getElementById('turn');q.set('in','1');
  f.allow='fullscreen; autoplay; microphone; clipboard-write; clipboard-read; screen-wake-lock';f.title='데드로드';f.src='index.html?'+q+location.hash;
  let hint=0,was;
