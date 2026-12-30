@@ -1230,7 +1230,7 @@ const crate={mode:'idle',t:0,rank:0,go(m,r){this.mode=m;this.t=performance.now()
   o.r.render(o.s,o.c)},
  show(){this.init();if(!rolling)this.go('idle');if(!this.on){this.on=true;requestAnimationFrame(this.frame)}}};
 // royal pass and quests
-const PMAX=20,PSTEP=100,PRICE=1000;
+const PMAX=20,PSTEP=100,PRICE=10000;
 const FREE=['','c50','c50','hat:cat','c60','site','c70','c70','c80','c80','aim:star','c90','camo','c100','c100','kfx:party','c100','c120','c120','c150','emb:👻'];
 const PREM=['','hat:red','c100','aim:skull','c150','neon','c150','hat:horn','toxic','kfx:fire','lava','c200','hat:halo','c200','emb:🐉','s1wolf','c250','hat:crown','phoenix','void','s1moon'];
 const DAILY=[['games','게임 3판 하기',3],['kills','적 5명 처치',5],['hs','헤드샷 3번',3],['hits','총알 30발 맞히기',30],['top5','5등 안에 2번 들기',2],['nades','수류탄·섬광탄 3번 던지기',3]];
@@ -1262,7 +1262,7 @@ function passUI(){const p=pstate(save),q=qstate(save),lv=plevel(p),c=claimables(
  if(ptab=='pass'){const bar=el('div',undefined,'xp'),f=el('i');f.style.width=(lv==PMAX?100:p.xp%PSTEP)+'%';bar.append(f);
   const hero=el('div',undefined,'hero'),info=el('div');info.append(el('span','SEASON 1','tier'),el('b','붉은 달의 생존자'),el('small',`패스 레벨 ${lv} / ${PMAX}${lv<PMAX?` · 다음까지 ${PSTEP-p.xp%PSTEP} XP`:' · 완료'}`),bar);hero.append(info,art('s1moon'));out.push(hero);
   const all_=el('button',c.pass.length?`🎁 보상 모두 받기 (${c.pass.length})`:'받을 보상이 없어요','gold');all_.disabled=!c.pass.length;all_.onclick=()=>take(claimables().pass);out.push(all_);
-  if(!p.prem){const b=el('button',`👑 프리미엄 패스 열기 · ${PRICE} 코인`,'prem');b.disabled=save.coin<PRICE;b.onclick=()=>{apply(v=>{const s_=pstate(v);if(s_.prem||v.coin<PRICE)return;v.coin-=PRICE;s_.prem=true;v.pass=s_});click(true);passUI();profile();shop()};out.push(b)}
+  if(!p.prem){const b=el('button',`👑 프리미엄 패스 열기 · ${PRICE.toLocaleString()} 코인`,'prem');b.disabled=save.coin<PRICE;b.onclick=()=>{apply(v=>{const s_=pstate(v);if(s_.prem||v.coin<PRICE)return;v.coin-=PRICE;s_.prem=true;v.pass=s_});click(true);passUI();profile();shop()};out.push(b)}
   const track=el('div',undefined,'ptrack');let now;
   for(let l=1;l<=PMAX;l++){const col=el('div',undefined,l<=lv?'pcol on':'pcol');if(l==Math.max(1,lv))now=col;
    const tile_=(k,list)=>{const id=k+l,r=list[l],ok=c.pass.includes(id),got=p.got.includes(id)&&!ok,lock=k=='p'&&!p.prem,isGun=SKINS.some(x=>x.id===r),b=el('button',undefined,['rw',k=='p'?'pm':'',isGun?'gun':'',got?'got':'',ok?'ok':''].join(' '));
@@ -1703,7 +1703,7 @@ shop();profile();applyAim();login();
 $('areset').onclick=resetPw;$('asee').onclick=()=>{const s=$('apw').type=='password';$('apw').type=s?'text':'password';$('asee').textContent=s?'비밀번호 숨기기':'비밀번호 보기'};$('aid').addEventListener('input',noReset);$('au').onclick=()=>{noReset();hidePw();$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='3.11.2';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='3.11.3';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
