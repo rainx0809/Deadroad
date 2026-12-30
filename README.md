@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-6.2.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-6.3.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -354,6 +354,7 @@ cine.js         경기 연출: 쓰러짐, 마지막 처치, 자막, 부활
 killcam.js      킬캠: 쓰러지기 직전을 상대 시점으로 다시 보기
 ping.js         핑: 적, 장소, 위험을 우리 팀에 알리기
 train.js        기차역의 급행열차
+radar.js        미니맵과 큰 지도
 range.js        훈련장: 사격장 건물, 과녁과 채점, 30초 도전
 menu.js         메뉴 연출: 등장, 맵 전환, 캐릭터 반응, 창 전환, 구매·코인 효과, 출격 셔터, 감상 모드
 team.js         5대5 팀전, 점령전, 무기전: 진영, 부활, 점수, 거점, 방에서 봇 동기화

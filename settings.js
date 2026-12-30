@@ -1,7 +1,7 @@
 /* The settings window: sound, controls, screen, voice and keys. Opens from the lobby and during a match (a solo match waits meanwhile).
    Sound, speed and picture settings belong to the device, so they stay in this browser and do not follow the account. */
 SET=(()=>{
- const E=id=>document.getElementById(id),DEF={bgm:100,sfx:100,voice:100,look:100,zoom:100,flip:0,gfx:'auto',fov:72,shake:1,kcam:1,fps:0,perf:0},RANGE={bgm:[0,100,5],sfx:[0,100,5],voice:[0,100,5],look:[20,300,5],zoom:[20,300,5],fov:[60,95,1]},KEY='deadroad-set';
+ const E=id=>document.getElementById(id),DEF={bgm:100,sfx:100,voice:100,look:100,zoom:100,flip:0,gfx:'auto',fov:72,shake:1,kcam:1,fps:0,perf:0,mrot:1,mzoom:0},RANGE={bgm:[0,100,5],sfx:[0,100,5],voice:[0,100,5],look:[20,300,5],zoom:[20,300,5],fov:[60,95,1]},KEY='deadroad-set';
  const v={...DEF},bloom0=GFX?GFX.post.on:false;
  const clean=o=>{for(const k in DEF){const x=o&&o[k];if(RANGE[k]){if(Number.isFinite(x))v[k]=Math.max(RANGE[k][0],Math.min(RANGE[k][1],x))}else if(k=='gfx'){if(['auto','high','mid','low'].includes(x))v[k]=x}else if(x===0||x===1)v[k]=x}};
  try{clean(JSON.parse(localStorage.getItem(KEY)))}catch(_){}
@@ -37,7 +37,7 @@ body.touch #stabs [data-t=keys]{display:none}
  slider('sound','bgm','배경음악','로비와 경기 막판에 나오는 음악');slider('sound','sfx','효과음','총소리, 발소리, 버튼 소리');slider('sound','voice','다른 사람 목소리','아이폰은 기기의 음량 버튼으로 조절해 주세요');
  {const p=el('p');p.style.cssText='margin:14px 0 0;font-size:12px;line-height:1.6;color:#8d97a8;text-align:left';p.innerHTML='소리 출처: The Free Firearm Sound Library (CC0), OpenGameArt (CC0), <a href="https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/" target="_blank" rel="noopener" style="color:inherit">Oculus Audio Pack 01</a> by Oculus VR, LLC (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, 편집함)';secs.sound.append(p)}
  slider('ctl','look','시점 속도','화면을 돌리는 빠르기');slider('ctl','zoom','조준할 때 시점 속도','조준 중에만 적용돼요');choice('ctl','flip','위아래 반대로','',ONOFF);
- choice('view','gfx','화질','자동은 끊기면 스스로 낮춰요',[['auto','자동'],['low','낮음'],['mid','보통'],['high','높음']]);slider('view','fov','시야각','클수록 넓게 보여요','°');choice('view','shake','화면 흔들림','폭발하거나 맞았을 때',ONOFF);choice('view','kcam','킬캠','쓰러지면 상대 시점으로 다시 보여줘요',ONOFF);choice('view','fps','초당 화면 수 표시','',ONOFF);choice('view','perf','성능 측정','경기 중에 수치를 보여주고, 끝나면 결과를 복사할 수 있어요',ONOFF);
+ choice('view','gfx','화질','자동은 끊기면 스스로 낮춰요',[['auto','자동'],['low','낮음'],['mid','보통'],['high','높음']]);slider('view','fov','시야각','클수록 넓게 보여요','°');choice('view','shake','화면 흔들림','폭발하거나 맞았을 때',ONOFF);choice('view','kcam','킬캠','쓰러지면 상대 시점으로 다시 보여줘요',ONOFF);choice('view','mrot','미니맵 방향','',[[1,'보는 쪽이 위'],[0,'북쪽이 위']]);choice('view','mzoom','미니맵 범위','',[[0,'가까이'],[1,'넓게']]);choice('view','fps','초당 화면 수 표시','',ONOFF);choice('view','perf','성능 측정','경기 중에 수치를 보여주고, 끝나면 결과를 복사할 수 있어요',ONOFF);
  if(E('vset'))secs.voice.append(E('vset'));if(E('kset'))secs.keys.append(E('kset'));
  function draw_(){for(const f of draws)f()}
  function show(){if(tab=='keys'&&document.body.classList.contains('touch'))tab='sound';for(const k in secs)secs[k].hidden=k!==tab;for(const b of tabs.children){b.className=b.dataset.t===tab?'on':'';b.setAttribute('aria-current',b.dataset.t===tab)}body.scrollTop=0;if(CHAT)CHAT.bindOff();draw_()}

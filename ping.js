@@ -34,6 +34,6 @@ PING=(()=>{
    v.set(p.x,p.z+(p.kind=='foe'?62:26),p.y).project(cam);const back=v.z>1;let x=(v.x+1)/2*W_,h=(1-v.y)/2*H_;const mx=W_*.08+24,my=H_*.12+24,off=back||x<mx||x>W_-mx||h<my||h>H_-my,ar=p.el.querySelector('i');
    if(off){let dx=x-W_/2,dy=h-H_/2;if(back){dx=-dx;dy=-dy;if(Math.abs(dy)<40)dy=60}const k=Math.min((W_/2-mx)/Math.max(1,Math.abs(dx)),(H_/2-my)/Math.max(1,Math.abs(dy)));x=W_/2+dx*k;h=H_/2+dy*k;const a=Math.atan2(dy,dx);ar.style.transform=`rotate(${a}rad) translateX(27px)`}ar.hidden=!off;
    p.el.style.transform=`translate(${x.toFixed(1)}px,${h.toFixed(1)}px)`;p.el.style.opacity=Math.min(1,(LIFE-p.t)/.6);const s=`${p.n} · ${Math.round(D(p.x-me.x,p.y-me.y)/10)}m`;if(p.d.textContent!==s)p.d.textContent=s}}
- function map(g,k){for(const p of L)if(p.tm===team()){const c=KIND[p.kind][1],r=5+3*Math.abs(Math.sin(p.t*4));g.strokeStyle=c;g.lineWidth=3;g.beginPath();g.arc(p.x*k,p.y*k,r+3,0,7);g.stroke();g.fillStyle=c;g.beginPath();g.arc(p.x*k,p.y*k,3.5,0,7);g.fill()}}
+ function map(d){for(const p of L)if(p.tm===team()){const c=KIND[p.kind][1];d.ring(p.x,p.y,7+4*Math.abs(Math.sin(p.t*4)),c,{edge:1});d.dot(p.x,p.y,4,c,{edge:1})}}
  return{press:press_,goal,draw,map,get dbg(){return{L,live:live()}}}})();
 if(CHAT)CHAT.keysUI();

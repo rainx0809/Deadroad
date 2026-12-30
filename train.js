@@ -48,4 +48,5 @@ TRAIN=(()=>{
   if(d<900)for(let i=0;i<2;i++){const y=a+Math.random()*(b-a);if(y>0&&y<M)smoke.put(x+rs(60),6,y,rs(90),18,track*260,16,60,.7,TH.dirt[1],.3,0,2)}
   for(const e of all)if(!e.remote&&!e.dummy&&e.hp>0&&!hit_.has(e)&&Math.abs(e.x-x)<HALF+13&&e.y>a-12&&e.y<b+12&&(e.z||0)>-14&&(e.z||0)<78)strike(e)}
  const block=s=>{if(!live||Math.abs(s.x-X())>HALF||s.z<6||s.z>80)return false;const[a,b]=span();if(s.y<a||s.y>b)return false;for(let i=0;i<4;i++)chips.put(s.x,s.z,s.y,-s.vx*.08+rs(80),40+Math.random()*60,rs(80),2,.4,.3,0xffd98a,1,300);return true};
- return{start,stop,tick,block,get on(){return on_},dbg:{set t(v){t=v},get t(){return t},span,X,get live(){return live}}}})();
+ function map(d){if(!on_||!live)return;const[a,b]=span(),y=Math.max(0,a),z=Math.min(M,b);if(z>y)d.bar(X()-28,y,56,z-y,'#ff8a3c')}
+ return{start,stop,tick,block,map,get on(){return on_},dbg:{set t(v){t=v},get t(){return t},span,X,get live(){return live}}}})();
