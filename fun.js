@@ -35,7 +35,7 @@ FUN=(()=>{
   all.forEach((e,i)=>{e.ar=0;if(!e.bot)return;const k=i<=kinds.length?kinds[i-1]:'n',c=CLS[k];e.cls=k;e.name=names[i%names.length];e.sx=Math.random()<.5?'f':'m';e.fit=c.fit||fits[i%2];e.hat=any_(HATS,'hat:')[0];if(c.w){e.w=c.w;e.ammo=MAG[c.w]}if(c.ar)e.ar=c.ar;e.bt=3+Math.random()*4});
   const free=()=>{for(let i=0;i<50;i++){const p=spot();if(!blocked(p.x,p.y,26,p.z,600)&&D(p.x-me.x,p.y-me.y)>70)return p}return spot()};
   for(let i=0;i<34;i++)barrels.push({...free(),hp:16});for(let i=0;i<12;i++)pads.push(free());for(let i=0;i<70;i++)gems.push({...free(),v:4,b:Math.random()*6});ui();icons()}
- const rk=()=>{const b=document.querySelector('#guns [data-w=b]');b.hidden=S.rockets<=0;b.textContent=(document.body.classList.contains('touch')?'로켓 ':'6 로켓 ')+S.rockets};
+ const rk=()=>{const b=document.querySelector('#guns [data-w=b]');b.hidden=S.rockets<=0;b.textContent=(document.body.classList.contains('touch')?'로켓 ':'7 로켓 ')+S.rockets};
  function mats(){return g0||(g0={gem:new T.MeshBasicMaterial({color:0x5be1ff}),gem2:new T.MeshBasicMaterial({color:0xffd34d}),beam:new T.MeshBasicMaterial({color:0xffb92e,transparent:true,opacity:.28,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}),red:new T.MeshBasicMaterial({color:0xff3b30,transparent:true,opacity:.32,depthWrite:false}),pad:new T.MeshBasicMaterial({color:0x3df5d0}),pad2:new T.MeshBasicMaterial({map:tex('soft'),color:0x3df5d0,transparent:true,opacity:.6,blending:T.AdditiveBlending,depthWrite:false}),bolt:new T.LineBasicMaterial({color:0xbfe6ff,transparent:true,opacity:.95,blending:T.AdditiveBlending,fog:false})})}
  function build(){built=scene;const m=mats();gemM=new T.InstancedMesh(geo.gem,new T.MeshBasicMaterial({color:0xffffff}),220);gemM.frustumCulled=false;gemM.userData.keep=true;gemM.setColorAt(0,new T.Color(1,1,1));scene.add(gemM);
   const K=new T.Group(),k=kit(K,1);k.G('disc',0xd8322a,7,20,7,0,10,0);k.G('disc',0xf2f2f2,7.15,3.600,7.15,0,10,0);for(const y of[1,19.500])k.G('tor',0x7a1511,7,7,3,0,y,0,Math.PI/2);k.G('disc',0x3a0d0a,2,1,2,3,20.400,0);const KG=GFX.solid?drumM():K;if(KG===K)bake(K,'char');
@@ -57,7 +57,7 @@ FUN=(()=>{
  addEventListener('keydown',e=>{if(!S.open||e.target.tagName=='INPUT')return;const i=['Digit1','Digit2','Digit3'].indexOf(e.code);if(i>=0){choose(i)}e.stopImmediatePropagation();if(i>=0)e.preventDefault()},true);
  /* combat hooks */
  const base_=(e)=>e.bot&&!multi;
- function dmg(e){if(!S.on||S.pvp&&e!==me)return base_(e)?.7:1;if(e===me)return(1+.15*has('dmg'))*[1,.72,.58][e.w=='b'?0:has('mult')]*({p:1.35,s:1.2}[e.w]||1);return(.44+.05*(S.df||0))*(1+.05*S.tier)*(e.boss?1.15:CLS[e.cls]&&CLS[e.cls].d||1)}
+ function dmg(e){if(!S.on||S.pvp&&e!==me)return base_(e)?.7:1;if(e===me)return(1+.15*has('dmg'))*[1,.72,.58][e.w=='b'||e.w=='k'?0:has('mult')]*({p:1.35,s:1.2}[e.w]||1);return(.44+.05*(S.df||0))*(1+.05*S.tier)*(e.boss?1.15:CLS[e.cls]&&CLS[e.cls].d||1)}
  function cd(e){if(!S.on||S.pvp&&e!==me)return base_(e)?2.2:1;if(e===me)return Math.pow(.847,has('rate'));return(2.5-.16*(S.df||0))*(e.boss?.7:CLS[e.cls]&&CLS[e.cls].cd||1)*(slowT>0?2.500:1)}
  const mag=e=>e===me&&e.w=='b'?S.rockets:e===me&&S.on?Math.round(MAG[e.w]*(1+.5*has('mag'))):MAG[e.w];
  const rel=()=>S.on?Math.pow(.65,has('rel'))*Math.pow(.88,has('rate')):1;
@@ -79,7 +79,7 @@ FUN=(()=>{
  function pop(x,y,z,r,d,skip){glow.put(x,z,y,0,0,0,r*1.500,10,.16,0xffb35a,.8);for(let i=0;i<5;i++)chips.put(x,z,y,rs(210),40+Math.random()*90,rs(210),2.400,.5,.35,0xffa03a,1,260);for(const e of all)if(foe_(e)&&e!==skip&&D(e.x-x,e.y-y,(e.z||0)+20-z)<r)hurt(e,d,'g');for(const b of barrels)if(b.hp>0&&D(b.x-x,b.y-y)<r)b.hp=0}
  /* a bullet step: true when it was consumed */
  function shot(s){if(!S.on)return false;for(const b of barrels)if(b.hp>0&&s.z-b.z<22&&s.z>b.z-4&&D(b.x-s.x,b.y-s.y)<9){b.hp-=s.d;b.by=s.o;impact(s);if(s.w=='b')rocket(s);return true}return false}
- function wall(s){if(!S.on)return false;if(s.w=='b'){rocket(s);return true}if(s.o===me&&has('boom')&&!s.sub)pop(s.x,s.y,Math.max(ground(s.x,s.y)+3,s.z),58+8*has('boom'),(6+5*has('boom'))*wk(s));
+ function wall(s){if(!S.on||s.w=='k')return false;if(s.w=='b'){rocket(s);return true}if(s.o===me&&has('boom')&&!s.sub)pop(s.x,s.y,Math.max(ground(s.x,s.y)+3,s.z),58+8*has('boom'),(6+5*has('boom'))*wk(s));
   if(s.o===me&&(s.bn||0)<has('ric')*2){s.bn=(s.bn||0)+1;if(s.z<ground(s.x,s.y)){s.z=ground(s.x,s.y)+.5;s.vz=Math.abs(s.vz)}else{const v=Math.hypot(s.vx,s.vy)||1,k=6/v,x=s.x-s.vx*k*2,y=s.y-s.vy*k*2,bx=blocked(s.x,y,3,s.z-15,15),by=blocked(x,s.y,3,s.z-15,15);if(bx||!by)s.vx*=-1;if(by||!bx)s.vy*=-1;s.x=x;s.y=y;
      // steer the rebound toward someone close to its new path
      let n=null,b=.5;const a=Math.atan2(s.vy,s.vx);for(const e of all)if(foe_(e)&&D(e.x-x,e.y-y)<420){let q=Math.atan2(e.y-y,e.x-x)-a;q=Math.abs(Math.atan2(Math.sin(q),Math.cos(q)));if(q<b){b=q;n=e}}if(n){const h=Math.hypot(s.vx,s.vy),q=Math.atan2(n.y-y,n.x-x);s.vx=Math.cos(q)*h;s.vy=Math.sin(q)*h;s.vz=((n.z||0)+24-s.z)/Math.max(.05,D(n.x-x,n.y-y)/h)}}s.l=Math.max(s.l,.4);glow.put(s.x,s.z,s.y,0,0,0,14,4,.1,0xffe08a,.9);return 'bounce'}return false}

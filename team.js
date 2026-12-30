@@ -1,16 +1,16 @@
 /* 5 v 5 team deathmatch: respawn at the team base, first team to 20 kills wins. Shares globals with index.html.
    Everybody decides their own death. One device (the first of the match order still present) runs the bots and
    sends them to the others; if it leaves, the next one takes over.
-   The gun game (S.gun) runs on the same rules with ten teams of one: three kills with a gun give the next one, and whoever is
-   through all five first wins. Nobody has a base, so players come back far away from everybody else. */
+   The gun game (S.gun) runs on the same rules with ten teams of one: three kills with a gun give the next one; after the
+   five guns one kill with the balisong wins. Nobody has a base, so players come back far away from everybody else. */
 TEAM=(()=>{
  const KILLS=20,CAPGOAL=200,CR=112,SIZE=5,BACK=3,SAFE=2.2,AREA=930,BASE=[[520,1200],[1880,1200]],HEX=[0x3fa9ff,0xe4574c],CSS=['#4db4ff','#ff6054'],NM=['파랑팀','빨강팀'],E=id=>document.getElementById(id);
- const LADDER=['m','r','s','n','p'],PER=3,GUNS=10;
+ const LADDER=['m','r','s','n','p','k'],PER=3,GUNS=10;
  const S={on:false,cap:false,gun:false,GOAL:KILLS,CAPGOAL,NM,CSS};
  const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
  const bar=mk('div','hud');bar.id='tscore';bar.innerHTML='<div class="t0"><b class="num">0</b><small></small><i></i></div><span></span><div class="t1"><small></small><i></i><b class="num">0</b></div>';
  const dead=mk('div','hud');dead.id='tdead';dead.hidden=true;dead.innerHTML='<small></small><b class="num"></b><span>우리 진영에서 부활합니다</span>';document.body.append(bar,dead);const pbar=mk('div','hud');pbar.id='cpts';pbar.hidden=true;for(const n of'ABC'){const e=mk('i');e.append(mk('b','',n));pbar.append(e)}document.body.append(pbar);
- const lad=mk('div','hud');lad.id='glad';lad.hidden=true;for(const w of LADDER){const e=mk('div');e.append(mk('b','',W[w].n),mk('span'));for(let i=0;i<PER;i++)e.lastChild.append(mk('i'));lad.append(e)}document.body.append(lad);
+ const lad=mk('div','hud');lad.id='glad';lad.hidden=true;for(const w of LADDER){const e=mk('div');e.append(mk('b','',W[w].n),mk('span'));for(let i=0;i<(w=='k'?1:PER);i++)e.lastChild.append(mk('i'));lad.append(e)}document.body.append(lad);
  const css=mk('style');css.textContent=`#glad{left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:5px;pointer-events:none}#glad[hidden]{display:none}#glad>div{display:grid;justify-items:center;gap:5px;padding:8px 11px 7px;border-radius:6px;background:#0b0e14d9;color:#c3ccd9;font:700 14px/1 system-ui;white-space:nowrap}#glad span{display:flex;gap:4px}#glad i{width:14px;height:5px;border-radius:2px;background:#ffffff38}#glad i.y{background:#62d26f}#glad .done{color:#7df08c}#glad .on{background:linear-gradient(#ffd34d,#f0a800);color:#171b22}#glad .on i{background:#171b2240}#glad .on i.y{background:#171b22}#glad .up{animation:gup .5s cubic-bezier(.2,1.6,.4,1)}@keyframes gup{from{transform:translateY(-16px) scale(1.35)}}
 body.gunm :is(#guns,#ng,#nf){display:none!important}#tscore small{display:none}body.gunm #tscore small{display:block;z-index:1;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12px system-ui;color:#dfe5ee}body.gunm #tscore .t1 small{text-align:right}@media(orientation:portrait){body.gunm #tscore small{display:none}}
 body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body.touch #glad>div{padding:7px 7px 6px;font-size:12px}@media(orientation:portrait){body.touch #glad>div{padding:6px 5px;font-size:11px}#glad i{width:11px}}@media(prefers-reduced-motion:reduce){#glad .up{animation:none}}`;document.head.append(css);
@@ -20,7 +20,7 @@ body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body
  const peerId=()=>{const p=room&&room.peers().find(p=>p.sameTab);return p&&p.peer};
  const human=t=>stat[t]||(stat[t]={k:0,d:0,c:0});
  /* called after walls and players were placed and before the scene is built */
- function start(info){S.on=!!info;bar.hidden=!S.on;dead.hidden=true;document.body.classList.toggle('team',S.on);S.gun=S.on&&!!info.gun;S.cap=S.on&&!S.gun&&!!info.cap;lad.hidden=!S.gun;document.body.classList.toggle('gunm',S.gun);top_=null;topT=0;S.lv=0;dead.querySelector('span').textContent=S.gun?'잠시 뒤 다시 들어갑니다':'우리 진영에서 부활합니다';pbar.hidden=!S.cap;pts=[];cs=[0,0];if(!S.on)return;S.GOAL=S.gun?LADDER.length*PER:S.cap?CAPGOAL:KILLS;bar.querySelector('span').textContent=S.GOAL+(S.cap?'점':'킬');if(S.cap)points();
+ function start(info){S.on=!!info;bar.hidden=!S.on;dead.hidden=true;document.body.classList.toggle('team',S.on);S.gun=S.on&&!!info.gun;S.cap=S.on&&!S.gun&&!!info.cap;lad.hidden=!S.gun;document.body.classList.toggle('gunm',S.gun);top_=null;topT=0;S.lv=0;dead.querySelector('span').textContent=S.gun?'잠시 뒤 다시 들어갑니다':'우리 진영에서 부활합니다';pbar.hidden=!S.cap;pts=[];cs=[0,0];if(!S.on)return;S.GOAL=S.gun?(LADDER.length-1)*PER+1:S.cap?CAPGOAL:KILLS;bar.querySelector('span').textContent=S.GOAL+(S.cap?'점':'킬');if(S.cap)points();
   S.t=0;S.over=null;bots=[];src={};stat={};down=[];sent=0;shown='';fin=0;winAt=0;looseT=0;leadT=0;bd=[0,0];zone={x:M/2,y:M/2,r:AREA};items=[];
   // keep both bases clear; the pieces move outside the arena so that every wall keeps its model
   if(!WORLD&&!S.gun)walls.forEach((w,i)=>{if(BASE.some(b=>near(w,b[0],b[1],165))){w.x=120+(i*151)%2100;w.y=i%2?25:M-25-w.h}});
@@ -51,8 +51,8 @@ body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body
  /* gun game: hand out the next gun. Kills are counted by the device that runs the bots only; the others read its list */
  function climb(tag){const k=stat[tag].k;if(tag!==myTag){const b=bots.find(b=>b.tag===tag);if(b&&!b.remote){const w=gunOf(b);if(w!==b.w){b.w=w;b.ammo=MAG[w];b.rl=0;b.cd=Math.max(b.cd,.6)}}return}
   const l=lvl(tag),up=l!==S.lv&&k<S.GOAL;S.lv=l;ladder(up);if(!up){if(k<S.GOAL)uiSound('tick');return}
-  toast(l==LADDER.length-1?`마지막 총! ${W[LADDER[l]].n}`:`다음 총: ${W[LADDER[l]].n}`,0);uiSound('up')||beep(880,0,.12,.3);if(me.hp>0){setScope(false);me.w=LADDER[l];me.mags={};me.ammo=FUN.mag(me);me.rl=0;me.cd=.35;gun();if(SND)SND.draw(me.w)}}
- function ladder(up){const k=human(myTag).k;[...lad.children].forEach((e,i)=>{const n=Math.max(0,Math.min(PER,k-i*PER)),cur=i===lvl(myTag)&&k<S.GOAL;e.className=(n>=PER?'done':cur?'on':'')+(cur&&up?' up':'');[...e.lastChild.children].forEach((c,j)=>c.className=j<n?'y':'')})}
+  toast(l==LADDER.length-1?'마지막! 발리송으로 한 명만 잡으세요':`다음 총: ${W[LADDER[l]].n}`,0);uiSound('up')||beep(880,0,.12,.3);if(me.hp>0){setScope(false);me.w=LADDER[l];me.mags={};me.ammo=FUN.mag(me);me.rl=0;me.cd=.35;gun();if(SND)SND.draw(me.w)}}
+ function ladder(up){const k=human(myTag).k;[...lad.children].forEach((e,i)=>{const n=Math.max(0,Math.min(PER,k-i*PER)),cur=i===lvl(myTag)&&k<S.GOAL;e.className=(n>=e.lastChild.children.length?'done':cur?'on':'')+(cur&&up?' up':'');[...e.lastChild.children].forEach((c,j)=>c.className=j<n?'y':'')})}
  /* a player this device is responsible for went down */
  function died(e){const k=e.last,by=k&&k.by,real=!!by&&by.team!==undefined&&by.team!==e.team;note(vtag(e),real?killer(k):undefined);down.push(e);e.back=S.t+(S.gun?2:BACK);
   if(e.ai){if(real&&!S.gun)bd[e.team]++;src.bots0={t:0,n:bd[0]};src.bots1={t:1,n:bd[1]};e.kd=[(e.kd?e.kd[0]:0)+1,by?who(by):'',k?k.w:'',k&&k.head?1:0,killer(k)||'',by?(by===me?save.klog:by.klog)||'':''];return}
@@ -88,7 +88,7 @@ body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body
  function hud(){if(S.gun)return ghud();score=[0,0];for(const k in src)score[1-src[k].t]+=src[k].n;if(S.cap)score=cs.map(Math.floor);S.score=score;const s=score.join();if(s===shown)return;const [a,b]=bar.querySelectorAll('div');for(const[i,e]of[[0,a],[1,b]]){const n=e.querySelector('b'),v=String(Math.min(S.GOAL,score[i]));if(n.textContent!==v){n.textContent=v;n.classList.remove('hit');void n.offsetWidth;if(shown!==''&&!S.cap)n.classList.add('hit')}e.querySelector('i').style.setProperty('--v',Math.min(1,score[i]/S.GOAL))}
   const near_e=S.GOAL-(S.cap?40:5);if(shown!==''&&!S.over)for(const i of[0,1])if(score[i]>=near_e&&+shown.split(',')[i]<near_e)toast(`${NM[i]} 승리까지 ${S.cap?'40점':'5킬'}!`,i);shown=s}
  function ghud(){if(S.t<topT&&S.over===null)return;topT=S.t+.25;const L=table(),i=L.findIndex(r=>r.me),m=L[i],o=L.find(r=>!r.me)||{k:0,name:''},was=score;score=[m.k,o.k];S.score=score;top_=L[0].k>0?L[0]:null;const s=[score,i,o.name].join();if(s===shown)return;const first=shown==='';shown=s;const[a,b]=bar.querySelectorAll('div');for(const[j,e]of[[0,a],[1,b]]){const n=e.querySelector('b');if(n.textContent!==String(score[j])){n.textContent=score[j];n.classList.remove('hit');void n.offsetWidth;if(!first)n.classList.add('hit')}e.querySelector('i').style.setProperty('--v',score[j]/S.GOAL);e.querySelector('small').textContent=j?o.name:'나'}bar.querySelector('span').textContent=i+1+'위';
-  if(!first&&S.over===null&&o.k>=S.GOAL-PER&&was[1]<S.GOAL-PER)toast(`${o.name}, 마지막 총이에요!`,1)}
+  if(!first&&S.over===null&&o.k>=S.GOAL-1&&was[1]<S.GOAL-1)toast(`${o.name}, 발리송만 남았어요!`,1)}
  let toastT;function toast(t,i){let e=E('ttoast');if(!e){e=mk('div','hud');e.id='ttoast';document.body.append(e)}e.textContent=t;e.style.setProperty('--c',CSS[i]);e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}
  const scale=dt=>S.on&&fin>0?dt*.3:dt;
  /* ---------- capture: three points; every second each one gives its owner a point. The device that runs the bots decides ---------- */

@@ -51,13 +51,13 @@ SND=(()=>{
    if(l>4){play('flesh',{x:e.x,y:e.y,z:e.z||0,v:.7,r:480});if(e.hp<=0||q.c<=0&&rnd_()<.5){q.c=1;cry(e,.75)}}
    if(e.hp>0){reload(e);const vz=e.vz||0,air=Math.abs(vz)>40;if(!air&&m<40&&(q.s+=m)>46){q.s=0;feet(e,e.c?.12:.55,true)}if(q.vz<-120&&!vz)feet(e,.6,true,true);q.vz=vz}}
   // bullets that pass close to the head
-  for(const s of shots)if(!s.wz&&s.o!==me&&s.w!='b'){const d=D(s.x-me.x,s.y-me.y);if(d<70&&Math.abs(s.z-me.z-30)<60){s.wz=1;play('wh',{x:s.x,y:s.y,z:s.z,v:.5,r:160,rate:1.7,var:.3})}}}
+  for(const s of shots)if(!s.wz&&s.o!==me&&s.w!='b'&&s.w!='k'){const d=D(s.x-me.x,s.y-me.y);if(d<70&&Math.abs(s.z-me.z-30)<60){s.wz=1;play('wh',{x:s.x,y:s.y,z:s.z,v:.5,r:160,rate:1.7,var:.3})}}}
  function cry(e,v){const f=(e===me?save.sex:e.sx)==='f',n=e===me?0:String(e.name||'').length%2;play('ow_'+(f?'fF':'mM')[n],{...e===me?{}:{x:e.x,y:e.y,z:e.z||0,r:520},v,rate:e.boss?.78:1,var:.08})}
  /* ---------- names used by the game ---------- */
  const own={jump(){play('cloth',{v:.35});feet(me,.35,false)},step(){feet(me,me.c||scope?.13:.34,false)},run(){feet(me,.5,true)},land(){feet(me,.75,true,true);play('cloth',{v:.3})},slide(){play('st_'+soil(me.x,me.y,me.z),{v:.6,rate:.7});play('cloth',{v:.55,rate:.8});play('sw',{v:.22,rate:.6})},
   toss(){play('pin',{v:.5});play('sw',{v:.5,d:.05})},go(){play('ring',{v:.4,len:1.4})},hit(){play('hitm',{v:.42,rate:1.25})},head(){play('hitm',{v:.6,rate:1.6});play('im_met',{v:.35,rate:1.5});note(1568,.03,.3,.3)},
   kill(){play('flesh',{v:.5,rate:.8});[784,1047,1568].forEach((f,i)=>note(f,i*.065,.4,.36))},win(){play('win',{v:.9,var:0})},lose(){play('lose',{v:.85,var:0})},reload(){}};
- function sound(k,x,y){if(!ok)return false;if(mute||!me)return true;if(GUN[k]||k=='b')shot(k,x,y);
+ function sound(k,x,y){if(!ok)return false;if(mute||!me)return true;if(k=='k'){play('sw',x===undefined?{v:.55,rate:1.45,var:.2}:{x,y,v:.75,r:360,rate:1.45,var:.2});return true}if(GUN[k]||k=='b')shot(k,x,y);
   else if(k=='g'){const o=x===undefined?{}:{x,y,r:1700},d=x===undefined?0:D(x-me.x,y-me.y);if(d<900)play('boom',{...o,v:.95,wet:.4,var:.12});play('boomf',{...o,v:.8,d:.02,rate:d<300?1.2:.95,wet:.2});if(d<260)play('im_met',{...o,v:.3,d:.35,rate:.8})}
   else if(k=='f'){const o={x,y,r:1000};play('p',{...o,v:.9,rate:.7,wet:.5});play('glass',{...o,v:.5,rate:1.4});if(D(x-me.x,y-me.y)<330)note(3136,.05,1.6,.22)}
   else if(k=='toss'&&x!==undefined)play('sw',{x,y,v:.6,r:350});else if(k=='land'&&x!==undefined){play('wood_drop',{x,y,v:.9,r:900});play('bucket',{x,y,v:.4,r:600,d:.06})}
@@ -69,7 +69,7 @@ SND=(()=>{
  const ui=(n,o)=>{if(!ok)return false;const u=UI[n];if(u)play(u[0],{v:u[1],var:.02,...o});return true};
  function impact(s,floor){if(!ok||s.o===me&&D(s.x-me.x,s.y-me.y)>500)return;const p={x:s.x,y:s.y,z:s.z,r:420};if(floor)play('st_'+soil(s.x,s.y,s.z),{...p,v:.5,rate:1.35,var:.3});else{let m='con';near_(s.x,s.y,6,w=>{if(w.top>s.z-4&&!(w.lo>s.z+4)){m=WOOD.test(w.m)?'wood':METAL.test(w.m)?'met':'con';return true}return false});if(m=='met')play('im_met',{...p,v:.42,rate:1.3,var:.4});else play('st_'+m,{...p,v:.6,rate:1.5,var:.3})}}
  const bounce=n=>play('nadehit',{x:n.x,y:n.y,z:n.z,r:420,v:.4,rate:n.type=='f'?1.35:1.1,var:.2,len:.35});
- const fired=()=>{if(me.w=='s'||me.w=='n'){cw=me.w;cyc=me.ammo>1?.24*Math.min(1,FUN.cd(me)):0}},empty=()=>{if(ok&&!dry&&me.rl>0&&me.ammo<=0){dry=true;play('dry',{v:.5})}},draw_=k=>{cyc=0;play(k=='p'?'p_pull':k=='r'||k=='m'?'r_bolt':k=='b'?'case':k=='s'?'s_load':'n_back',{v:.42});play('cloth',{v:.35})};
+ const fired=()=>{if(me.w=='s'||me.w=='n'){cw=me.w;cyc=me.ammo>1?.24*Math.min(1,FUN.cd(me)):0}},empty=()=>{if(ok&&!dry&&me.rl>0&&me.ammo<=0){dry=true;play('dry',{v:.5})}},draw_=k=>{cyc=0;play(k=='k'?'cloth':k=='p'?'p_pull':k=='r'||k=='m'?'r_bolt':k=='b'?'case':k=='s'?'s_load':'n_back',{v:.42});play('cloth',{v:.35})};
  /* ---------- music and ambience: two seconds of the start are repeated behind the end, so the loop point is never heard ---------- */
  const LOOP={lobby1:116.3637,lobby2:34.9091,battle:59.0769,boss:24.765,a_city:47,a_site:57.0747,a_wind:46,a_night:42.0522},AMB=[['a_site',.8],['a_wind',.75],['a_wind',.5],['a_city',.7]];
  const files={},bufs={},cur={m:null,a:null};

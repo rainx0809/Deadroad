@@ -23,7 +23,7 @@ body.touch.play.gdf #fire{animation:gdf .8s ease-in-out infinite alternate}
    ['둘러보기','오른쪽 화면을 끌면 시점이 돌아가요','마우스를 움직여 둘러보세요',q=>q.turn/1.6,'look'],
    ['쏘기','발사 버튼을 세 번 눌러 보세요','왼쪽 버튼을 눌러 세 발 쏴 보세요',q=>(tally.shots-q.shots)/3,'fire']];
   if(HORDE.on)l.push(['버티기','좀비가 웨이브마다 몰려와요. 머리를 맞히면 더 아파요','',read(4.5)]);
-  else if(TEAM.on&&TEAM.gun)l.push(['총 바꾸기','세 명을 잡을 때마다 다음 총을 받아요. 다섯 가지를 먼저 끝내면 우승!','',read(4.5)]);
+  else if(TEAM.on&&TEAM.gun)l.push(['총 바꾸기','세 명을 잡을 때마다 다음 총을 받아요. 마지막에 발리송으로 한 명을 잡으면 우승!','',read(4.5)]);
   else if(TEAM.on)l.push(TEAM.cap?['점령하기','A · B · C 원 안에 서 있으면 우리 팀 땅이 돼요','',read(4.5)]:['함께 싸우기','파란 이름표는 우리 편이에요. 20킬을 먼저 채우면 이겨요','',read(4.5)]);
   else l.push(['구역 안에 머물기','빛나는 벽 밖에서는 체력이 줄어요. 지도에서 원을 확인하세요','',read(4.5)]);
   if(FUN.on)l.push(['강해지기','적을 쓰러뜨리면 레벨이 오르고, 새 능력을 고를 수 있어요','',read(4.5)]);
