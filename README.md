@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-6.0.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-6.1.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -35,6 +35,8 @@
 | 🐲 **보스전** | 최대 4명 | 「고철 거신」과 「천공 뇌룡」 중에 골라 전용 전장에서 쓰러뜨리기 |
 
 모두 혼자서 할 수 있고, 빈자리는 봇이 채웁니다. 난이도는 **쉬움 · 보통 · 어려움** 중에서 고르며 처음에는 쉬움입니다. 처음이라면 **훈련장**에서 총을 먼저 쏴 보세요.
+
+**훈련장**은 사대 5개가 있는 야외 사격장입니다. 종이 과녁은 맞힌 자리에 구멍이 남고 1~10점으로 채점됩니다. 1번 과녁은 10m에서 100m까지 거리를 바꿀 수 있고, 철판, 플레이트 6개, 움직이는 과녁, 수류탄 표적, 발리송 과녁도 있습니다. **30초 도전**에서는 튀어나오는 과녁을 맞혀 최고 기록을 남깁니다.
 
 <table>
 <tr>
@@ -343,6 +345,7 @@ cine.js         경기 연출: 쓰러짐, 마지막 처치, 자막, 부활
 killcam.js      킬캠: 쓰러지기 직전을 상대 시점으로 다시 보기
 ping.js         핑: 적, 장소, 위험을 우리 팀에 알리기
 train.js        기차역의 급행열차
+range.js        훈련장: 사격장 건물, 과녁과 채점, 30초 도전
 menu.js         메뉴 연출: 등장, 맵 전환, 캐릭터 반응, 창 전환, 구매·코인 효과, 출격 셔터, 감상 모드
 team.js         5대5 팀전, 점령전, 무기전: 진영, 부활, 점수, 거점, 방에서 봇 동기화
 horde.js        좀비 막기: 웨이브, 좀비 5종, 보스 3종, 친구와 협동
