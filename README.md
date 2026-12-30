@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-4.7.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-4.8.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -160,7 +160,7 @@
 **채팅:** PC에서는 `Enter` 채팅, `T` 팀 채팅, `B` 이모티콘입니다. 설정에서 다른 키로 바꿀 수 있습니다. 이모티콘은 숫자키로 바로 보내고, `Tab`으로 다음 쪽을 봅니다.
 
 **음성 채팅:** 다른 사람과 함께하는 경기 중에만 됩니다. PC는 `M`, 휴대폰은 마이크 버튼으로 켜고 끕니다. `M`을 누르고 있으면 그동안만 말합니다. 팀전에서는 우리 팀에게만 들리고, 경기가 끝나면 마이크가 꺼집니다. 설정에서 마이크 사용과 목소리 듣기를 각각 끌 수 있습니다.
-방에서는 방장이 **⚡ 능력**을 켜고 끌 수 있습니다. 켜면 개인전, 팀전, 점령전 모두 능력을 골라 가며 싸우고, 끄면 **모두 같은 조건**으로 겨루는 실력전입니다. 빠른 매칭은 항상 능력 없이 진행합니다.
+방장은 모드와 함께 **맵**을 고르거나 랜덤으로 둘 수 있습니다. 방에서는 방장이 **⚡ 능력**을 켜고 끌 수 있습니다. 켜면 개인전, 팀전, 점령전 모두 능력을 골라 가며 싸우고, 끄면 **모두 같은 조건**으로 겨루는 실력전입니다. 빠른 매칭은 항상 능력 없이 진행합니다.
 
 ## 전장
 

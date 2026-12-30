@@ -493,7 +493,7 @@ function decorate(){if(!TH.deco)return;for(let i=0;i<60;i++){const p=spot();
  if(TH.deco=='neon'){const c=new T.MeshBasicMaterial({color:[0xff3ea5,0x2ff3e0,0xffe36b][i%3]});add(scene,'box',0x222222,4,80,4,p.x,40,p.y);add(scene,'box',c,6,16,34,p.x,88,p.y);glows.push([p.x,p.y,c.color.getHex()])}}
  if(TH.deco=='cactus')for(const[x,z]of[[-500,500],[M+600,1600],[900,M+600]])add(scene,'cone',0xc99a5a,800,460,800,x,230,z)}
 let plain=false;
-function start(mid,team){training=false;STAGE.stop();$('train').hidden=true;$('alive').hidden=false;TH=MAPS[typeof mid=='number'?Math.floor(mid/1000)%MAPS.length:(save.map||0)]||MAPS[0];count=5;shown=0;
+function start(mid,team){training=false;STAGE.stop();$('train').hidden=true;$('alive').hidden=false;TH=MAPS[typeof mid=='number'?mapOf(mid):(save.map||0)]||MAPS[0];count=5;shown=0;
  multi=typeof mid=='number';lobby=multi;if(multi){match=used=mid;R=seeded(mid%2147483647)}
  if(WORLD)WORLD.make(MAPS.indexOf(TH));else{HF=null;walls=Array.from({length:TH.walls},()=>({x:rnd(),y:rnd(),w:40+R()*110,h:40+R()*110}));walls.forEach((w,i)=>w.top=[62,70,57][i%3]);
  const put=(x,y,w,h,top)=>{if(x<20||y<20||x+w>M-20||y+h>M-20||walls.some(o=>x<o.x+o.w+4&&x+w+4>o.x&&y<o.y+o.h+4&&y+h+4>o.y))return false;walls.push({x,y,w,h,top,box:true});return true};
@@ -1710,12 +1710,14 @@ let goId=null,goAt=0,startAt=0,armed=null;const seenGo=new Set();
 // the maker of a room leads it; without one the first id does
 const rank_=(a,b)=>(b.presence.own?1:0)-(a.presence.own?1:0)||(a.peer<b.peer?-1:1),cap=()=>roomCode?10:8;
 const gmOf=h=>roomCode&&h&&['team','cap','zombie'].includes(h.presence.gm)?h.presence.gm:'br';
-function offer(q,lead){let id=Date.now()+lead;while(seenGo.has(id)||id<=used)id=Math.max(id,used)+1;goId=id;goAt=performance.now()+lead;const gm=gmOf(q[0]);q=q.slice(0,gm=='br'?8:gm=='zombie'?4:10);room.presence({go:id,gl:lead,gp:q.map(p=>p.peer),gt:gm=='team'||gm=='cap'?TEAM.assign(q):null,gc:gm=='cap'?1:gm=='zombie'?2:0,gd:save.diff,gk:roomCode&&gm!='zombie'&&q[0].presence.pk?1:0})}
+// the match number also decides the map (see start), so a chosen map means taking the next number that leads to it
+const mapOf=id=>Math.floor(id/1000)%MAPS.length,roomMap=h=>{const i=h&&h.presence.mp;return Number.isInteger(i)&&MAPS[i]?i:-1};
+function offer(q,lead){let id=Date.now()+lead;const want=roomCode?roomMap(q[0]):-1;while(seenGo.has(id)||id<=used||want>=0&&mapOf(id)!==want)id=Math.max(id,used)+1;goId=id;goAt=performance.now()+lead;const gm=gmOf(q[0]);q=q.slice(0,gm=='br'?8:gm=='zombie'?4:10);room.presence({go:id,gl:lead,gp:q.map(p=>p.peer),gt:gm=='team'||gm=='cap'?TEAM.assign(q):null,gc:gm=='cap'?1:gm=='zombie'?2:0,gd:save.diff,gk:roomCode&&gm!='zombie'&&q[0].presence.pk?1:0})}
 function dropOffer(){if(goId!==null)seenGo.add(goId);goId=null;armed=null;if(room)room.presence({go:null})}
 function cancel(msg){if(armed)seenGo.add(armed.id);armed=null;goId=null;lobby=false;roomCode='';if(room){room.presence({ready:false,go:null});if(room!==base)room.leave()}room=base;idle();say(msg||'')}
 async function queue(c,made){
  if(joining)return;if(lobby)return cancel(roomCode?'방에서 나왔습니다.':'매칭을 취소했습니다.');
- joining=true;try{room=c?await base.join('g-'+c):base;roomCode=c;lobby=true;await room.presence({ready:true,go:null,m:null,n:myNick(),v:VERSION,own:!!made,pk:(save.rpk??(save.mode=='perk'?1:0))?1:0,gd:save.diff,gm:['team','cap','zombie'].includes(save.mode)?save.mode:'br',tw:null});
+ joining=true;try{room=c?await base.join('g-'+c):base;roomCode=c;lobby=true;await room.presence({ready:true,go:null,m:null,n:myNick(),v:VERSION,own:!!made,mp:MAPS[save.rmap]?save.rmap:-1,pk:(save.rpk??(save.mode=='perk'?1:0))?1:0,gd:save.diff,gm:['team','cap','zombie'].includes(save.mode)?save.mode:'br',tw:null});
   $('mb').textContent=c?'방 나가기':'매칭 취소';$('mb').disabled=false;$('rb').disabled=$('mk').disabled=true}catch(e){cancel('입장하지 못했습니다. 잠시 후 다시 시도하세요.')}joining=false}
 function tick(){
  $('lob').hidden=!(lobby&&roomCode);
@@ -1737,7 +1739,7 @@ function tick(){
   return say(`${from.presence.gp.length}명, ${Math.ceil(left/1000)}초 뒤 시작`)}
  if(!roomCode&&q.length>1&&host.sameTab)offer(q,q.length>=8?3000:8000);
  const busy=ps.some(p=>!p.sameTab&&!p.presence.ready&&Number.isFinite(p.presence.m)),old=q.some(p=>!p.sameTab&&p.presence.v!==VERSION);
- say(roomCode?(old?'버전이 다른 친구가 있어요. 모두 새로고침한 뒤 다시 들어오세요.':q.length<2?(busy?'친구가 아직 게임 중입니다. 끝나면 여기에 나타납니다.':'친구가 코드를 입력하면 여기에 나타납니다.'):host.sameTab?gm=='zombie'?'최대 4명이 함께 막아요. 준비되면 시작하세요.':'준비되면 게임 시작을 누르세요.':'방장이 시작하기를 기다리는 중입니다.'):`상대를 찾는 중입니다. 대기 ${q.length}명 (2명부터 시작, 최대 8명)`)}
+ say(roomCode?(old?'버전이 다른 친구가 있어요. 모두 새로고침한 뒤 다시 들어오세요.':q.length<2?(busy?'친구가 아직 게임 중입니다. 끝나면 여기에 나타납니다.':'친구가 코드를 입력하면 여기에 나타납니다.'):host.sameTab?gm=='zombie'?'최대 4명 · 준비되면 시작하세요.':'준비되면 게임 시작을 누르세요.':'방장이 시작하기를 기다리는 중입니다.'):`상대를 찾는 중입니다. 대기 ${q.length}명 (2명부터 시작, 최대 8명)`)}
 $('mb').onclick=()=>queue('');
 $('mk').onclick=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789';queue(Array.from({length:5},()=>A[Math.random()*A.length|0]).join(''),true)};
 $('rb').onclick=()=>{const c=$('code').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);if(!c)return say('친구에게 받은 방 코드를 입력하세요.');queue(c)};
@@ -1791,7 +1793,7 @@ shop();profile();applyAim();login();
 $('areset').onclick=resetPw;$('asee').onclick=()=>{const s=$('apw').type=='password';$('apw').type=s?'text':'password';$('asee').textContent=s?'비밀번호 숨기기':'비밀번호 보기'};$('aid').addEventListener('input',noReset);$('au').onclick=()=>{noReset();hidePw();$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='4.7.0';seasonTick();setInterval(seasonTick,15e3);
+const VERSION='4.8.0';seasonTick();setInterval(seasonTick,15e3);
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1842,4 +1844,4 @@ addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
 </script><script src="hats.js?v=3.13.0"></script><script src="skins.js?v=3.10.0"></script><script src="seol.js?v=4.0.0"></script><script src="char/rig.js?v=4.4.0"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=4.6.0"></script><script src="horde.js?v=4.5.0"></script><script src="team.js?v=4.6.0"></script><script src="deco.js?v=4.0.0"></script><script src="season2.js?v=4.3.0"></script><script src="history.js?v=4.4.0"></script><script src="gfx.js?v=4.4.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=4.5.0"></script><script src="sound.js?v=4.4.0"></script><script src="stage.js?v=4.0.0"></script><script src="icons.js?v=4.4.0"></script><script src="chat.js?v=4.1.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script>
-<script src="backup.js?v=4.5.0"></script><script src="lobby.js?v=4.0.0"></script><script src="intro.js?v=4.6.0"></script><script src="invite.js?v=4.5.0"></script><script src="board.js?v=3.1.0"></script><script src="mp.js?v=4.7.0"></script></body></html>
+<script src="backup.js?v=4.5.0"></script><script src="lobby.js?v=4.0.0"></script><script src="intro.js?v=4.6.0"></script><script src="invite.js?v=4.5.0"></script><script src="board.js?v=3.1.0"></script><script src="mp.js?v=4.8.0"></script></body></html>
