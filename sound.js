@@ -27,7 +27,7 @@ SND=(()=>{
   live++;s.onended=()=>{live--;e.disconnect()};if(o.len){g.gain.setValueAtTime(v,t+o.len*.6);g.gain.linearRampToValueAtTime(0,t+o.len);s.start(t,q.o,o.len*(o.rate||1)+.05)}else s.start(t,q.o);return s}
  /* ---------- what is under the feet ---------- */
  const WOOD=/^(log|logs|post|wstep|mast|crate|stall|snowroof)$/,METAL=/^(steel|con|tin|tinroof|silo|hull|hullrail|cabin|ac|van|vend|truss|trusstop|rail|nrail|pipe)$/;
- const mp=()=>Math.max(0,mapIx()),soil=(x,y,z)=>{const m=mp();if(m==1)return WORLD&&WORLD.grip(x,y,z)<1?'con':'snow';return['dirt','snow','sand','con','con','con','con'][m]};
+ const mp=()=>Math.max(0,mapIx()),soil=(x,y,z)=>{const m=mp();if(m==1)return WORLD&&WORLD.grip(x,y,z)<1?'con':'snow';return['dirt','snow','sand','con','con','con','con','con'][m]};
  function under(x,y,z){if(z>ground(x,y)+3){let k='con';near_(x,y,15,w=>{if(Math.abs(w.top-z)<3){k=WOOD.test(w.m)||w.m=='deck'&&mp()==1?'wood':METAL.test(w.m)||w.m=='deck'?'met':'con';return true}return false});return k}return soil(x,y,z)}
  const feet=(e,v,run,land)=>{const s=under(e.x,e.y,e.z||0),own=e===me,k=land&&G['ld_'+s]?'ld_'+s:'st_'+s;play(k,{...own?{pan:(feet.f=-(feet.f||1))*.12}:{x:e.x,y:e.y,z:e.z||0,r:land?430:360},v:v*(s=='met'?.75:s=='sand'?1.5:1),rate:run?1.05:.94,var:.14});if(own&&run&&rnd_()<.35)play('cloth',{v:.12})};
  const shell=(d,k=1)=>{const s=under(me.x,me.y,me.z);play('sh_'+(s=='met'?'met':s=='con'?'con':'soft'),{v:.16*k,d,pan:.35,var:.16})};
@@ -71,7 +71,7 @@ SND=(()=>{
  const bounce=n=>play('nadehit',{x:n.x,y:n.y,z:n.z,r:420,v:.4,rate:n.type=='f'?1.35:1.1,var:.2,len:.35});
  const fired=()=>{if(me.w=='s'||me.w=='n'){cw=me.w;cyc=me.ammo>1?.24*Math.min(1,FUN.cd(me)):0}},empty=()=>{if(ok&&!dry&&me.rl>0&&me.ammo<=0){dry=true;play('dry',{v:.5})}},draw_=k=>{cyc=0;play(k=='k'?'cloth':k=='p'?'p_pull':k=='r'||k=='m'?'r_bolt':k=='b'?'case':k=='s'?'s_load':'n_back',{v:.42});play('cloth',{v:.35})};
  /* ---------- music and ambience: two seconds of the start are repeated behind the end, so the loop point is never heard ---------- */
- const LOOP={lobby1:116.3637,lobby2:34.9091,battle:59.0769,boss:24.765,a_city:47,a_site:57.0747,a_wind:46,a_night:42.0522},AMB=[['a_site',.8],['a_wind',.75],['a_wind',.5],['a_city',.7],['a_site',.55],['a_city',.45],['a_site',.35]];
+ const LOOP={lobby1:116.3637,lobby2:34.9091,battle:59.0769,boss:24.765,a_city:47,a_site:57.0747,a_wind:46,a_night:42.0522},AMB=[['a_site',.8],['a_wind',.75],['a_wind',.5],['a_city',.7],['a_site',.55],['a_city',.45],['a_site',.35],['a_wind',.9]];
  const files={},bufs={},cur={m:null,a:null};
  function load(k){if(bufs[k])return bufs[k]===1?null:bufs[k];if(files[k]===0)return null;bufs[k]=1;(files[k]||(files[k]=grab(`snd/${k}.mp3?v=1`))).then(b=>dec(b.slice(0))).then(b=>{bufs[k]=b},()=>{files[k]=0;delete bufs[k]});return null}
  // slot m: music, a: ambience. Only what is playing stays decoded; a stereo track takes some 40 MB

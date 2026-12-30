@@ -6,7 +6,7 @@ PBR=(()=>{
  if(!T||!ren.capabilities.isWebGL2||!T.DataTexture2DArray)return null;
  const S=512,LAY=11,U={tx:{value:null},env:{value:null},sun:{value:new T.Vector3(0,1,0)},sunC:{value:new T.Color()},mist:{value:new T.Vector4()},mistC:{value:new T.Color()},rf:{value:null},rfOn:{value:0},rfH:{value:0},rfS:{value:new T.Vector2(1,1)},map:{value:0},t:{value:0},base:{value:7}};
  // which surface a structure is made of, by its look in world.js. 0 concrete 1 wood 2 metal 3 ashlar 4 brick 5 rock 6 smooth 10 fibres
- const KIND={pylon:2,dais:2,brick:4,steel:2,con:2,tin:2,tinroof:2,silo:2,hull:2,hullrail:2,cabin:2,ac:2,van:2,vend:2,truss:2,trusstop:2,rail:2,nrail:2,log:1,logs:1,post:1,wstep:1,mast:1,crate:1,stall:1,snowroof:1,palm:10,pine:10,cact:10,rock:5,mesa:5,sand:3,sandroof:3,colu:3,sphinx:3,sphead:3,obel:3,fire:3,awn:6,jar:6,stn:4,car:6,carend:6,carroof:6,chassis:2,loco:2,bridge:2,prail:2,ppost:2,canopy:6,gate:2,shelter:2,relay:2,seat:10,bench:1,desk:1,sleepers:1,gallery:1,kiosk:6,planter:0,clock:4,hallroof:1,log2:6,hcol:6,coal:5,auto:2,canopy5:2,pump:2};
+ const KIND={rod:0,shell:0,pylon:2,dais:2,brick:4,steel:2,con:2,tin:2,tinroof:2,silo:2,hull:2,hullrail:2,cabin:2,ac:2,van:2,vend:2,truss:2,trusstop:2,rail:2,nrail:2,log:1,logs:1,post:1,wstep:1,mast:1,crate:1,stall:1,snowroof:1,palm:10,pine:10,cact:10,rock:5,mesa:5,sand:3,sandroof:3,colu:3,sphinx:3,sphead:3,obel:3,fire:3,awn:6,jar:6,stn:4,car:6,carend:6,carroof:6,chassis:2,loco:2,bridge:2,prail:2,ppost:2,canopy:6,gate:2,shelter:2,relay:2,seat:10,bench:1,desk:1,sleepers:1,gallery:1,kiosk:6,planter:0,clock:4,hallroof:1,log2:6,hcol:6,coal:5,auto:2,canopy5:2,pump:2};
  let ok=false,ready=null;
  // sun strength, sky light strength, mist (density, height, top), mist colour, rays, reflection height
  const LOOKS=[
@@ -16,7 +16,8 @@ PBR=(()=>{
   {sun:.75,env:.85,hemi:.75,mist:[.0017,-42,60],mc:0x7a3f9a,ray:.0,rh:0,exp:1.15,sat:1.05},
   {sun:1.02,env:.46,hemi:.44,mist:[.0008,-30,70],mc:0xd6dcd2,ray:.42,rh:0,exp:1.02,sat:1.1},
   {sun:1.05,env:.72,hemi:.62,mist:[.0010,-30,70],mc:0xb0607a,ray:.45,rh:0,exp:1.12,sat:1.06},
-  {sun:1.15,env:.95,hemi:.95,mist:[.0007,-60,50],mc:0x5a2a1c,ray:0,rh:0,exp:1.2,sat:1.02}];
+  {sun:1.15,env:.95,hemi:.95,mist:[.0007,-60,50],mc:0x5a2a1c,ray:0,rh:0,exp:1.2,sat:1.02},
+  {sun:1.1,env:.8,hemi:.72,mist:[.0004,-140,50],mc:0x9a90c8,ray:.4,rh:0,exp:1.1,sat:1.1}];
  const idx=()=>Math.max(0,mapIx()),look=()=>LOOKS[idx()];
  const img=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=u});
  ready=Promise.all([img('tex/surf.webp?v=1'),img('tex/rough.webp?v=1')]).then(([a,b])=>{const q=COARSE?256:S,e=document.createElement('canvas');e.width=q;e.height=q*LAY;const x=e.getContext('2d',{willReadFrequently:true}),D_=new Uint8Array(q*q*4*LAY);x.drawImage(a,0,0,q,q*LAY);const p=x.getImageData(0,0,q,q*LAY).data;D_.set(p);x.drawImage(b,0,0,q,q*LAY);const r=x.getImageData(0,0,q,q*LAY).data;for(let i=0;i<D_.length;i+=4)D_[i+3]=r[i];
@@ -57,7 +58,7 @@ PBR=(()=>{
     float fade=1.-smoothstep(200.,800.,vd);nm+=bv*sg_*.75*fade;float wr=nn(uv_*.35)*.6+nn(uv_*1.3)*.4,ew=max(bv.x,bv.y);
     float worn=ew*smoothstep(.38,.7,wr)*fade;float dirt=(1.-smoothstep(0.,16.,min(ed.x,ed.y)))*smoothstep(.35,.75,nn(uv_*.09+3.))*step(3.,min(vE.z,vE.w));
     vec3 cc=vColor*al;cc=mix(cc,cc*vec3(.62,.58,.55),dirt*.55);
-    gM=0.;if(L==2.){float chip=smoothstep(.62,.80,gR)*.8;cc=mix(cc,vec3(.30,.17,.10)*(.7+.6*mac),chip*.75);cc=mix(cc,vec3(.72,.72,.74),worn*.65);gR=mix(gR,.32,worn*.6);gM=worn*.6;}else cc=mix(cc,min(cc*1.45+.05,vec3(1.)),worn*.55);
+    gM=0.;if(L==2.){float chip=smoothstep(.62,.80,gR)*.8*step(-.5,uMap);cc=mix(cc,vec3(.30,.17,.10)*(.7+.6*mac),chip*.75);cc=mix(cc,vec3(.72,.72,.74),worn*.65);gR=mix(gR,.32,worn*.6);gM=worn*.6;}else cc=mix(cc,min(cc*1.45+.05,vec3(1.)),worn*.55);
     // snow and sand settle on top faces
     float up=smoothstep(.75,.95,N0.y);if(uMap>.5&&uMap<1.5&&L!=6.){float sn=up*smoothstep(.42,.60,nn(uv_*.045)+.10*nn(uv_*.4));cc=mix(cc,vec3(.93,.96,1.),sn*.85);gR=mix(gR,.75,sn);nm*=1.-sn*.7;}
     if(uMap>1.5&&uMap<2.5){float sn=up*smoothstep(.45,.65,nn(uv_*.04)+.12*nn(uv_*.5));cc=mix(cc,vec3(.86,.70,.44),sn*.7);}
@@ -121,7 +122,7 @@ PBR=(()=>{
   if(idx()==3)[0xff3ea5,0x2ff3e0,0xffa040,0x8a6bff,0xff3ea5,0x2ff3e0].forEach((c,i)=>{const b=new T.Mesh(new T.BoxGeometry(6,5,1),new T.MeshBasicMaterial({color:new T.Color(c)}));const a=i*1.047;b.position.set(Math.cos(a)*22,3+i%3*2,Math.sin(a)*22);b.lookAt(0,2,0);s.add(b);ex.push(b)});
   if(!pm)pm=new T.PMREMGenerator(ren);const old=envRT;envRT=pm.fromScene(s,.03,.1,100);if(old)old.dispose();U.env.value=envRT.texture;s.remove(e);e.scale.setScalar(1);e.position.copy(pos);p.add(e);fl.geometry.dispose();fl.material.dispose();for(const b of ex){b.geometry.dispose();b.material.dispose()}}
  // before the walls are placed: light set-up of this map
- function begin(dir){if(!ok)return false;const l=look(),A=air(),i=idx();U.map.value=i==4||i==5?0:i==6?3:i;U.sun.value.copy(dir);U.sunC.value.set(A.sun);U.mist.value.set(...l.mist,0);U.mistC.value.set(l.mc);U.rfH.value=l.rh;U.base.value=[7,6,8,9,7,7,9][i];return true}
+ function begin(dir){if(!ok)return false;const l=look(),A=air(),i=idx();U.map.value=i==4||i==5?0:i==6?3:i==7?-1:i;U.sun.value.copy(dir);U.sunC.value.set(A.sun);U.mist.value.set(...l.mist,0);U.mistC.value.set(l.mc);U.rfH.value=l.rh;U.base.value=[7,6,8,9,7,7,9,9][i];return true}
  function light(hemi,sun){if(!ok)return;const l=look();env();LH=[hemi,sun];
   // characters keep their old light; the world gets the balance of the new materials through its own strengths
   const w=wall();w.envMap=U.env.value;w.envMapIntensity=l.env}

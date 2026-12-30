@@ -23,12 +23,12 @@ HORDE=(()=>{
  function start(info){const rd=S.raid;stop();if(plain||(multi?!S.coop:save.mode!=(rd?'boss':'zombie'))||!FUN.on)return;S.raid=rd;S.LAST=rd?3:LAST;S.on=true;downT=0;S.bosses=0;S.diff=info&&LEVELS[info.df]?info.df:'easy';hosting=true;order=[];evs=[];en=seenEv=zn=lastZ=qn=0;dmg=new Map();gone=new Map();dirty=false;leadT=sent=lostT=dmgSent=heard=S.t=0;term=0;chief='';PL=[me];size=1;S.bt=-9;S.wave=0;S.won=false;st='rest';t=3;queue=[];tele=[];booms=[];spawnT=0;id=0;boss=null;quiet=0;moan=2;all=[me];zone={x:M/2,y:M/2,r:M*.74};
   // the player starts in the open middle part of the map
   for(let i=0;i<80;i++){const p=spot();if(D(p.x-M/2,p.y-M/2)<520&&!pocket(p.x,p.y,p.z)){Object.assign(me,p);break}}
-  if(rd){RAID.start();const[x,y]=WORLD.start(5);Object.assign(me,{x,y,z:ground(x,y)});t=2.2}
+  if(rd){RAID.start();const[x,y]=WORLD.start(mapIx());Object.assign(me,{x,y,z:ground(x,y)});t=2.2}
   if(S.coop){order=info.gp;mine=peerId();size=order.length;chief=order[0];hosting=chief===mine;term=hosting?1:0;const k=Math.max(0,order.indexOf(mine)),a=k*1.571;me.x+=Math.cos(a)*34;me.y+=Math.sin(a)*34;me.z=ground(me.x,me.y);if(blocked(me.x,me.y,15,me.z))unstick(me);room.presence({zs:null,zw:null,ze:null,zd:null,zh:term})}
   me.a=Math.atan2(M/2-me.y,M/2-me.x);me.nade.g=2;nadeHud();document.body.classList.add('horde');bar.hidden=false;hud()}
  function stop(){if(S.raid)RAID.stop();S.raid=false;if(S.on&&S.coop&&room)room.presence({zs:null,ze:null,zd:null,zh:0});S.on=false;tele=[];bar.hidden=true;dead.hidden=true;document.body.classList.remove('horde')}
  /* ---------- spawning ---------- */
- function place(e,near){const l=PL.filter(u=>u.hp>0),c=l[Math.random()*l.length|0]||me;for(let i=0;i<60;i++){const a=rnd(6.283),r=(near||400)+rnd(near?120:260),x=c.x+Math.cos(a)*r,y=c.y+Math.sin(a)*r;if(x<40||y<40||x>M-40||y>M-40||blocked(x,y,24)||TH.r&&D(x-M/2,y-M/2)>TH.r-40||pocket(x,y,ground(x,y)))continue;const p={x,y,z:ground(x,y)};if(i<40&&l.some(u=>D(u.x-x,u.y-y)<240||seen({x:u.x,y:u.y,z:(u.z||0)+30},{...p,c:false})))continue;return Object.assign(e,p,{vz:0,wp:null,ox_:x,oy_:y})}
+ function place(e,near){const l=PL.filter(u=>u.hp>0),c=l[Math.random()*l.length|0]||me;for(let i=0;i<60;i++){const a=rnd(6.283),r=(near||400)+rnd(near?120:260),x=c.x+Math.cos(a)*r,y=c.y+Math.sin(a)*r;if(x<40||y<40||x>M-40||y>M-40||blocked(x,y,24)||ground(x,y)<-60&&S.raid||TH.r&&D(x-M/2,y-M/2)>TH.r-40||pocket(x,y,ground(x,y)))continue;const p={x,y,z:ground(x,y)};if(i<40&&l.some(u=>D(u.x-x,u.y-y)<240||seen({x:u.x,y:u.y,z:(u.z||0)+30},{...p,c:false})))continue;return Object.assign(e,p,{vz:0,wp:null,ox_:x,oy_:y})}
   return Object.assign(e,spot(),{vz:0,wp:null})}
  // the look follows from the number, so every device builds the same zombie
  function mk_(zi,ki,hp,mhp){if(ki>7)return RAID.make(zi,ki,hp,mhp);const b=ki>4?BOSS[[4,7,10][ki-5]]:null,k=IDS[ki],q=b||KIND[k];return{zb:b?'boss':k,zi,ki,bot:true,name:q.n,tag:'z'+zi,hp,mhp,lhp:hp,ar:0,w:'zb',ammo:1e6,rl:0,cd:9,a:0,z:0,vz:0,t:0,c:false,big:q.big||1,fit:b?b.fit:FITS_[zi%4],hat:b?b.hat:zi%5?'none':'white',sx:b?b.sx:zi*7%11<5?'f':'m',hr:b?'#1c1a2a':'#23291f',zc:q.c,sp:b?b.sp:q.sp*(.9+(zi*13%20)/100),at:b?1:rnd(1),wind:0,...(b?{kind:b.k,boss:true,bd:b.d,skill:3,sum:9}:{})}}
@@ -43,7 +43,7 @@ HORDE=(()=>{
  // every player gets the break: health, supplies next to them, and whoever was down stands up again
  function relief(w){boss=null;clearTele();if(w>=S.LAST){S.won=true;st='won';if(me.hp<=0)rise();return}st='rest';supply(30);
   FUN.ban(`웨이브 ${w} 돌파!`,'체력 +30 · 주변에 보급품이 떨어졌어요','r2');uiSound('up');if(w%3==0)setTimeout(()=>{if(on&&S.on)FUN.drop()},2200)}
- function supply(n){if(me.hp<=0)rise();me.hp=Math.min(100,me.hp+n);me.hq=me.hp;for(const k of['h','h','g','f']){for(let i=0;i<30;i++){const a=rnd(6.283),r=90+rnd(170),x=me.x+Math.cos(a)*r,y=me.y+Math.sin(a)*r;if(x>50&&y>50&&x<M-50&&y<M-50&&!blocked(x,y,20)&&!(TH.r&&D(x-M/2,y-M/2)>TH.r-30)){items.push({x,y,z:ground(x,y),k,id:myTag+ ++zn});break}}}}
+ function supply(n){if(me.hp<=0)rise();me.hp=Math.min(100,me.hp+n);me.hq=me.hp;for(const k of['h','h','g','f']){for(let i=0;i<30;i++){const a=rnd(6.283),r=90+rnd(170),x=me.x+Math.cos(a)*r,y=me.y+Math.sin(a)*r;if(x>50&&y>50&&x<M-50&&y<M-50&&!blocked(x,y,20)&&!(S.raid&&ground(x,y)<-60)&&!(TH.r&&D(x-M/2,y-M/2)>TH.r-30)){items.push({x,y,z:ground(x,y),k,id:myTag+ ++zn});break}}}}
  function cleared(){t=REST;relief(S.wave)}
  function rise(){const u=players()[0]||me;Object.assign(me,{x:u.x+30,y:u.y,z:u.z||0,hp:55,vz:0,mx:0,my:0,last:null,rl:0,cd:.4,blind:0});if(blocked(me.x,me.y,15,me.z)&&!unstick(me))Object.assign(me,{x:u.x,y:u.y,z:u.z||0});if(!all.includes(me))all.push(me);lastHp=me.hp;me.hq=me.hp;dead.hidden=true;downT=0;FUN.god=3;gun();sound('go')}
  /* ---------- damage ---------- */
@@ -105,7 +105,7 @@ HORDE=(()=>{
  const ACT={r(q){const e=all.find(e=>e.zi===q.zi);if(e&&!e.pup){e.dash=.86;e.da=q.a;e.hitme=[];e.ammo--}if(e){sound('slide');cry(e)}},
   q(q){burst(q.x,q.y,q.r,0xc07aff);sound('hit',q.x,q.y);if(live()&&D(me.x-q.x,me.y-q.y)<q.r&&me.z-q.gz<70)bite(byId(q.zi),24)},
   g(q){const e=byId(q.zi),d=D(me.x-q.x,me.y-q.y);shake(d<700?1:.3);burst(q.x,q.y,q.r,0xffa04a);sound('land',q.x,q.y);sound('g',q.x,q.y);if(!live()||d>=q.r)return;if(me.z-floorAt(me.x,me.y,me.z)<9&&Math.abs(me.z-q.gz)<70){bite({...e,x:q.x,y:q.y},38);push_({x:q.x,y:q.y},300)}else FUN.ban('점프 성공!','','r1')}};
- for(const k of['st','sl','ms','ch','lz','er','rg'])ACT[k]=q=>S.raid&&RAID.ACT[k](q);
+ for(const k of['st','sl','ms','ch','lz','er','rg','lt','cn','dv','ld','tl','tw','gs','ov'])ACT[k]=q=>S.raid&&RAID.ACT[k]&&RAID.ACT[k](q);
  const cry=e=>{if(SND&&SND.ok)SND.play('ow_M',{x:e.x,y:e.y,z:e.z||0,r:1100,v:1,rate:.45,var:.1})};
  /* index.html reports everyone who falls */
  function died(e,k){if(e===me){if(S.coop){dead.hidden=false;dead.lastChild.textContent=S.raid?'잠시 뒤 다시 일어납니다. 동료가 버텨야 해요':'동료가 이번 웨이브를 막으면 되살아나요';downT=0;setScope(false);aim=null;mouse.down=false;fireT=null;duck=false}return}if(!e.zb)return;if(e.zb=='gen')RAID.broke(e);if(e.zb=='titan'){if(!S.bosses)RAID.dead(e);S.bosses=1;boss=null}if(e.pup){if(!e.lost){count_(e);gone.set(e.zi,S.t)}}

@@ -74,6 +74,13 @@ c=tone;if(K==1.)c.a*=smoothstep(12.,55.,-m.z);ad=pic.y;u=(vec2(mod(pic.x,4.),${R
    n(20,()=>P({c:FLAME,y:rnd(8,18),...ball(110,40),drag:3.6,s0:8,s1:19,life:rnd(.35,.7),col:0xffc24a,col2:0xe02a04,a:.95,ad:.85,fo:1.7,r:rnd(0,6),d}));
    n(26,i=>P({c:PAPER,y:14,...ball(150,120),drag:.9,gr:260,s0:rnd(1.6,3.6),s1:rnd(1.4,3),w:rnd(.5,1),life:rnd(1.2,2),col:[0xb04a1c,0x4a525e,0xe2a520,0x8b95a1][i%4],r:rnd(0,6),vr:rnd(-9,9),fl:rnd(4,10),fo:5,bounce:1.4,lie:1,d}));
    n(34,()=>P({c:GLOW,y:14,...ball(190,95),drag:1.2,gr:170,s0:2.700,s1:.9,life:rnd(.6,1.4),col:0xffe08a,col2:0xff4a0a,ad:1,fo:2,tw:9,bounce:1,d}))},
+  storm({P,n,ball,flash,ring}){// bolts strike one after another, a dragon's coil of light climbs, then everything bursts outward
+   const d=.16;for(const[x,z,t]of[[0,0,d],[-16,9,.02],[15,-8,.08],[4,15,.3]]){P({c:BEAM,x,z,y:70,s0:140,s1:142,w:.09,life:.2,col:0xe8fbff,ad:1,fo:3,d:t});P({c:BEAM,x,z,y:70,s0:140,s1:146,w:.2,life:.3,col:0x4fb8ff,a:.6,ad:1,fo:2,d:t})}
+   flash(0xbfeaff,48,24,.3);ring(0x7ae8ff,88,.55,d);ring(0x9a7bff,60,.85,d+.1,.8);P({c:RAYS,y:26,s0:18,s1:60,life:.5,col:0x8ae0ff,a:.85,ad:1,fo:1.5,vr:1.4,d});if(!CALM)P({c:GLOW,y:24,s0:30,s1:62,life:.3,col:0xc8f0ff,a:.8,ad:1,fo:1,d});
+   n(38,i=>{const a=i*.5,h=i/38;P({c:SPARK,x:Math.cos(a)*(20-h*10),z:Math.sin(a)*(20-h*10),y:4+h*74,vy:26,s0:6-h*2,s1:1.5,life:.75,col:i%3?0x7ae8ff:0xa58bff,ad:1,fi:9,fo:2,d:d+h*.45})});
+   n(12,()=>P({c:PUFF,y:rnd(6,24),...ball(70,24),drag:2.2,s0:8,s1:22,life:rnd(1,1.7),col:0x7a86b8,col2:0x2a3260,a:.4,fi:7,fo:1.3,r:rnd(0,6),vr:rnd(-1,1),d}));
+   n(20,i=>P({c:PAPER,y:18,...ball(150,120),drag:.9,gr:260,s0:rnd(1.6,3.6),s1:rnd(1.4,3),w:rnd(.4,.9),life:rnd(1.2,2),col:[0xdfe6f6,0x1b2a6e,0xf0b93a][i%3],r:rnd(0,6),vr:rnd(-9,9),fl:rnd(4,10),fo:5,bounce:1.4,lie:1,d}));
+   n(36,()=>P({c:GLOW,y:20,...ball(210,100),drag:1.3,gr:120,s0:2.8,s1:.9,life:rnd(.6,1.3),col:0xe6fbff,col2:0x3a5aff,ad:1,fo:2,tw:14,bounce:1,d}))},
   gold({P,n,ball,flash,ring}){flash(0xffe08a,50,24,.32);ring(0xffd23e,62,.7);P({c:RAYS,y:27,s0:22,s1:46,life:1.1,col:0xffd860,a:.7,ad:1,fi:9,fo:1.5,vr:.7});P({c:BEAM,y:50,s0:52,s1:56,w:.34,life:1.3,col:0xffc93a,a:.5,ad:1,fi:7,fo:1.6});
    n(34,i=>{const a=rnd(0,TAU),v=rnd(18,64);P({c:COIN,y:20,vx:Math.cos(a)*v,vz:Math.sin(a)*v,vy:rnd(95,175),gr:215,s0:4,s1:4,life:rnd(1.8,2.5),fl:rnd(8,15),fo:7,bounce:4,d:i*.013})});
    n(26,()=>P({c:SPARK,x:rnd(-20,20),z:rnd(-20,20),y:rnd(6,66),vy:rnd(-22,-5),s0:4,s1:1.5,life:rnd(.6,1.2),col:0xfff3b8,ad:1,fi:5,tw:9,d:rnd(.1,1.1)}))},

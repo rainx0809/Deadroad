@@ -10,6 +10,8 @@ TITAN=(()=>{
  const SET=[['easy',['hat:titanhelm','emb:🦾']],['norm',['bosstitan','bali:titan']],['hard',['fit:titan','ban:titanforge']]],PART=SET.flatMap(s=>s[1]),BONUS=['kfx:titan'];
  for(const k of[...PART,...BONUS]){BOSSKEYS.add(k);if(k!='bosstitan')PASSKEYS.add(k)}
  const whole=v=>PART.every(k=>v.own.includes(k));TITLES.push(['고철 거신','보스전 세트 완성',whole]);
+ // one entry per boss; stormset.js adds the second
+ const DEFS=[{n:'고철 거신',rk:'bossr',SET,PART,BONUS,whole,bg:'#c2551f,#4a1a10 38%,#12100f 78%',btn:'#c2551f,#e2a520'}],cur=()=>DEFS[typeof bossOf=='function'?bossOf(save.boss):0]||DEFS[0];
 
  if(SKINFX)SKINFX.bosstitan=({P,both,g,tip,spin,float,halo})=>{const R=met(0xb04a1c,{metalness:.5,roughness:.48}),D=met(0x23272e,{metalness:.7,roughness:.42}),Y=met(0xe2a520,{metalness:.6,roughness:.4}),S=met(0x8b95a1,{metalness:.8,roughness:.32}),li=lamp(0xff8a1f),hot=lamp(0xffe0a0);
   // the machine's head on the receiver
@@ -41,7 +43,7 @@ TITAN=(()=>{
  /* ---------- giving the parts ---------- */
  const queue=[];
  // everything the wins in the save entitle to; safe to call again
- function grant(){const w=save.bossr||{},need=[],own=new Set(save.own);for(const[d,l]of SET)if(w[d]>0)for(const k of l)if(!own.has(k)){need.push(k);own.add(k)}if(PART.every(k=>own.has(k)))for(const k of BONUS)if(!own.has(k))need.push(k);
+ function grant(){const need=[],own=new Set(save.own);for(const{rk,SET,PART,BONUS}of DEFS){const w=save[rk]||{};for(const[d,l]of SET)if(w[d]>0)for(const k of l)if(!own.has(k)){need.push(k);own.add(k)}if(PART.every(k=>own.has(k)))for(const k of BONUS)if(!own.has(k))need.push(k)}
   if(!need.length)return[];apply(v=>{v.own=[...v.own,...need.filter(k=>!v.own.includes(k))]});return need}
  function won(){const l=grant();queue.push(...l);if(l.length)draw()}
  // one after another, once the result screen or the menu is quiet
@@ -61,10 +63,10 @@ TITAN=(()=>{
  function tile(k,have){const s_=SKINS.find(s=>s.id===k),it=findItem(k)||(s_?{n:s_.n,key:k,id:k,slot:'use',val:k}:{n:KIND[k.split(':')[0]]||k,key:k,id:k.split(':')[1]}),c=k.includes(':')?k.split(':')[0]:'skin',b=mk('button','tsi'+(have?'':' no')),i=mk('i');let u='';if(['skin','hat','bali','fit','kfx'].includes(c))try{u=shopThumb(c,it.id)}catch(_){}
   if(u){const m=mk('img');m.src=u;m.alt='';i.append(m)}else if(c=='emb'){const q=mk('span','pick');q.style.cssText='width:58px;height:58px';i.append(paint_(q,it.sym))}else if(c=='ban')i.style.background=it.sw;else i.textContent='🔥';
   const used=have&&save[it.slot]===it.val;b.append(i,mk('b','',it.n.replace(/ (엠블럼|배너)$/,'')),mk('small','',(KIND[c]||'총 스킨')+(used?' · 사용 중':have?' · 눌러서 장착':'')));b.disabled=!have||used;b.onclick=()=>{apply(v=>{v[it.slot]=it.val});click(true);profile();shop();draw()};return b}
- function draw(){const n=PART.filter(k=>save.own.includes(k)).length;btn.replaceChildren(mk('em','','전용 세트'),mk('em','',whole(save)?'완성 ›':`${n}/${PART.length} ›`));if(pop.hidden)return;
+ function draw(){const{n:nm,SET,PART,BONUS,whole,bg,btn:bc}=cur(),n=PART.filter(k=>save.own.includes(k)).length;btn.replaceChildren(mk('em','','전용 세트'),mk('em','',whole(save)?'완성 ›':`${n}/${PART.length} ›`));btn.style.background=`linear-gradient(95deg,${bc})`;if(pop.hidden)return;pop.style.background=`radial-gradient(circle at 50% 110%,${bg})`;pop.querySelector('h1').textContent=nm+' 세트';
   E('tsetl').replaceChildren(mk('p','','보스전을 난이도별로 처음 깨면 부위 2개씩, 6개를 다 모으면 완성 보상을 받아요. 친구와 함께 깨도 됩니다.'),...[...SET,['all',BONUS]].map(([d,l])=>{const ok=d=='all'?whole(save):l.every(k=>save.own.includes(k)),g=mk('div','tsg'+(ok?' ok':'')),h=mk('div');h.append(mk('b','',d=='all'?'세트 완성':NAME[d]),mk('small','',ok?'획득':d=='all'?`${n}/${PART.length}`:'미획득'));g.append(h,...l.map(k=>tile(k,save.own.includes(k))));
-   if(d=='all'){const t=mk('button','tsi'+(ok?'':' no')),i=mk('i'),q=mk('span','tst','고철 거신'),idx=TITLES.findIndex(x=>x[2]===whole);i.append(q);t.append(i,mk('b','','「고철 거신」'),mk('small','','칭호'+(ok?save.title===idx?' · 사용 중':' · 눌러서 장착':'')));t.disabled=!ok||save.title===idx;t.onclick=()=>{apply(v=>{v.title=idx});click(true);profile();draw()};g.append(t)}return g}))}
+   if(d=='all'){const t=mk('button','tsi'+(ok?'':' no')),i=mk('i'),q=mk('span','tst',nm),idx=TITLES.findIndex(x=>x[2]===whole);q.style.background=`linear-gradient(95deg,${bc})`;i.append(q);t.append(i,mk('b','',`「${nm}」`),mk('small','','칭호'+(ok?save.title===idx?' · 사용 중':' · 눌러서 장착':'')));t.disabled=!ok||save.title===idx;t.onclick=()=>{apply(v=>{v.title=idx});click(true);profile();draw()};g.append(t)}return g}))}
  btn.onclick=()=>{pop.hidden=false;click();draw()};
  setInterval(()=>{parade()},500);
  queue.push(...grant());draw();shop();profile();
- return{won,draw,grant,get left(){return queue.length}}})();
+ return{won,draw,grant,uri,add(d){d.PART=d.SET.flatMap(s=>s[1]);d.whole=v=>d.PART.every(k=>v.own.includes(k));TITLES.push([d.n,d.n+' 세트 완성',d.whole]);for(const k of[...d.PART,...d.BONUS]){BOSSKEYS.add(k);if(!SKINS.some(s=>s.id===k))PASSKEYS.add(k)}DEFS.push(d);queue.push(...grant());draw();shop();profile()},get left(){return queue.length}}})();
