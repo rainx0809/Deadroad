@@ -19,7 +19,7 @@ TEAM=(()=>{
   const names=[...(FUN.NAMES||[])].map(n=>[R(),n]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),fits=[['basic','cyber','army','suit'],['basic','ninja','knight','hero']],n=[0,0];if(solo)n[0]=1;else for(const p of order)n[tm[p]===1?1:0]++;
   // one spare per player: it takes the seat when that player leaves
   const seats=[];for(const t of[0,1])for(let i=n[t];i<SIZE;i++)seats.push([t]);for(const p of order)seats.push([tm[p]===1?1:0,p]);
-  for(const[t,res]of seats){const id=bots.length,w=['r','r','s','p'][id%4];bots.push({ai:true,bot:true,bi:id,tag:'b'+id,team:t,name:names[id]||'봇 '+(id+1),fit:fits[t][Math.floor(R()*4)],hat:HATS[Math.floor(R()*HATS.length)][0],sx:R()<.5?'f':'m',w,ammo:MAG[w],rl:0,cd:1+R(),t:0,z:0,vz:0,a:0,hp:100,res});if(res)Object.assign(bots[id],{hp:0,dead:true,away:0,x:-900,y:-900})}
+  for(const[t,res]of seats){const id=bots.length,w=['r','r','s','p'][id%4];bots.push({ai:true,bot:true,bi:id,tag:'b'+id,team:t,name:names[id]||'봇 '+(id+1),fit:fits[t][Math.floor(R()*4)],hat:HATS[Math.floor(R()*HATS.length)][0],acc:id%3?'none':ACCS[(id*5+3)%ACCS.length][0],sx:R()<.5?'f':'m',w,ammo:MAG[w],rl:0,cd:1+R(),t:0,z:0,vz:0,a:0,hp:100,res});if(res)Object.assign(bots[id],{hp:0,dead:true,away:0,x:-900,y:-900})}
   hosting=solo||order[0]===mine;for(const b of bots){b.remote=!hosting;if(!b.res)place(b)}
   all=[me,...bots.filter(b=>!b.res)];place(me);S.team=me.team;S.solo=solo;bar.className='hud mine'+me.team;hud()}
  function place(e){const b=BASE[e.team];let x=b[0],y=b[1];for(let i=0;i<30;i++){const a=Math.random()*6.283,r=Math.random()*105,p=b[0]+Math.cos(a)*r,q=b[1]+Math.sin(a)*r;if(!blocked(p,q,18)&&!(all||[]).some(o=>o!==e&&o.hp>0&&D(o.x-p,o.y-q)<32)){x=p;y=q;break}}

@@ -27,7 +27,7 @@ LOBBY=(()=>{
  const hemi=new T.HemisphereLight(0xffffff,0x888888,.7),key=new T.DirectionalLight(0xffffff,.5),rim=new T.DirectionalLight(0xffffff,.5);key.position.set(75,115,145);sc.add(hemi,key,rim);
  const sh=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tex('soft'),color:0,transparent:true,opacity:.62,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=3.95;sh.scale.set(44,34,1);sc.add(sh);
  let cur=-1,mix_=1,ch=null,chk='',mo=null,shown=false,key_='';
- function person(){const k=[save.fit,save.hat,save.use,save.sex,save.hair,RIG.stamp].join();if(k===chk)return;chk=k;if(ch){sc.remove(ch);freeBaked(ch)}ch=charModel(save.fit||'basic',save.hat,save.use);ch.scale.setScalar(1/.34);ch.position.set(0,3.7+11/.34,0);sc.add(ch)}
+ function person(){const k=[save.fit,save.hat,save.use,save.sex,save.hair,save.acc,RIG.stamp].join();if(k===chk)return;chk=k;if(ch){sc.remove(ch);freeBaked(ch)}ch=charModel(save.fit||'basic',save.hat,save.use);ch.scale.setScalar(1/.34);ch.position.set(0,3.7+11/.34,0);sc.add(ch)}
  function show(i){const p=pic[i],u=m.uniforms,l=L[i];u.a.value=u.b.value;u.za.value=u.zb.value;u.ia.value=u.ib.value;u.b.value=p.a;u.zb.value=p.z;u.ib.value=i;mix_=0;cur=i;
   hemi.color.set(l[0]);hemi.groundColor.set(l[1]);hemi.intensity=l[2];key.color.set(l[3]);key.intensity=l[4];rim.color.set(l[5]);rim.position.set(90*l[6],70,-120);
   if(mo){sc.remove(mo);mo.geometry.dispose();mo.material.dispose()}const s=scene;TH=MAPS[i];scene=sc;mo=motes();scene=s;
