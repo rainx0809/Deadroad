@@ -22,7 +22,7 @@ body.touch.play.gdf #fire{animation:gdf .8s ease-in-out infinite alternate}
    ['움직이기','왼쪽 화면을 누른 채 끌어 보세요','W A S D 키로 걸어 보세요',q=>q.walk/130,'move'],
    ['둘러보기','오른쪽 화면을 끌면 시점이 돌아가요','마우스를 움직여 둘러보세요',q=>q.turn/1.6,'look'],
    ['쏘기','발사 버튼을 세 번 눌러 보세요','왼쪽 버튼을 눌러 세 발 쏴 보세요',q=>(tally.shots-q.shots)/3,'fire']];
-  if(HORDE.on)l.push(['버티기','좀비가 웨이브마다 몰려와요. 머리를 맞히면 더 아파요','',read(4.5)]);
+  if(HORDE.raid)l.push(['보스전','빨간 표시에서 벗어나세요. 광선은 기둥 뒤로, 바닥이 달아오르면 초록 발판 위로','',read(5)]);else if(HORDE.on)l.push(['버티기','좀비가 웨이브마다 몰려와요. 머리를 맞히면 더 아파요','',read(4.5)]);
   else if(TEAM.on&&TEAM.gun)l.push(['총 바꾸기','세 명을 잡을 때마다 다음 총을 받아요. 마지막에 발리송으로 한 명을 잡으면 우승!','',read(4.5)]);
   else if(TEAM.on)l.push(TEAM.cap?['점령하기','A · B · C 원 안에 서 있으면 우리 팀 땅이 돼요','',read(4.5)]:['함께 싸우기','파란 이름표는 우리 편이에요. 20킬을 먼저 채우면 이겨요','',read(4.5)]);
   else l.push(['구역 안에 머물기','빛나는 벽 밖에서는 체력이 줄어요. 지도에서 원을 확인하세요','',read(4.5)]);
