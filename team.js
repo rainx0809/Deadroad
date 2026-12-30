@@ -25,7 +25,7 @@ TEAM=(()=>{
   all=[me,...bots.filter(b=>!b.res)];place(me);S.team=me.team;S.solo=solo;bar.className='hud mine'+me.team;hud()}
  function place(e){const b=BASE[e.team];let x=b[0],y=b[1];for(let i=0;i<30;i++){const a=Math.random()*6.283,r=Math.random()*105,p=b[0]+Math.cos(a)*r,q=b[1]+Math.sin(a)*r;if(!blocked(p,q,18)&&!(all||[]).some(o=>o!==e&&o.hp>0&&D(o.x-p,o.y-q)<32)){x=p;y=q;break}}
   Object.assign(e,{x,y,z:ground(x,y),vz:0,hp:100,a:e.team?Math.PI:0,p:0,rl:0,cd:.4,last:null,blind:0,safe:S.t+SAFE,goal:null,t:0,hunt:false,sees:0,los:0,dead:false,mx:0,my:0});
-  if(e===me){e.w=me.w=='b'?'r':S.t?me.w:'r';e.mags={};e.ammo=MAG[e.w];e.nade={g:1,f:1};nadeHud();e.hq=100}else e.ammo=MAG[e.w]}
+  if(e===me){e.w=me.w=='b'?'r':S.t?me.w:'r';e.mags={};e.ammo=MAG[e.w];e.nade={g:1,f:1};nadeHud();e.hq=100;if(S.t)FUN.respawn()}else e.ammo=MAG[e.w]}
  /* true when a hit from b must pass a */
  const skip=(a,b)=>S.on&&(a.hp<=0||a.safe>S.t||!!b&&a!==b&&b.team!==undefined&&a.team===b.team);
  const fair=(h,by)=>!by?1:by.ai?(h.ai?.8:S.solo?diff().dmg+.15:.55):by===me&&h.ai&&S.solo?diff().own:1;
@@ -47,7 +47,7 @@ TEAM=(()=>{
   if(!hosting&&id===lead()){if(S.cap)capRead(q);if(Array.isArray(q.bd)&&q.bd.every(Number.isFinite)){bd=[0,1].map(t=>Math.max(bd[t],q.bd[t]));src.bots0={t:0,n:bd[0]};src.bots1={t:1,n:bd[1]}}if(Array.isArray(q.bs))q.bs.forEach(apply_);if(q.wt===0||q.wt===1)finish(q.wt,q.mv)}}
  function apply_(a){if(!Array.isArray(a)||!a.slice(1,7).every(Number.isFinite))return;const b=bots[a[0]],[,x,y,an,z,c,hp,safe,f,k]=a;if(!b||!b.remote)return;
   const far=D(x-b.x,y-b.y)>220;b.x+=(x-b.x)*(far?1:.35);b.y+=(y-b.y)*(far?1:.35);b.a=an;b.z=z;b.c=!!c;b.safe=safe?1e9:0;
-  if(hp<=0&&!b.dead){b.dead=true;b.hp=0;all=all.filter(e=>e!==b);if(Array.isArray(k)){const own=k[4]===myTag;if(own){tally.kills++;boom(b)}feed(k[1]&&String(k[1]).slice(0,14),k[2],k[3],b.name,own,k[5]);note(b.tag,k[4]||undefined)}}
+  if(hp<=0&&!b.dead){b.dead=true;b.hp=0;all=all.filter(e=>e!==b);if(Array.isArray(k)){const own=k[4]===myTag;if(FUN.pvp)FUN.kill(b,own?{by:me}:null);if(own){tally.kills++;boom(b)}feed(k[1]&&String(k[1]).slice(0,14),k[2],k[3],b.name,own,k[5]);note(b.tag,k[4]||undefined)}}
   else if(hp>0){b.res=null;b.hp=hp;if(b.dead||!all.includes(b)){b.dead=false;b.x=x;b.y=y;all.push(b)}}
   if(Array.isArray(f)&&f[0]!==b.fn){if(b.fn!==undefined&&W.hasOwnProperty(f[4])&&[f[1],f[2],f[3],f[5],f[6]].every(Number.isFinite)){b.ft=S.t;b.w=f[4];if(b.hp>0)fire({x:f[1],y:f[2],a:f[3],p:f[5],z0:f[6],w:f[4],cd:0,ammo:9,bot:false,remoteShot:b})}b.fn=f[0]}}
  /* the device that runs the bots: first one in match order that is still playing */
