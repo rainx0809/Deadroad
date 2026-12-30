@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://rainx0809.github.io/Deadroad/"><img src="docs/banner.webp" alt="데드로드 로고와 아홉 명의 캐릭터가 노을 진 공사장 앞에 서 있는 배너" width="100%"></a>
+<a href="https://rainx0809.github.io/Deadroad/"><img src="docs/banner.webp" alt="노을 진 고속도로 위에 데드로드 로고와 캐릭터들이 서 있는 배너" width="100%"></a>
 
 <br>
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-4.18.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-5.0.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -14,13 +14,13 @@
 **설치 없이 링크 하나로 시작하는 3D 배틀로얄 슈터.**<br>
 20명이 떨어지고, 한 명만 남습니다. 혼자서도, 친구와도 바로 싸울 수 있습니다.
 
-[모드](#일곱-가지-모드) · [능력](#능력-모드) · [전장](#전장-5곳) · [무기](#무기) · [친구와 하기](#친구와-하기) · [꾸미기](#꾸미기) · [조작법](#조작법)
+[모드](#일곱-가지-모드) · [능력](#능력-모드) · [전장](#전장-6곳) · [무기](#무기) · [친구와 하기](#친구와-하기) · [꾸미기](#꾸미기) · [조작법](#조작법)
 
 </div>
 
 <br>
 
-<img src="docs/fight.webp" alt="공사장에서 적을 처치하자 금화가 쏟아지는 장면" width="100%">
+<img src="docs/fight.webp" alt="끊긴 고속도로에서 적을 처치하자 금화가 쏟아지는 장면" width="100%">
 
 ## 일곱 가지 모드
 
@@ -46,7 +46,7 @@
 <td><b>점령전</b><br>A · B · C 거점의 원 안에 서면 우리 팀 것이 됩니다. 가진 거점마다 1초에 1점씩 오릅니다.</td>
 </tr>
 <tr>
-<td><img src="docs/zombie.webp" alt="마지막 웨이브의 보스 철거왕 대지진과 좀비들"></td>
+<td><img src="docs/zombie.webp" alt="마지막 웨이브의 보스 대지진과 좀비들"></td>
 <td><img src="docs/mvp.webp" alt="파랑팀 MVP가 조명을 받으며 환호하는 화면"></td>
 </tr>
 <tr>
@@ -95,7 +95,7 @@
 |:--|:--:|:--|
 | 돌진왕 「코뿔소」 | 4 | 빨간 길에서 비키세요. 벽에 박으면 기절합니다 |
 | 포자 여왕 「버섯비」 | 7 | 빨간 원 밖으로 피하세요. 좀비를 불러냅니다 |
-| 철거왕 「대지진」 | 10 | 땅을 내려찍는 순간 점프하세요 |
+| 도로의 파괴자 「대지진」 | 10 | 땅을 내려찍는 순간 점프하세요 |
 
 친구가 많을수록 좀비가 더 많고 튼튼해집니다. 쓰러져도 동료가 웨이브를 막으면 되살아나고, 모두 쓰러지면 끝납니다.
 
@@ -110,11 +110,11 @@
 <table>
 <tr>
 <td width="50%"><img src="docs/card.webp" alt="세 장의 카드 중에서 능력을 고르는 화면"></td>
-<td width="50%"><img src="docs/boss.webp" alt="네온 야시장에 나타난 현상수배범 불도저"></td>
+<td width="50%"><img src="docs/boss.webp" alt="네온 야시장에 나타난 현상수배범 폭주트럭"></td>
 </tr>
 <tr>
 <td><b>판마다 달라지는 조합</b><br>보석을 모아 레벨이 오를 때마다 세 장 중 한 장을 고릅니다. 능력은 21종입니다.</td>
-<td><b>현상수배범 「불도저」</b><br>판 중반에 나타나는 보스입니다. 쓰러뜨리면 전설 능력을 받습니다.</td>
+<td><b>현상수배범 「폭주트럭」</b><br>판 중반에 나타나는 보스입니다. 쓰러뜨리면 전설 능력을 받습니다.</td>
 </tr>
 </table>
 
@@ -146,12 +146,13 @@
 
 </details>
 
-## 전장 5곳
+## 전장 6곳
 
-<img src="docs/maps.webp" alt="공사장, 설원 항구, 사막 유적, 네온 야시장, 기차역의 실제 게임 화면" width="100%">
+<img src="docs/maps.webp" alt="끊긴 고속도로, 공사장, 설원 항구, 사막 유적, 네온 야시장, 기차역의 실제 게임 화면" width="100%">
 
 | 전장 | 지형 | 핵심 장소 |
 |:--|:--|:--|
+| **끊긴 고속도로** | 맵을 가로지르는 도로와 꺼진 구멍 | 걸어 다닐 수 있는 고가도로, 옥상까지 오르는 주차 타워, 버스 주차장, 주유소 |
 | **공사장** | 깊은 구덩이와 흙더미 | 구덩이 위 다리, 옥상까지 오르는 골조 건물, 컨테이너 미로 |
 | **설원 항구** | 얼어붙은 강과 눈 언덕 | 얼음에 갇힌 배, 통나무집, 감시탑. 얼음 위에서는 미끄러집니다 |
 | **사막 유적** | 모래 언덕과 오아시스 | 오를 수도 통과할 수도 있는 피라미드, 열주, 무너진 집 |
@@ -271,14 +272,14 @@ python3 -m http.server 8000 --directory Deadroad
 ```text
 index.html      화면, 맵, 전투, 멀티플레이, 상점
 fun.js          혼자 하기 규칙: 능력, 봇 병과, 보스, 보급품, 이벤트
-world.js        맵 5개의 지형과 구조물, 봇 길 찾기
+world.js        맵 6개의 지형과 구조물, 봇 길 찾기
 gfx.js          총 모델, 빛 번짐과 색 보정, 햇살
 hats.js         모자 15종의 모델
 season2.js      로얄패스 시즌 2 보상
 season3.js      로얄패스 시즌 3 보상
 guide.js        처음 하는 사람을 위한 첫 경기 안내
 seol.js         설날(붉은 양의 해) 옷, 모자, 장신구, 총 스킨, 이모티콘
-robots.js       로봇 옷 5종 모델: 깡통이, 냥냥이, 제로, 선봉, 꼬마 거신
+robots.js       메카 옷 모델: 선봉, 꼬마 거신, 흑랑, 무사시, 백룡
 skins.js        총 스킨 10종의 장식 모델
 history.js      전투기록
 deco.js         킬로그 디자인과 프로필 배너 그림

@@ -1,8 +1,8 @@
 /* Rigged characters. Shares globals with index.html (T, geo, mat, add, V, kit, makeHat, gunModel...).
    Model axes: x forward, y up, z right. Units are game units: feet at 0, neck joint at 34. */
 RIG=(()=>{
- const VER='2.0.0',url=f=>'char/'+f+'?v='+VER;
- const LOOKS={basic:['hood','m1','f1'],vest:['hood','m2','f3'],army:['hood','m1','f1'],suit:['vest','m1','f2'],ninja:['hood','m2','f1'],knight:['vest','m2','f3'],hero:['vest','m2','f3'],cyber:['hood','m1','f4'],gold:['vest','m2','f2'],maid:['vest','m1','f1'],mascot:['hood','m1','f1'],clown:['hood','m2','f4'],hanbok:['vest','m1','f1'],lamb:['hood','m1','f1'],ram:['vest','m2','f2'],tin:['vest','m1','f1'],nyang:['vest','m1','f1'],droid:['vest','m1','f1'],mecha:['vest','m1','f1'],minititan:['vest','m1','f1']},ROBOT={tin:1,nyang:1,droid:1,mecha:1,minititan:1},PLUSH={mascot:1,lamb:1,...ROBOT};
+ const VER='2.0.0',url=f=>'char/'+f+'?v='+(f=='o_vest.webp'?'5.0.0':VER);
+ const LOOKS={basic:['hood','m1','f1'],vest:['hood','m2','f3'],army:['hood','m1','f1'],suit:['vest','m1','f2'],ninja:['hood','m2','f1'],knight:['vest','m2','f3'],hero:['vest','m2','f3'],cyber:['hood','m1','f4'],gold:['vest','m2','f2'],maid:['vest','m1','f1'],mascot:['hood','m1','f1'],clown:['hood','m2','f4'],hanbok:['vest','m1','f1'],lamb:['hood','m1','f1'],ram:['vest','m2','f2'],tin:['vest','m1','f1'],nyang:['vest','m1','f1'],droid:['vest','m1','f1'],mecha:['vest','m1','f1'],minititan:['vest','m1','f1'],mwolf:['vest','m1','f1'],mronin:['vest','m1','f1'],mdragon:['vest','m1','f1']},ROBOT={tin:1,nyang:1,droid:1,mecha:1,minititan:1,mwolf:1,mronin:1,mdragon:1},PLUSH={mascot:1,lamb:1,...ROBOT};
  const COVER={yellow:5.3,red:5.3,white:5.3,top:6};for(const h of HATS)if(h[5])COVER[h[0]]=h[5];
  let hdr=null,bin=null,stamp=0,failed=false;const tx={},gs={},mats={},props={};
  const H=0,SP=1,CH=2,NK=3,HD=4,LS=5,LU=6,LL=7,LH=8,RS=9,RU=10,RL=11,RH=12,LT=13,LK=14,LF=15,RT=16,RK=17,RF=18;

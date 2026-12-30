@@ -3,8 +3,8 @@
 GI=(()=>{
  const Y='#ffc21a',O='#f0892b',R='#ee4035',D='#171b22',W='#fff',S='#aeb9c9',S2='#6f7c90',B='#4db8ff',G='#62d26f',P='#b06bff',K='#ff86b8',F='#ffd9b3',CR='#fff1cf';
  const p=(d,f='none',x='')=>`<path d="${d}" fill="${f}" ${x}/>`,c=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,N='stroke="none"',w=n=>`stroke-width="${n}"`,l=(d,col,n)=>p(d,'none',`stroke="${col}" stroke-width="${n}"`),shine=d=>p(d,'#ffffff90',N);
- // the mascot: a worker's face under a hard hat, reused by the face emotes
- const face=(inner,hat=Y,skin=F)=>c(24,28,15,skin)+inner+'<g transform="translate(0 -4.500)">'+p('M7 23q0-18 17-18t17 18z',hat)+p('M4 23.500q20-6 40 0q1 4-3 4-17-4.500-34 0-4 0-3-4z',hat)+p('M20 6q4-2 8 0l1 14h-10z','#ffffff70',N)+c(24,15,3.6,CR)+'</g>';
+ // the mascot: a face under a baseball cap, reused by the face emotes
+ const face=(inner,hat=Y,skin=F)=>c(24,28,15,skin)+inner+'<g transform="translate(0 -4.500)">'+p('M9 24q-1-18 15-18t15 18z',hat)+p('M8 23q17-5 30 0 8 1 8 5-19-4-37-1-2-1-1-4z',D)+p('M24 7q-8 5-9 14M24 7q8 5 9 14','none','stroke="#0003" stroke-width="1.500"')+p('M22.500 11h3l.6 7h-4.200z',W,N)+c(24,5.500,1.800,D)+'</g>';
  const eyes=(y=30)=>c(18,y,2.3,D,N)+c(30,y,2.3,D,N),cheek=p('M12 35h4M32 35h4','none',`stroke="${K}" stroke-width="3"`);
  const flame=p('M25 3q2 8 9 14 7 7 5 15-3 13-15 13T9 32q-1-8 6-14 1 5 4 6 1-13 6-21z',R)+p('M25 19q1 5 5 8 4 5 1 10-3 5-7 5t-8-5q-2-6 3-9 1 3 3 3 0-7 3-12z',Y)+p('M24 31q4 4 2 8-2 2-4 0-3-4 2-8z',CR,N);
  const crown=p('M6 37L4 14l11 9 9-16 9 16 11-9-2 23z',Y)+p('M6 37h36v6H6z',O)+c(24,30,3.4,R)+c(13,31,2.4,B)+c(35,31,2.4,B)+c(4.5,13,2.6,CR)+c(24,6.500,2.6,CR)+c(43.500,13,2.6,CR);
@@ -35,7 +35,7 @@ GI=(()=>{
   '🍲':p('M4 23h40q0 20-20 20T4 23z',W)+p('M17 43h14v3H17z',B)+l('M8 32q16 7 32 0',B,2.600)+p('M4 23q0-6 20-6t20 6-20 6-20-6z',CR)+p('M11 22q0-3 5-3t5 3-5 3-5-3zM22 24q0-3 5-3t5 3-5 3-5-3zM28 20q0-3 5-3t5 3-5 2.500-5-2.500z',W,w(1.800))+p('M19 18l7 1-1 3-7-1z',Y,w(1.500))+p('M33 23l5 1-1 2-5-1z',G,w(1.500))+mv('rise',l('M17 13q-3-4 0-8M25 12q-3-4 0-8M33 13q-3-4 0-8',S,2.400)),
   '🧧':p('M14 16Q3 26 6 37q3 9 18 9t18-9q3-11-8-21z',R)+p('M13 15L8 5l9 3 7-6 7 6 9-3-5 10z',R)+p('M12 14h24v5H12z',Y)+c(24,32,8.500,Y)+p('M20 28h8M24 28v8M20 32h8M19 36h10','none','stroke="#c9243c" stroke-width="2.400"'),
   '💇':p('M9 5h9v38q-9 0-9-9z',K)+p('M18 5h9v31q0 7-9 7z',P)+l('M13.500 11v24M22.500 11v22',W,1.8)+p('M31 6h8q4 0 4 4v28q0 4-4 4h-2V35h-6v-4h6v-4h-6v-4h6v-4h-6v-4h6v-4h-6z',Y),
-  '🎩':p('M7 32q0-24 17-24t17 24z',Y)+p('M3 32h42q0 7-6 7H9q-6 0-6-7z',O)+p('M20 9q4-2 8 0v19h-8z',CR,N)+l('M13 28q0-9 4-13',W,2.4),
+  '🎩':p('M5 31Q4 10 21 10t17 21z',Y)+p('M4 30q17-4 32 0 10 1 10 7-20-5-41-2-2-2-1-5z',O)+l('M21 11q-8 7-8 18M21 11q8 7 8 18','#0003',1.6)+p('M19.500 15h3l.8 8h-4.600z',CR,N)+c(21,9.500,2,O),
   '💥':burst(O)+burst(Y).replace('/>',' transform="translate(9.600 9.600) scale(.6)"/>')+c(24,24,4.500,W,N),
   '📜':p('M9 5h26v31q0 7 6 7H15q-6 0-6-7z',CR)+p('M22 43q-4-1-4-7h27q0 7-6 7z',O)+l('M15 13h14M15 20h14M15 27h9',S2,3),
   '🪪':p('M3 9h42v31H3z',S)+p('M3 9h42v7H3z',Y)+c(15,25,4.500,F)+p('M7 36q0-7 8-7t8 7z',B)+l('M28 24h12M28 31h9',D,3),

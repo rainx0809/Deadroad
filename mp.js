@@ -81,7 +81,7 @@ body.mpchat :is(#cbtn,#ebtn){z-index:16;top:calc(7px + env(safe-area-inset-top,0
   if(busy&&!away&&!over)w.hidden=false;
   if(busy&&roomCode&&room!==base){const c=myCard(),s=JSON.stringify(c);if(sentTo!==room||sentCard!==s){sentTo=room;sentCard=s;room.presence({card:c})}}
   if(w.hidden||over)return;budget=1;document.body.classList.toggle('mpchat',!!(busy&&E('cbtn')));
-  const rm=busy&&roomCode?roomMap(q.h):-1,im=busy&&q.gm=='boss'?'url("maps/5.webp?v=1")':`url("bg/${rm<0?save.map||0:rm}s.webp?v=1")`,bg=q$('.bg');if(bg.dataset.i!==im){bg.dataset.i=im;bg.style.backgroundImage=im}
+  const rm=busy&&roomCode?roomMap(q.h):-1,im=busy&&q.gm=='boss'?'url("maps/6.webp?v=1")':`url("bg/${rm<0?save.map||0:rm}s.webp?v=1")`,bg=q$('.bg');if(bg.dataset.i!==im){bg.dataset.i=im;bg.style.backgroundImage=im}
   const o_=E('mpon');o_.className=base?'':'off';const ot=base?`${n+1}명 접속 중`:'연결 안 됨';if(o_.textContent!==ot)o_.textContent=ot;
   home.hidden=busy;room_.hidden=!busy;const host_=busy?side:home;if(ms.parentNode!==host_)host_.append(ms);
   if(!busy){sig='';return hall()}
