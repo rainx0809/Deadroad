@@ -3,7 +3,7 @@
 RIG=(()=>{
  const VER='2.0.0',url=f=>'char/'+f+'?v='+VER;
  const LOOKS={basic:['hood','m1','f1'],vest:['hood','m2','f3'],army:['hood','m1','f1'],suit:['vest','m1','f2'],ninja:['hood','m2','f1'],knight:['vest','m2','f3'],hero:['vest','m2','f3'],cyber:['hood','m1','f4'],gold:['vest','m2','f2'],maid:['vest','m1','f1'],mascot:['hood','m1','f1'],clown:['hood','m2','f4']};
- const COVER={yellow:5.3,red:5.3,white:5.3,top:6};
+ const COVER={yellow:5.3,red:5.3,white:5.3,top:6};for(const h of HATS)if(h[5])COVER[h[0]]=h[5];
  let hdr=null,bin=null,stamp=0,failed=false;const tx={},gs={},mats={},props={};
  const H=0,SP=1,CH=2,NK=3,HD=4,LS=5,LU=6,LL=7,LH=8,RS=9,RU=10,RL=11,RH=12,LT=13,LK=14,LF=15,RT=16,RK=17,RF=18;
  if(T&&location.protocol!='file:')fetch(url('geo.bin')).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>{const n=new Uint32Array(b,4,1)[0];hdr=JSON.parse(new TextDecoder().decode(new Uint8Array(b,8,n)));bin={b,o:8+n};stamp++}).catch(()=>{failed=true});

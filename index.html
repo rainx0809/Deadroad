@@ -1091,7 +1091,7 @@ function hero(p,id,hatId,o={}){const f=pick_(FITS,id),k={maid:'suit',mascot:'bas
  if(k=='gold'){shell(0xfffaf0,.3,.7,[[9.6,5.600,7.200],[14,4.700,6.5],[19.600,3.900,5.4]]);S(shiny(accent),[[9.200,5.700,7.300],[10.4,5.6,7.200]],.3);both(z=>{H(shiny(accent),[.5,32.8,z*3.4],[4.700,31,z*3.800],[4.800,21,z*2.2],.7,.4,[0,27,0],.6);O(shiny(accent),3,2.500,2.9,0,30.2,z*7);G('tor',0xfffaf0,2.900,2.900,2.4,0,29,z*7.400,Math.PI/2-z*.5);
    for(let r=0;r<3;r++)for(let i=0;i<6-r;i++){const a=.95-i*.27-r*.12,l=(19-i*1.6)*(1-r*.24);H(lite([0xffffff,0xfff4d4,0xffe49a][r]),[-4.5-r*.35,29,z*2.5],[-6.5-r*.35,29+Math.sin(a)*l*.6+2,z*(3+Math.cos(a)*l*.6)],[-7.5-r*.35,28+Math.sin(a)*l,z*(3+Math.cos(a)*l)],2.3,.4,[4,28,0],.35)}});G('gem',lite(0x8fe8ff),.8,1.600,1.300,4.700,29,0)}
  // head
- const h=headGroup(p),hk=kit(h,q),hat=pick_(HATS,hatId)[0],covered=['yellow','red','white','top'].includes(hat);if(o.fine){p.userData.head=h;apart.push([p,h])}
+ const h=headGroup(p),hk=kit(h,q),hat=pick_(HATS,hatId)[0],covered=['yellow','red','white','top'].includes(hat)||!!pick_(HATS,hatId)[5];if(o.fine){p.userData.head=h;apart.push([p,h])}
  {const m=hk.put(headGeo('',1,q),SKIN);m.position.y=41;const w=new T.Mesh(headGeo('face',1.006,q),faceMat(k,false));w.position.y=41;w.renderOrder=1;h.add(w);if(o.fine)p.userData.face=[w,faceMat(k,false),faceMat(k,true)]}
  both(z=>hk.O(dim(SKIN,.97),1.1,1.900,.8,-.6,39.8,z*8.300));
  if(k=='ninja'){hk.put(headGeo('mask',1.03,q),0x2b2d42).position.y=41}
@@ -1154,7 +1154,7 @@ function trainTick(dt){me.hp=100;if(!all.includes(me))all.unshift(me);zone.r=500
  for(const t of dummies)if(!all.includes(t)){t.back=(t.back??1.5)-dt;if(t.back<=0){t.back=undefined;t.hp=100;all.push(t)}}
  $('tstat').textContent=`발사 ${tally.shots} · 명중 ${tally.hits} (${tally.shots?Math.round(tally.hits/tally.shots*100):0}%) · 헤드샷 ${headshots} · 처치 ${tally.kills}`;$('tlast').textContent=lastHit||'표적을 맞혀 보세요'}
 function trainEnd(){on=false;training=false;if(INTRO)INTRO.stop();setScope(false);if(document.exitPointerLock)document.exitPointerLock();$('train').hidden=true;document.body.classList.remove('play');$('menu').style.display=''}
-function makeHat(p,id,K){const h=pick_(HATS,id),c=h[3],k=h[0],{B,O,G}=K;
+let HATFX=null;function makeHat(p,id,K){const h=pick_(HATS,id),c=h[3],k=h[0],{B,O,G}=K;if(HATFX&&HATFX[k])return HATFX[k](K,c);
  if(['yellow','red','white'].includes(k)){G('dome',shiny(c,.8),10.6,9.4,10.6,-.2,44.4,0);G('disc',c,11.7,1,11.3,.2,44.6,0);O(c,6,1,7.400,8,44.5,0);G('dome',dim(c,.9),11.1,10.1,1.5,-.2,44.6,0);both(z=>G('dome',dim(c,.9),10.8,9.6,.8,-.2,44.6,z*4));B(k=='red'?0xffffff:0x23272e,1.2,3,3.6,.6,9.6,49,0,0,0,.35);O(lite(0xfff3b0),.7,1,1.200,10.2,49.2,0)}
  if(k=='cat')both(z=>{G('cone4',c,7.6,9.6,4.6,0,53.4,z*5.6,z*.28);G('cone4',0xff9fb8,4.6,6.4,2.4,1.700,52.8,z*5.6,z*.28)});
  if(k=='top'){G('disc',c,12,.9,12,0,47.2,0);G('hat',c,7.8,13,7.8,0,54,0);G('disc',0xd8262c,8,2.6,8,0,49.2,0);B(0xffcf4a,.8,3,3.400,.4,7.900,49.2,0)}
@@ -1168,7 +1168,7 @@ const CATS={skin:()=>SKINS.filter(k=>!k.pass||save.own.includes(k.id)).map(k=>({
   fit:()=>FITS.map(f=>({key:'fit:'+f[0],id:f[0],n:f[1],price:f[2],note:'멀티에서 상대에게도 보입니다.',sw:`linear-gradient(${hex(f[3])} 60%,${hex(f[4])} 60%)`,slot:'fit',val:f[0]})),
  log:()=>LOGS.map(l=>({nw:l[4],key:'log:'+l[0],id:l[0],n:l[1],price:l[2],note:'처치할 때 킬로그가 이 디자인으로 떠요. 멀티 상대에게도 보입니다.',sw:l[3],sym:'☠',color:l[3],slot:'klog',val:l[0]})),
  emo:()=>EMOS.map(e=>({key:'emo:'+e[0],id:e[0],n:e[2],price:e[3],note:'채팅의 😀 버튼에서 사용해요. 멀티에서는 머리 위에도 떠요.',sym:e[1],color:'#fff',slot:'emo_',val:null})),
- hat:()=>HATS.map(h=>({key:'hat:'+h[0],id:h[0],n:h[1],price:h[2],note:'멀티에서 상대에게도 보입니다.',sw:hex(h[3]),slot:'hat',val:h[0]})),
+ hat:()=>HATS.map(h=>({nw:h[4],key:'hat:'+h[0],id:h[0],n:h[1],price:h[2],note:'멀티에서 상대에게도 보입니다.',sw:hex(h[3]),slot:'hat',val:h[0]})),
  aim:()=>AIMS.map(a=>({key:'aim:'+a[0],id:a[0],n:a[1],price:a[2],note:'화면 가운데 조준점 모양',sym:a[3],color:a[4],slot:'aim',val:a[0]})),
  kfx:()=>KFX.map(f=>({key:'kfx:'+f[0],id:f[0],n:f[1],price:f[2],note:'상대를 처치하면 그 자리에서 터집니다.',sw:f[3].length?`linear-gradient(90deg,${[...f[3],f[3][0]].map(hex)})`:'#333',sym:'✹',color:f[3].length?hex(f[3][0]):'#555',slot:'kfx',val:f[0]})),
  prof:()=>[['emb',EMBLEMS,'emblem','엠블럼'],['frm',FRAMES,'frame','테두리'],['ban',BANNERS,'banner','배너']].flatMap(([p,l,slot,label])=>l.map((it,i)=>({it,i})).filter(x=>x.it[2]).map(({it,i})=>({key:p+':'+(it[4]||it[0]),nw:it[5],id:p+i,n:p=='emb'?`${ART[it[0]][1]} ${label}`:it[3]?`${it[3]} ${label}`:label,price:it[2],note:'프로필 카드 꾸미기',sw:p=='emb'?'':it[0],sym:p=='emb'?it[0]:p=='frm'?'◯':'',color:p=='frm'?it[0]:'#fff',slot,val:i})))};
@@ -1721,7 +1721,7 @@ shop();profile();applyAim();login();
 $('areset').onclick=resetPw;$('asee').onclick=()=>{const s=$('apw').type=='password';$('apw').type=s?'text':'password';$('asee').textContent=s?'비밀번호 숨기기':'비밀번호 보기'};$('aid').addEventListener('input',noReset);$('au').onclick=()=>{noReset();hidePw();$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='3.12.1';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='3.13.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1771,4 +1771,4 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse'&&!uiSound('hover'))tone(sfx,'sine',520,ac.currentTime,.04,.06)});
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
-</script><script src="char/rig.js?v=3.9.0"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=3.9.0"></script><script src="team.js?v=3.0.0"></script><script src="skins.js?v=3.10.0"></script><script src="deco.js?v=3.11.0"></script><script src="history.js?v=3.12.0"></script><script src="gfx.js?v=3.9.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=3.9.0"></script><script src="sound.js?v=3.9.0"></script><script src="stage.js?v=3.9.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.9.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script><script src="lobby.js?v=3.9.0"></script><script src="intro.js?v=3.9.1"></script><script src="invite.js?v=3.9.0"></script><script src="board.js?v=3.1.0"></script></body></html>
+</script><script src="hats.js?v=3.13.0"></script><script src="char/rig.js?v=3.13.0"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=3.9.0"></script><script src="team.js?v=3.0.0"></script><script src="skins.js?v=3.10.0"></script><script src="deco.js?v=3.11.0"></script><script src="history.js?v=3.12.0"></script><script src="gfx.js?v=3.9.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=3.9.0"></script><script src="sound.js?v=3.9.0"></script><script src="stage.js?v=3.9.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.9.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script><script src="lobby.js?v=3.9.0"></script><script src="intro.js?v=3.9.1"></script><script src="invite.js?v=3.9.0"></script><script src="board.js?v=3.1.0"></script></body></html>
