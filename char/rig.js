@@ -116,7 +116,7 @@ RIG=(()=>{
   if(r.zom&&!r.far)grab(r,Math.sin(m.ph*.5),m.kick||0);
   if(r.skirt)drape(r,.3*run+c*.35,.12*run+c*.2,c*.5);
   // the knife: shown in place of the gun, held in one hand; a cut turns the upper body across
-  if(r.gh&&!!m.ham!==!!r.ham){r.ham=!!m.ham;if(m.ham&&!r.hm&&MELEE&&(r.hm=MELEE.prop()))r.gh.add(r.hm);if(r.hm)r.hm.visible=r.ham;r.gun.visible=!r.ham||!r.hm;if(r.hm&&!r.zom){hold(r);if(r.ham){reach(r,1,[12.4,28,4.6],[-.5,-.9,.75],[.9,-.45,-.15],[.1,-.2,-1]);reach(r,-1,[9.4,27,-4.6],[-.1,-1,-.7],[.75,.35,.6],[-.1,1,-.35])}}}
+  if(r.gh&&!!m.ham!==!!r.ham){r.ham=!!m.ham;if(m.ham&&MELEE&&(!r.hm||r.hk!==m.bl)){if(r.hm)r.gh.remove(r.hm);r.hk=m.bl;r.hm=MELEE.prop(m.bl);r.gh.add(r.hm)}if(r.hm)r.hm.visible=r.ham;r.gun.visible=!r.ham||!r.hm;if(r.hm&&!r.zom){hold(r);if(r.ham){reach(r,1,[12.4,28,4.6],[-.5,-.9,.75],[.9,-.45,-.15],[.1,-.2,-1]);reach(r,-1,[9.4,27,-4.6],[-.1,-1,-.7],[.75,.35,.6],[-.1,1,-.35])}}}
   if(r.gh){const t=m.st??9,w=t<.45?t<.07?t/.07:t<.2?1-(t-.07)/.13*2:-1+(t-.2)/.25:0;b[SP].rotation.y+=w*.4;b[CH].rotation.y+=w*.7;b[CH].rotation.z-=t<.45&&t>.07?Math.sin(Math.min(1,(t-.07)/.38)*Math.PI)*.5:0}
   if(r.gh)r.gh.position.x=6.500-B[CH][0]-Math.min(1.3,m.kick||0)*.9}
  /* the skirt has no bones: it widens over a stride and folds up in a crouch */

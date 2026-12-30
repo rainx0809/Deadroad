@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-4.13.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-4.14.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -140,9 +140,9 @@
 |:--|:--|:--:|:--|
 | **권총** | 14 | 5 | 가볍게 쓰는 기본 총입니다 |
 | **산탄총** | 15 × 6발 | 5 | 가까이서 가장 강합니다. 반동으로 몸이 밀립니다 |
-| **소총** | 11 | 15 | 어느 거리에서나 무난합니다 |
+| **소총** | 11 | 15 | 먼 거리까지 무난합니다 |
 | **저격총** | 45 | 10 | 총알이 빠르고 멀리까지 정확합니다 |
-| **기관단총** | 7.5 | 24 | 가장 빨리 쏩니다 |
+| **기관단총** | 7.5 | 24 | 가장 빨리 쏩니다. 중거리까지 닿습니다 |
 | **발리송** | 50 | ∞ | 바로 앞의 적을 벱니다. 뒤에서 베면 2배, 들고 있으면 더 빨리 달립니다 |
 
 체력은 100이고, 머리를 맞히면 피해가 **2.5배**입니다. 총알은 장전만 하면 계속 쓸 수 있습니다. 수류탄과 섬광탄은 눌러서 떨어질 자리를 본 뒤 던집니다. 로켓포는 능력 모드의 보급품에서만 나옵니다.
@@ -166,7 +166,7 @@
 <td width="50%"><img src="docs/shop.webp" alt="은하 파괴자 총 스킨을 돌려 보는 상점"></td>
 </tr>
 <tr>
-<td><b>내 캐릭터</b><br>남녀 캐릭터에 옷 15종과 모자, 장신구, 머리색을 마음대로 조합합니다.</td>
+<td><b>내 캐릭터</b><br>남녀 캐릭터에 옷 15종과 모자, 장신구, 머리색을 마음대로 조합합니다. 발리송 스킨도 총 스킨과 따로 고릅니다.</td>
 <td><b>상점</b><br>총 스킨 49종을 비롯해 꾸미기 아이템이 230종이 넘습니다.</td>
 </tr>
 <tr>
@@ -267,7 +267,7 @@ killfx.js       처치 효과 그림과 움직임
 aims.js         조준점 17종 그림과 움직임
 mp.js           멀티플레이 창: 매칭, 방, 참가자 캐릭터
 backup.js       기록 백업: 코드나 파일로 내보내고 불러오기
-melee.js        발리송 모델, 돌리기와 베기 동작
+melee.js        발리송 모델과 스킨 12종, 돌리기와 베기 동작
 props.js        수류탄, 섬광탄, 구급상자 모델과 폭발 효과
 stage.js        승리·패배 무대
 settings.js     설정창 (소리, 감도, 화질, 음성, 단축키), 성능 측정
