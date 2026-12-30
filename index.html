@@ -210,6 +210,8 @@ body.play #cbtn,body.play #ebtn{bottom:auto;top:calc(12px + env(safe-area-inset-
 #chat{position:fixed;z-index:14;right:12px;bottom:66px;width:min(320px,70vw);display:grid;gap:6px;pointer-events:none}body.play #chat{right:auto;left:12px;bottom:auto;top:calc(68px + env(safe-area-inset-top,0px));width:min(300px,44vw)}
 #clog{display:grid;gap:3px;justify-items:start;font-size:13px}#clog div{background:var(--pane);padding:3px 8px;border-radius:4px;overflow-wrap:anywhere}#clog .me b{color:var(--y)}#clog b{color:#7ab8ff}#clog .emo{font-size:22px}#clog .old{display:none}
 #cbox,#epick{pointer-events:auto;display:flex;gap:4px;flex-wrap:wrap}#cbox[hidden],#epick[hidden]{display:none}#cin{flex:1;min-width:0;user-select:text;background:#0d0f14}#epick{background:var(--pane);padding:8px;border-radius:8px}#epick button{font-size:24px;padding:6px 8px}
+@keyframes m67{50%{transform:translateY(-4px)}}.bigemo .m6,.bigemo .m7,#ap .m6,#ap .m7{animation:m67 .5s ease-in-out infinite}.bigemo .m7,#ap .m7{animation-delay:-.25s}@media(prefers-reduced-motion:reduce){.m6,.m7{animation:none!important}}
+@media(max-height:520px){#shop #ap{font-size:92px}}
 .bigemo{position:fixed;left:50%;top:34%;translate:-50% -50%;font-size:96px;z-index:25;pointer-events:none;animation:emo 1.6s forwards}@keyframes emo{0%{transform:scale(0) rotate(-30deg)}20%{transform:scale(1.3) rotate(10deg)}35%{transform:scale(1)}100%{transform:translateY(-60px);opacity:0}}
 body.touch.play #feed{top:104px}
 #train{left:50%;translate:-50% 0;top:calc(10px + env(safe-area-inset-top,0px));background:var(--pane);border-top:4px solid var(--y);padding:6px 12px;text-align:center;font-size:13px;width:max-content;max-width:52vw}#train[hidden]{display:none}
@@ -882,9 +884,10 @@ function choices(title,list,key,label,open){const box=el('div',undefined,'group'
 let chatN=Date.now()%1e9,seenChat=new Map();
 const emoOwned=e=>e[3]===0||save.own.includes('emo:'+e[0]);
 const myName_=()=>(save.nick||(acct||'생존자-'+myCode().slice(0,4))).slice(0,14);
-function emoteSprites(){if(CHAT)CHAT.bubbles();if(VOICE)VOICE.heads();for(const o of all){const v=views&&views.get(o);if(!v)continue;const on_=o.emo&&o.emo.until>performance.now();
+const calm_=matchMedia('(prefers-reduced-motion:reduce)');function emoteSprites(){if(CHAT)CHAT.bubbles();if(VOICE)VOICE.heads();for(const o of all){const v=views&&views.get(o);if(!v)continue;const on_=o.emo&&o.emo.until>performance.now();
  if(on_&&v.emoCh!==o.emo.ch){if(v.spr)v.remove(v.spr);const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='100px system-ui';x.textAlign='center';x.textBaseline='middle';const q=GI&&GI.has(o.emo.ch)&&GI.img(o.emo.ch);if(q&&q.complete&&q.naturalWidth)x.drawImage(q,4,4,120,120);else x.fillText(o.emo.ch,64,70);
   v.spr=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));v.spr.scale.set(26,26,1);v.spr.position.set(0,79,0);v.add(v.spr);v.emoCh=o.emo.ch}
+ if(v.spr&&GI&&GI.move&&!calm_.matches){const q=GI.move(v.emoCh,performance.now()/1000),k=26;v.spr.scale.set(k*q[3],k*q[4],1);v.spr.center.set(.5-q[0],.5+q[1]);v.spr.material.rotation=-q[2]*Math.PI/180}
  if(!on_&&v.spr){v.remove(v.spr);v.spr=null;v.emoCh=null}}}
 function myCode(){if(!acct&&code)return code;if(!save.fc){const c=Math.random().toString(36).slice(2,8).padEnd(6,'0');apply(v=>{if(!v.fc)v.fc=c})}return save.fc}
 const okCode=c=>typeof c=='string'&&/^[a-z0-9]{4,10}$/.test(c);
@@ -1152,7 +1155,10 @@ function charOpen(){$('charp').hidden=false;chSel=null;
  charUI()}
 const LOGS=[['basic','기본',0,'#3a404c'],['hazard','공사장 경고',150,'#ffc21a'],['neon','네온 사인',300,'#2ff3e0'],['blood','핏빛 처형',400,'#c6102e'],['ice','빙결',500,'#aee6ff'],['gold','황금 칙령',900,'#e8b923'],['galaxy','은하',1200,'#8a5cff'],['moon','적월 화염',1500,'#ff2b4a']];
 function headGroup(p){const h=new T.Group();h.position.set(0,2.6,0);h.scale.setScalar(.94);p.add(h);return h}
-const EMOS=[['hi','👋','안녕',0],['gg','👍','좋아',0],['lol','😂','폭소',100],['heart','❤️','하트',150],['cool','😎','여유',150],['cry','😭','눈물',150],['party','🎉','축하',200],['fire','🔥','불타오름',200],['skull','💀','끝장',250],['clown','🤡','광대',300],['chicken','🐔','겁쟁이',350],['ghost','👻','유령',400],['crown','👑','왕의 여유',600]];
+const EMOS=[['hi','👋','안녕',0],['gg','👍','좋아',0],
+ ['six7','6️⃣7️⃣','67',670,true],['takeL','🇱','L을 가져가',360,true],['bigW','🇼','이건 W',360,true],['ez','🥱','EZ',300,true],['kkk','🤣','ㅋㅋㅋ',160,true],['pressF','🇫','조의를 표합니다',200,true],['tv','📺','어쩔티비',300,true],['king','🤬','킹받네',360,true],['lucky','🍀','럭키비키',360,true],['dunno','🤷','알빠노',300,true],['smirk','😏','오히려 좋아',250,true],
+ ['enemy','🚨','적 발견',100,true],['sos','🆘','도와줘',100,true],['here','📍','여기로',100,true],['sorry','🙏','미안해',100,true],['clap','👏','박수',150,true],['boo','👎','별로야',150,true],['sweat','😅','진땀',150,true],['angry','😡','분노',160,true],['shock','😱','깜짝이야',160,true],['zzz','😴','졸려',160,true],['think','🤔','글쎄',160,true],['tease','😜','메롱',200,true],['love','😍','반했어',200,true],['salute','🫡','충성',220,true],['dizzy','😵','어질어질',200,true],['flag','🏳️','항복',220,true],['broken','💔','상처받음',200,true],['hundred','💯','백점',250,true],['turtle','🐢','느림보',250,true],['cat','🐱','냥냥',280,true],['dog','🐶','멍멍',280,true],['dinner','🍗','오늘은 치킨',400,true],['devil','😈','흐흐흐',400,true],['poop','💩','똥손',350,true],
+ ['lol','😂','폭소',100],['heart','❤️','하트',150],['cool','😎','여유',150],['cry','😭','눈물',150],['party','🎉','축하',200],['fire','🔥','불타오름',200],['skull','💀','끝장',250],['clown','🤡','광대',300],['chicken','🐔','겁쟁이',350],['ghost','👻','유령',400],['crown','👑','왕의 여유',600]];
 let training=false,dummies=[],lastHit='';
 function trainStart(){if(base)cancel();save.map=save.map||0;plain=true;start();plain=false;training=true;FUN.start();count=0;$('cdn').textContent='';
  HF=null;walls=[[900,1700,55,55,35],[960,1700,55,55,70],[1020,1700,55,55,105],[1330,1720,45,45,30],[1400,1690,90,22,26],[1420,1500,40,40,48]].map(([x,y,w,h,top])=>({x,y,w,h,top,box:true}));
@@ -1747,7 +1753,7 @@ shop();profile();applyAim();login();
 $('areset').onclick=resetPw;$('asee').onclick=()=>{const s=$('apw').type=='password';$('apw').type=s?'text':'password';$('asee').textContent=s?'비밀번호 숨기기':'비밀번호 보기'};$('aid').addEventListener('input',noReset);$('au').onclick=()=>{noReset();hidePw();$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='4.0.1';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='4.1.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1797,4 +1803,4 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse'&&!uiSound('hover'))tone(sfx,'sine',520,ac.currentTime,.04,.06)});
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
-</script><script src="hats.js?v=3.13.0"></script><script src="skins.js?v=3.10.0"></script><script src="seol.js?v=4.0.0"></script><script src="char/rig.js?v=4.0.0"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=4.0.0"></script><script src="team.js?v=4.0.0"></script><script src="deco.js?v=4.0.0"></script><script src="history.js?v=3.12.0"></script><script src="gfx.js?v=3.9.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=3.9.0"></script><script src="sound.js?v=3.9.0"></script><script src="stage.js?v=4.0.0"></script><script src="icons.js?v=4.0.0"></script><script src="chat.js?v=3.9.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script><script src="lobby.js?v=4.0.0"></script><script src="intro.js?v=3.9.1"></script><script src="invite.js?v=3.9.0"></script><script src="board.js?v=3.1.0"></script></body></html>
+</script><script src="hats.js?v=3.13.0"></script><script src="skins.js?v=3.10.0"></script><script src="seol.js?v=4.0.0"></script><script src="char/rig.js?v=4.0.0"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=4.0.0"></script><script src="team.js?v=4.0.0"></script><script src="deco.js?v=4.0.0"></script><script src="history.js?v=3.12.0"></script><script src="gfx.js?v=3.9.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=3.9.0"></script><script src="sound.js?v=3.9.0"></script><script src="stage.js?v=4.0.0"></script><script src="icons.js?v=4.1.0"></script><script src="chat.js?v=4.1.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script><script src="lobby.js?v=4.0.0"></script><script src="intro.js?v=3.9.1"></script><script src="invite.js?v=3.9.0"></script><script src="board.js?v=3.1.0"></script></body></html>
