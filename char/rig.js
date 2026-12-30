@@ -106,11 +106,11 @@ RIG=(()=>{
  function heroPose(r){reach(r,1,[5.200,27.500,8.700],[-.5,-.6,1],[.55,.55,-.6],[.55,-.1,-.75]);reach(r,-1,[1.200,22.900,-5.500*(r.sex=='f'?.9:1)],[-.75,.1,-1],[.75,-.55,.35],[.2,-.3,1]);r.b[LT].rotation.set(.1,0,.03);r.b[RT].rotation.set(-.12,-.15,.12);r.b[RK].rotation.z=-.16;r.b[LF].rotation.set(-.08,0,-.02);r.b[RF].rotation.set(.1,-.12,.04)}
  /* locomotion: s = stride amount, ph = phase, fw/sd = lean, air, crouch 0..1, pitch */
  function move(r,m){const b=r.b,s=m.s,c=m.c,run=Math.min(1,s),B=r.B,sn=Math.sin(m.ph),cs=Math.cos(m.ph),dir=m.fw<-.2?-1:1;b[H].position.y=B[H][1]-c*9.500-(m.air?0:Math.abs(cs)*0)-run*.6+Math.abs(sn)*1.300*run;
-  b[H].rotation.set(sn*.05*run,-sn*.14*run,-(.1*run*m.fw)-c*.25);b[SP].rotation.set(0,sn*.12*run,-.06*run-c*.18);b[CH].rotation.set(-sn*.04*run,sn*.1*run,(m.p||0)*.55+.06*run+c*.3+(m.kick||0)*.06);b[NK].rotation.z=(m.p||0)*.2;b[HD].rotation.set(0,-sn*.06*run,(m.p||0)*.2+.06*run+c*.12);
+  b[H].rotation.set(sn*.05*run,-sn*.14*run,-(.1*run*m.fw)-c*.25);b[SP].rotation.set((m.pump||0)*.05,sn*.12*run+(m.pump||0)*.16,-.06*run-c*.18+Math.max(0,(m.kick||0)-1)*.05);b[CH].rotation.set(-sn*.04*run,sn*.1*run,(m.p||0)*.55+.06*run+c*.3+(m.kick||0)*.075);b[NK].rotation.z=(m.p||0)*.2;b[HD].rotation.set(0,-sn*.06*run,(m.p||0)*.2+.06*run+c*.12);
   for(const[t,k,f,i]of[[LT,LK,LF,1],[RT,RK,RF,-1]]){const q=Math.sin(m.ph*dir+(i<0?Math.PI:0)),w=Math.cos(m.ph*dir+(i<0?Math.PI:0));let a=q*.85*run+.12*run,n=-(.12+1.350*Math.max(0,w))*run;if(m.air){a=i>0?1:-.2;n=i>0?-1.500:-.7}a+=c*(i>0?1.55:.55);n-=c*(i>0?1.75:1.900);b[t].rotation.set(i*.05+m.sd*q*-.35*run,0,a+c*.250);b[k].rotation.z=n;b[f].rotation.z=m.air?-.5:-(a+n)*(c>.4?.7:.45)-c*.1}
   if(r.zom&&!r.far)grab(r,Math.sin(m.ph*.5),m.kick||0);
   if(r.skirt)drape(r,.3*run+c*.35,.12*run+c*.2,c*.5);
-  if(r.gh)r.gh.position.x=6.500-B[CH][0]-(m.kick||0)*.9}
+  if(r.gh)r.gh.position.x=6.500-B[CH][0]-Math.min(1.3,m.kick||0)*.9}
  /* the skirt has no bones: it widens over a stride and folds up in a crouch */
  const drape=(r,x,z,up)=>r.skirt.scale.set(1+x,1-up,1+z);
  function idle(r,t,calm){if(r.skirt)drape(r,0,0,0);const s=calm?0:1,b=r.b,B=r.B,q=Math.sin(t*1.900);b[H].position.y=B[H][1]+q*.05*s;b[H].position.z=B[H][2]-.35+Math.sin(t*.8)*.12*s;b[H].rotation.set(-.03,0,0);b[SP].rotation.set(.02,Math.sin(t*.5)*.02*s,-q*.008*s);b[CH].rotation.set(.02,0,.03+q*.012*s);b[HD].rotation.set(-.04+Math.sin(t*.7)*.03*s,Math.sin(t*.43)*.14*s,Math.sin(t*.9)*.025*s);

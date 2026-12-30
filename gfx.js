@@ -116,7 +116,10 @@ GFX=(()=>{
   const[rh,lh]=u.hand,on_=q>=0;let sl=0,lx=0,ly=0,lz=0,rx=0,ry=0,rz=0;const mv=(n,x,y,z,a=0,b=0)=>{const o=p[n];if(o){const c=o.userData.p0;o.position.set(c.x+x,c.y+y,c.z+z);o.rotation.set(a,0,b)}};
   if(!on_){mv('mag',0,0,0);if(p.mag)p.mag.visible=true;if(p.shell)p.shell.visible=false;
    if(k=='p')sl=s<.1?Math.sin(s/.1*Math.PI):0;if(k=='r')sl=s<.07?Math.sin(s/.07*Math.PI):0;
-   if(k=='s'){const w=kf(s,[.2,0],[.36,1],[.42,1],[.6,0]);mv('pump',0,0,w*3);lz=w*3;sl=w;h.z=w*.7;h.rx=w*.07;h.rz=-w*.05}
+   if(k=='s'){// the shot throws the gun back and up, it is turned to show the pump, pulled, and slammed shut
+    const r=kf(s,[0,.35],[.045,1],[.13,.7],[.26,0]),t=kf(s,[.13,0],[.27,1],[.5,1],[.72,0]),w=kf(s,[.25,0],[.36,1],[.42,1],[.53,0]),f=kf(s,[.49,0],[.54,1],[.68,0]);
+    mv('pump',0,0,w*3.6);lz=w*3.6;ly=-w*.2;sl=w;
+    h.x=-t*1.3;h.y=r*1.1+t*1.5-w*.5;h.z=r*3.6+w*1.5-f*1.1;h.rx=r*.24+t*.1+w*.09-f*.09;h.ry=r*-.05+t*.2;h.rz=r*.1-t*.42}
    if(k=='n'){const b=kf(s,[.26,0],[.42,1],[.95,1],[1.1,0]);sl=kf(s,[.42,0],[.6,1],[.7,1],[.92,0]);bolt(b,sl);rx=2.2*b;ry=3.4*b;rz=sl*3.4;h.rz=b*.12;h.rx=b*.05}}
   else{const T_=k=='s'?kf(q,[0,0],[.1,1],[.6,1],[.7,0]):kf(q,[0,0],[.1,1],[k=='n'?.58:.6,1],[k=='n'?.72:.7,.35],[.9,.35],[1,0]);
    if(k=='p'){h.x=-1.1*T_;h.y=1.6*T_;h.rx=.34*T_;h.rz=-.42*T_;h.ry=.22*T_;const j=kf(q,[.43,0],[.46,1],[.56,0]);h.y+=j*.7;h.rx+=j*.08;
