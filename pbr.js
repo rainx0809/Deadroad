@@ -6,14 +6,15 @@ PBR=(()=>{
  if(!T||!ren.capabilities.isWebGL2||!T.DataTexture2DArray)return null;
  const S=512,LAY=11,U={tx:{value:null},env:{value:null},sun:{value:new T.Vector3(0,1,0)},sunC:{value:new T.Color()},mist:{value:new T.Vector4()},mistC:{value:new T.Color()},rf:{value:null},rfOn:{value:0},rfH:{value:0},rfS:{value:new T.Vector2(1,1)},map:{value:0},t:{value:0},base:{value:7}};
  // which surface a structure is made of, by its look in world.js. 0 concrete 1 wood 2 metal 3 ashlar 4 brick 5 rock 6 smooth 10 fibres
- const KIND={brick:4,steel:2,con:2,tin:2,tinroof:2,silo:2,hull:2,hullrail:2,cabin:2,ac:2,van:2,vend:2,truss:2,trusstop:2,rail:2,nrail:2,log:1,logs:1,post:1,wstep:1,mast:1,crate:1,stall:1,snowroof:1,palm:10,pine:10,cact:10,rock:5,mesa:5,sand:3,sandroof:3,colu:3,sphinx:3,sphead:3,obel:3,fire:3,awn:6,jar:6};
+ const KIND={brick:4,steel:2,con:2,tin:2,tinroof:2,silo:2,hull:2,hullrail:2,cabin:2,ac:2,van:2,vend:2,truss:2,trusstop:2,rail:2,nrail:2,log:1,logs:1,post:1,wstep:1,mast:1,crate:1,stall:1,snowroof:1,palm:10,pine:10,cact:10,rock:5,mesa:5,sand:3,sandroof:3,colu:3,sphinx:3,sphead:3,obel:3,fire:3,awn:6,jar:6,stn:4,car:6,carend:6,carroof:6,chassis:2,loco:2,bridge:2,prail:2,ppost:2,canopy:6,gate:2,shelter:2,relay:2,seat:10,bench:1,desk:1,sleepers:1,gallery:1,kiosk:6,planter:0,clock:4,hallroof:1,log2:6,hcol:6,coal:5};
  let ok=false,ready=null;
  // sun strength, sky light strength, mist (density, height, top), mist colour, rays, reflection height
  const LOOKS=[
   {sun:1.12,env:.52,hemi:.46,mist:[.0009,-30,70],mc:0xe89a78,ray:.5,rh:0,exp:1.04,sat:1.04},
   {sun:.66,env:.36,hemi:.40,mist:[.0008,-48,60],mc:0xc8daf0,ray:.2,rh:-48,exp:1,sat:1.12},
   {sun:.92,env:.34,hemi:.38,mist:[.0006,-40,90],mc:0xf0cf9a,ray:.32,rh:-44,exp:1,sat:1.08},
-  {sun:.75,env:.85,hemi:.75,mist:[.0017,-42,60],mc:0x7a3f9a,ray:.0,rh:0,exp:1.15,sat:1.05}];
+  {sun:.75,env:.85,hemi:.75,mist:[.0017,-42,60],mc:0x7a3f9a,ray:.0,rh:0,exp:1.15,sat:1.05},
+  {sun:1.02,env:.46,hemi:.44,mist:[.0008,-30,70],mc:0xd6dcd2,ray:.42,rh:0,exp:1.02,sat:1.1}];
  const idx=()=>Math.max(0,MAPS.indexOf(TH)),look=()=>LOOKS[idx()];
  const img=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=u});
  ready=Promise.all([img('tex/surf.webp?v=1'),img('tex/rough.webp?v=1')]).then(([a,b])=>{const q=COARSE?256:S,e=document.createElement('canvas');e.width=q;e.height=q*LAY;const x=e.getContext('2d',{willReadFrequently:true}),D_=new Uint8Array(q*q*4*LAY);x.drawImage(a,0,0,q,q*LAY);const p=x.getImageData(0,0,q,q*LAY).data;D_.set(p);x.drawImage(b,0,0,q,q*LAY);const r=x.getImageData(0,0,q,q*LAY).data;for(let i=0;i<D_.length;i+=4)D_[i+3]=r[i];
@@ -118,7 +119,7 @@ PBR=(()=>{
   if(idx()==3)[0xff3ea5,0x2ff3e0,0xffa040,0x8a6bff,0xff3ea5,0x2ff3e0].forEach((c,i)=>{const b=new T.Mesh(new T.BoxGeometry(6,5,1),new T.MeshBasicMaterial({color:new T.Color(c)}));const a=i*1.047;b.position.set(Math.cos(a)*22,3+i%3*2,Math.sin(a)*22);b.lookAt(0,2,0);s.add(b);ex.push(b)});
   if(!pm)pm=new T.PMREMGenerator(ren);const old=envRT;envRT=pm.fromScene(s,.03,.1,100);if(old)old.dispose();U.env.value=envRT.texture;s.remove(e);e.scale.setScalar(1);e.position.copy(pos);p.add(e);fl.geometry.dispose();fl.material.dispose();for(const b of ex){b.geometry.dispose();b.material.dispose()}}
  // before the walls are placed: light set-up of this map
- function begin(dir){if(!ok)return false;const l=look(),A=air(),i=idx();U.map.value=i;U.sun.value.copy(dir);U.sunC.value.set(A.sun);U.mist.value.set(...l.mist,0);U.mistC.value.set(l.mc);U.rfH.value=l.rh;U.base.value=[7,6,8,9][i];return true}
+ function begin(dir){if(!ok)return false;const l=look(),A=air(),i=idx();U.map.value=i==4?0:i;U.sun.value.copy(dir);U.sunC.value.set(A.sun);U.mist.value.set(...l.mist,0);U.mistC.value.set(l.mc);U.rfH.value=l.rh;U.base.value=[7,6,8,9,7][i];return true}
  function light(hemi,sun){if(!ok)return;const l=look();env();LH=[hemi,sun];
   // characters keep their old light; the world gets the balance of the new materials through its own strengths
   const w=wall();w.envMap=U.env.value;w.envMapIntensity=l.env}
@@ -132,20 +133,20 @@ PBR=(()=>{
    #endif`)};return m}
  function deco(){if(!ok)return;const r=seeded(501+idx()),i=idx(),k=COARSE?.45:1,lam=()=>new T.MeshLambertMaterial({color:0xffffff});
   // soil, snow or sand heaped against the foot of the walls, so nothing meets the ground in a hard line
-  const heap=[],peb=[],tuft=[],hc=[[0x7a5c42,0x8a6a4c],[0xeef4fb,0xdfe9f4],[0xd9b36c,0xcfa560],[0x24232f,0x2b2938]][i],pc=[[0x8f8578,0x6f6358,0xa39a8c],[0x8794a3,0xa9b6c4,0x77848f],[0xc49e68,0xa8824e,0xd8b67e],[0x4a4860,0x3a384c,0x5c5a74]][i];
-  for(const w of walls){if(w.lo!==undefined&&w.lo>ground(w.x+w.w/2,w.y+w.h/2)+6||w.m=='rail'||w.m=='deck'||w.m=='step'||w.m=='wstep')continue;const pr=2*(w.w+w.h),n=Math.min(26,pr/(i==3?46:20)*k|0);if(w.w<16&&w.h<16)continue;
+  const heap=[],peb=[],tuft=[],hc=[[0x7a5c42,0x8a6a4c],[0xeef4fb,0xdfe9f4],[0xd9b36c,0xcfa560],[0x24232f,0x2b2938],[0x79736a,0x868078]][i],pc=[[0x8f8578,0x6f6358,0xa39a8c],[0x8794a3,0xa9b6c4,0x77848f],[0xc49e68,0xa8824e,0xd8b67e],[0x4a4860,0x3a384c,0x5c5a74],[0x8f8a80,0x6f6a62,0xa39d92]][i];
+  for(const w of walls){if(w.lo!==undefined&&w.lo>ground(w.x+w.w/2,w.y+w.h/2)+6||w.m=='rail'||w.m=='deck'||w.m=='step'||w.m=='wstep'||w.m=='pstep'||w.m=='chassis'||w.m=='prail')continue;const pr=2*(w.w+w.h),n=Math.min(26,pr/(i>=3?46:20)*k|0);if(w.w<16&&w.h<16)continue;
    for(let j=0;j<n;j++){let d=r()*pr,x,y,ry;const s=r()<.5?-1:1;if(d<2*w.w){x=w.x+d/2;y=s<0?w.y:w.y+w.h;ry=0}else{y=w.y+(d-2*w.w)/2;x=s<0?w.x:w.x+w.w;ry=Math.PI/2}const g=ground(x,y);if(Math.abs(g-ground(x+8,y+8))>7||w.top<g+8)continue;
     if(i!=3||r()<.35)heap.push([x,g-1.2,y,9+r()*17,2.2+r()*(i==1?5:3.4),5+r()*6,0,ry+(r()-.5)*.3,0,hc[r()*2|0]]);
     if(r()<.75)for(let q=0;q<2;q++){const a=r()*6.283,e=8+r()*14,X=x+Math.cos(a)*e,Y=y+Math.sin(a)*e;if(!blocked(X,Y,3)){const z=.8+r()*r()*3.2;peb.push([X,ground(X,Y)+z*.2,Y,z*1.2,z*.75,z,r()*3,r()*6,r()*3,pc[r()*3|0]])}}
-    if(i!=3&&r()<(i==0?.5:.25)){const X=x+(r()-.5)*14,Y=y+(r()-.5)*14;if(!blocked(X,Y,2))tuft.push([X,ground(X,Y)-.3,Y,5+r()*5,5+r()*7,5+r()*5,0,r()*6,0,[0x7d8a42,0xa9b89a,0xb59a4a][i]])}}}
+    if(i!=3&&r()<(i==0?.5:.25)){const X=x+(r()-.5)*14,Y=y+(r()-.5)*14;if(!blocked(X,Y,2))tuft.push([X,ground(X,Y)-.3,Y,5+r()*5,5+r()*7,5+r()*5,0,r()*6,0,[0x7d8a42,0xa9b89a,0xb59a4a,0,0x7d8a4a][i]])}}}
   inst(geo.dome_,new T.MeshLambertMaterial({color:0xffffff}),heap);inst(new T.DodecahedronGeometry(1,0),lam(),peb);
   // meadows of bent blades, moving in the wind
   const v=[],nb=9;for(let b=0;b<nb;b++){const a=b*2.4,l=.75+((b*37)%10)/22,x=Math.cos(a),z=Math.sin(a),px=-z*.055,pz=x*.055,b0=[x*.10,0,z*.10],b1=[x*.2,l*.55,z*.2],b2=[x*.46,l,z*.46];v.push(b0[0]-px,0,b0[2]-pz,b0[0]+px,0,b0[2]+pz,b1[0]+px*.8,b1[1],b1[2]+pz*.8, b0[0]-px,0,b0[2]-pz,b1[0]+px*.8,b1[1],b1[2]+pz*.8,b1[0]-px*.8,b1[1],b1[2]-pz*.8, b1[0]-px*.8,b1[1],b1[2]-pz*.8,b1[0]+px*.8,b1[1],b1[2]+pz*.8,...b2)}
   for(let q=0,e=v.length;q<e;q+=9)v.push(v[q],v[q+1],v[q+2],v[q+6],v[q+7],v[q+8],v[q+3],v[q+4],v[q+5]);const gg=new T.BufferGeometry(),nv=[],cv=[];for(let q=0;q<v.length;q+=3){nv.push(0,1,0);const c=.45+.75*v[q+1];cv.push(c,c,c)}gg.setAttribute('position',new T.Float32BufferAttribute(v,3));gg.setAttribute('normal',new T.Float32BufferAttribute(nv,3));gg.setAttribute('color',new T.Float32BufferAttribute(cv,3));
-  if(i!=3){const fields=i==0?26:i==1?16:20;for(let f=0;f<fields;f++){const cx=80+r()*(M-160),cy=80+r()*(M-160),rad=40+r()*90,wet=i==2&&(D(cx-640,cy-1840)<260||D(cx-1760,cy-560)<260);const n=(i==1?34:60)*k*(wet?1.6:1)|0;for(let j=0;j<n;j++){const a=r()*6.283,q=Math.sqrt(r())*rad,x=cx+Math.cos(a)*q,y=cy+Math.sin(a)*q;if(x<10||y<10||x>M-10||y>M-10||blocked(x,y,4))continue;const g=ground(x,y);if(i==1&&g<-30||i==2&&g<-40)continue;const s=5+r()*8*(1-q/rad*.5);tuft.push([x,g-.4,y,s,s*(.8+r()*.7),s,0,r()*6,0,i==0?[0x7d8a42,0x98934a,0x66763a][r()*3|0]:i==1?[0xb9c4a8,0xcfd6c8,0x9fae98][r()*3|0]:wet?[0x5f9a3a,0x7aa848,0x4f8a34][r()*3|0]:[0xc4a552,0xa98f45,0xd0b466][r()*3|0]])}}
+  if(i!=3){const fields=i==0?26:i==4?14:i==1?16:20;for(let f=0;f<fields;f++){const cx=80+r()*(M-160),cy=80+r()*(M-160),rad=40+r()*90,wet=i==2&&(D(cx-640,cy-1840)<260||D(cx-1760,cy-560)<260);const n=(i==1?34:60)*k*(wet?1.6:1)|0;for(let j=0;j<n;j++){const a=r()*6.283,q=Math.sqrt(r())*rad,x=cx+Math.cos(a)*q,y=cy+Math.sin(a)*q;if(x<10||y<10||x>M-10||y>M-10||blocked(x,y,4))continue;const g=ground(x,y);if(i==1&&g<-30||i==2&&g<-40)continue;const s=5+r()*8*(1-q/rad*.5);tuft.push([x,g-.4,y,s,s*(.8+r()*.7),s,0,r()*6,0,i==0||i==4?[0x7d8a42,0x98934a,0x66763a][r()*3|0]:i==1?[0xb9c4a8,0xcfd6c8,0x9fae98][r()*3|0]:wet?[0x5f9a3a,0x7aa848,0x4f8a34][r()*3|0]:[0xc4a552,0xa98f45,0xd0b466][r()*3|0]])}}
    if(i==2)for(const[cx,cy]of[[640,1840],[1760,560]])for(let j=0;j<420*k;j++){const a=r()*6.283,q=96+Math.pow(r(),1.6)*130,x=cx+Math.cos(a)*q,y=cy+Math.sin(a)*q;if(blocked(x,y,4))continue;const s=6+r()*9;tuft.push([x,ground(x,y)-.5,y,s,s*(1+r()*.6),s,0,r()*6,0,[0x5f9a3a,0x7aa848,0x4f8a34,0x8fb04a][r()*4|0]])}
    if(!swM){swM=sway(lam(),.12);swM.vertexColors=true}const gm=swM;inst(gg,gm,tuft)}
-  if(i==0||i==3){// loose sheets, planks and tins
+  if(i==0||i>=3){// loose sheets, planks and tins
    const lit_=[];for(let j=0;j<(i==3?420:240)*k;j++){const x=30+r()*(M-60),y=30+r()*(M-60);if(blocked(x,y,5))continue;const p=r();lit_.push(p<.6?[x,ground(x,y)+.35,y,4+r()*4,.18,3+r()*3,(r()-.5)*.16,r()*6,(r()-.5)*.16,[0xe8e2d4,0xd8c8a8,0xc9d4dc,0xe0584a,0x4ab0c0][r()*5|0]]:[x,ground(x,y)+.9,y,1.8,1.8,3.4,0,r()*6,0,[0xc83a3a,0x3a8ac8,0xd8b03a,0x9aa0a8][r()*4|0]])}inst(new T.BoxGeometry(1,1,1),lam(),lit_)}
   volumes(r)}
  /* ---------- light volumes ---------- */

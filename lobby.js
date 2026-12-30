@@ -6,7 +6,7 @@ LOBBY=(()=>{
  if(!T)return null;
  const D0=163.5,TH17=Math.tan(17*Math.PI/180),IH=TH17*1.3,IW=IH*16/9,EY=33,small=COARSE||Math.max(screen.width,screen.height)*(devicePixelRatio||1)<1500;
  // light on the character, picked to match each picture: sky, bounce, key colour and strength, rim colour and side
- const L=[[0xffd9d2,0x8a6468,.68,0xffe2c4,.5,0xffa050,-1],[0xd4e4ff,0x5a78a8,.7,0xffe8d8,.42,0x7fe0ff,1],[0xfff0da,0xb88a58,.72,0xfff0d0,.52,0xffc070,1],[0xc8b8ff,0x7a3a70,.66,0xffd8f0,.42,0xff4fb0,-1]];
+ const L=[[0xffd9d2,0x8a6468,.68,0xffe2c4,.5,0xffa050,-1],[0xd4e4ff,0x5a78a8,.7,0xffe8d8,.42,0x7fe0ff,1],[0xfff0da,0xb88a58,.72,0xfff0d0,.52,0xffc070,1],[0xc8b8ff,0x7a3a70,.66,0xffd8f0,.42,0xff4fb0,-1],[0xffe6d0,0x7a6a60,.68,0xffe6c4,.5,0xffc060,1]];
  const pic=[],bad=new Set(),V_='varying vec2 q;void main(){q=position.xy;gl_Position=vec4(position.xy,1.,1.);}';
  function load(i){if(pic[i])return pic[i];const p=pic[i]={ok:0},l=new T.TextureLoader(),get=(u,k)=>l.load(u,t=>{t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;p[k]=t;if(p.a&&p.z)p.ok=1},undefined,()=>{bad.add(i)});get(`bg/${i}${small?'s':''}.webp?v=1`,'a');get(`bg/${i}z.webp?v=1`,'z');return p}
  const sc=new T.Scene(),flat=new T.DataTexture(new Uint8Array([14,17,24]),1,1,T.RGBFormat);flat.needsUpdate=true;

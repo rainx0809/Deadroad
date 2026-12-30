@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-4.14.2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-4.15.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -14,7 +14,7 @@
 **설치 없이 링크 하나로 시작하는 3D 배틀로얄 슈터.**<br>
 20명이 떨어지고, 한 명만 남습니다. 혼자서도, 친구와도 바로 싸울 수 있습니다.
 
-[모드](#여섯-가지-모드) · [능력](#능력-모드) · [전장](#전장-4곳) · [무기](#무기) · [친구와 하기](#친구와-하기) · [꾸미기](#꾸미기) · [조작법](#조작법)
+[모드](#여섯-가지-모드) · [능력](#능력-모드) · [전장](#전장-5곳) · [무기](#무기) · [친구와 하기](#친구와-하기) · [꾸미기](#꾸미기) · [조작법](#조작법)
 
 </div>
 
@@ -121,9 +121,9 @@
 
 </details>
 
-## 전장 4곳
+## 전장 5곳
 
-<img src="docs/maps.webp" alt="공사장, 설원 항구, 사막 유적, 네온 야시장의 실제 게임 화면" width="100%">
+<img src="docs/maps.webp" alt="공사장, 설원 항구, 사막 유적, 네온 야시장, 기차역의 실제 게임 화면" width="100%">
 
 | 전장 | 지형 | 핵심 장소 |
 |:--|:--|:--|
@@ -131,6 +131,7 @@
 | **설원 항구** | 얼어붙은 강과 눈 언덕 | 얼음에 갇힌 배, 통나무집, 감시탑. 얼음 위에서는 미끄러집니다 |
 | **사막 유적** | 모래 언덕과 오아시스 | 오를 수도 통과할 수도 있는 피라미드, 열주, 무너진 집 |
 | **네온 야시장** | 움푹한 광장과 도심 골목 | 옥상을 잇는 구름다리, 고가 보행로, 노점 |
+| **기차역** | 승강장, 선로, 역사 | 걸어서 통과하는 객차, 육교, 지하 통로. **급행열차가 주기적으로 지나갑니다.** 경고가 뜨면 선로에서 벗어나세요 |
 
 팀전에서는 양 팀 진영이 중앙을 기준으로 대칭이라 어느 쪽에서 시작해도 공평합니다.
 
@@ -245,7 +246,7 @@ python3 -m http.server 8000 --directory Deadroad
 ```text
 index.html      화면, 맵, 전투, 멀티플레이, 상점
 fun.js          혼자 하기 규칙: 능력, 봇 병과, 보스, 보급품, 이벤트
-world.js        맵 4개의 지형과 구조물, 봇 길 찾기
+world.js        맵 5개의 지형과 구조물, 봇 길 찾기
 gfx.js          총 모델, 빛 번짐과 색 보정, 햇살
 hats.js         모자 15종의 모델
 season2.js      로얄패스 시즌 2 보상
@@ -260,6 +261,8 @@ snd/            실제로 녹음한 소리와 음악 파일
 pbr.js          맵 재질과 조명: 표면 질감, 물웅덩이·얼음 반사, 안개, 풀과 돌
 lobby.js        메뉴 배경과 캐릭터 무대
 intro.js        경기 시작 인트로
+cine.js         경기 연출: 쓰러짐, 마지막 처치, 자막, 부활
+train.js        기차역의 급행열차
 team.js         5대5 팀전, 점령전, 무기전: 진영, 부활, 점수, 거점, 방에서 봇 동기화
 horde.js        좀비 막기: 웨이브, 좀비 5종, 보스 3종, 친구와 협동
 logo/           로고 원본(SVG)과 앱 아이콘

@@ -96,9 +96,9 @@ body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body
   // the middle one moves only along the line both bases are equally far from; A and C mirror each other like the maps do
   let c=null,a=[M/2,M/2-560];for(let i=0;i<11&&!c;i++){const y=M/2+(i%2?1:-1)*Math.ceil(i/2)*25;if(ok(M/2,y))c=[M/2,y]}
   // a map with a ship in the middle: the point lies on its deck
-  for(let i=0;i<9&&!c;i++){const y=M/2+(i%2?1:-1)*Math.ceil(i/2)*20,z=floorAt(M/2,y,45,30);if(z>ground(M/2,y)+5&&!blocked(M/2,y,32,z)&&!pocket(M/2,y,z))c=[M/2,y,z]}c=c||[M/2,M/2];
-  out:for(let r=0;r<340;r+=26)for(let k=0;k<16;k++){const x=M/2+Math.cos(k*.3927)*r,y=M/2-560+Math.sin(k*.3927)*r;if(ok(x,y)&&ok(M-x,M-y)&&y<M/2-330){a=[x,y];break out}if(!r)break}
-  pts=[a,c,[M-a[0],M-a[1]]].map(([x,y,z],i)=>({x,y,z:z??ground(x,y),n:'ABC'[i],v:0,own:-1}))}
+  for(let i=0;i<9&&!c;i++){const y=M/2+(i%2?1:-1)*Math.ceil(i/2)*20,z=floorAt(M/2,y,45,30);if(z>ground(M/2,y)+5&&!blocked(M/2,y,32,z)&&!pocket(M/2,y,z))c=[M/2,y,z]}c=c||[M/2,M/2];const own=WORLD&&WORLD.points&&WORLD.points();if(own){a=own[0];c=own[1]}
+  if(!own)out:for(let r=0;r<340;r+=26)for(let k=0;k<16;k++){const x=M/2+Math.cos(k*.3927)*r,y=M/2-560+Math.sin(k*.3927)*r;if(ok(x,y)&&ok(M-x,M-y)&&y<M/2-330){a=[x,y];break out}if(!r)break}
+  pts=[a,c,[M-a[0],M-a[1],...a.slice(2)]].map(([x,y,z],i)=>({x,y,z:z??ground(x,y),n:'ABC'[i],v:0,own:-1}))}
  const inside=(p,e)=>e.hp>0&&D(e.x-p.x,e.y-p.y)<CR&&Math.abs((e.z||0)-p.z)<95;
  function capGoal(e){let b=null,s=1e9;const want=(e.bi+Math.floor(S.t/28))%3;pts.forEach((p,i)=>{const foes=all.some(o=>o.team!==e.team&&inside(p,o)),mates=all.filter(o=>o!==e&&o.team===e.team&&inside(p,o)).length,d=D(p.x-e.x,p.y-e.y);let q=d+(i===want?0:420)+mates*170;if(p.own===e.team)q+=foes||Math.abs(p.v)<1?-120:520;if(q<s){s=q;b=p}});const a=Math.random()*6.283,r=Math.random()*70;return{x:b.x+Math.cos(a)*r,y:b.y+Math.sin(a)*r,z:b.z}}
  function own_(p,w){const was=p.own;p.own=w;if(w<0){if(was===me.team)toast(`${p.n} 거점을 빼앗기고 있어요!`,1-was);return}toast(`${NM[w]}이 ${p.n} 거점 점령!`,w);if(!uiSound(w===me.team?'up':'err'))sound('go');if(hosting)for(const e of all)if(e.team===w&&inside(p,e))human(vtag(e)).c++}
