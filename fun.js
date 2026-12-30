@@ -21,7 +21,7 @@ FUN=(()=>{
  const need_=l=>16+l*11;
  const wk=s=>({n:2,s:.35,m:.6}[s.w]||1)*[1,.72,.58][has('mult')]; // splash per bullet, scaled to the weapon
  /* setup runs right after index.html placed walls, players and items */
- function start(){S.on=!multi&&!training&&!['classic','team','cap'].includes(save.mode);S.open=false;pick3.hidden=true;box.hidden=!S.on;S.rockets=0;E('ban').className='';E('boss').hidden=true;document.querySelector('#guns [data-w=b]').hidden=true;
+ function start(){S.on=HORDE.coop&&multi||!multi&&!training&&!['classic','team','cap'].includes(save.mode);S.open=false;pick3.hidden=true;box.hidden=!S.on;S.rockets=0;E('ban').className='';E('boss').hidden=true;document.querySelector('#guns [data-w=b]').hidden=true;
   // nobody starts on top of the player
   if(!multi)for(const e of all)if(e.bot&&D(e.x-me.x,e.y-me.y)<330)for(let i=0;i<30;i++){const p=spot();if(D(p.x-me.x,p.y-me.y)>450){Object.assign(e,p);break}}
   if(!S.on){if(!multi){const f=['basic','suit','hero','cyber','gold','vest','army','ninja','knight','clown','hanbok',...(COARSE?[]:['maid','mascot','lamb','ram'])].sort(()=>Math.random()-.5).slice(0,4),nm=[...NAMES].sort(()=>Math.random()-.5);all.forEach((e,i)=>{if(e.bot){e.fit=f[i%4];e.sx=Math.random()<.5?'f':'m';e.hat=any_(HATS,'hat:')[0];if(i%3==0)e.acc=any_(ACCS,'acc:')[0];e.name=nm[i%nm.length]}})}return}
@@ -36,6 +36,8 @@ FUN=(()=>{
  function build(){built=scene;const m=mats();gemM=new T.InstancedMesh(geo.gem,new T.MeshBasicMaterial({color:0xffffff}),220);gemM.frustumCulled=false;gemM.userData.keep=true;gemM.setColorAt(0,new T.Color(1,1,1));scene.add(gemM);
   const K=new T.Group(),k=kit(K,1);k.G('disc',0xd8322a,7,20,7,0,10,0);k.G('disc',0xf2f2f2,7.15,3.600,7.15,0,10,0);for(const y of[1,19.500])k.G('tor',0x7a1511,7,7,3,0,y,0,Math.PI/2);k.G('disc',0x3a0d0a,2,1,2,3,20.400,0);const KG=GFX.solid?drumM():K;if(KG===K)bake(K,'char');
   for(const b of barrels){b.m=KG.clone();b.m.position.set(b.x,b.z,b.y);scene.add(b.m)}
+  // a simple drum stands inside every detailed one: far away only these are drawn, all of them in three calls
+  drumF=[[0xb52a20,6.5,19,10],[0xd9d5cc,6.62,3.8,10],[0x5b6067,6.05,.5,19.4]].map(([c,r,h,y])=>{const q=new T.InstancedMesh(new T.CylinderGeometry(r,r,h,12).translate(0,y,0),new T.MeshLambertMaterial({color:c}),barrels.length);barrels.forEach((b,i)=>{o3.position.set(b.x,b.z,b.y);o3.rotation.set(0,0,0);o3.scale.setScalar(1);o3.updateMatrix();q.setMatrixAt(i,o3.matrix)});q.frustumCulled=false;q.userData.keep=q.userData.baked=true;q.castShadow=q.receiveShadow=true;scene.add(q);return q});
   for(const p of pads){const g=new T.Group();add(g,'disc',GFX.metal?GFX.metal(0x4a525e):0x23272e,15,2.500,15,0,1.200,0);add(g,'disc',m.pad,10,.6,10,0,2.700,0);const q=new T.Mesh(geo.pad,m.pad2);q.rotation.x=-Math.PI/2;q.position.y=3.200;q.scale.set(64,64,1);g.add(q);const c=add(g,'cone',m.pad,9,9,9,0,12,0);p.c=c;g.position.set(p.x,p.z,p.y);scene.add(g)}
   drone=null}
  function gem(x,y,v,n=1,z=0){for(let i=0;i<n;i++)gems.push({x:x+rs(34),y:y+rs(34),v,z:z+14,g:z,b:Math.random()*6});if(gems.length>210)gems.splice(0,gems.length-210)}
@@ -56,9 +58,9 @@ FUN=(()=>{
  const mag=e=>e===me&&e.w=='b'?S.rockets:e===me&&S.on?Math.round(MAG[e.w]*(1+.5*has('mag'))):MAG[e.w];
  const rel=()=>S.on?Math.pow(.65,has('rel'))*Math.pow(.88,has('rate')):1;
  const spd=()=>S.on?1+.1*has('spd'):1;
- function take(h,d,by){if(!S.on)return d;if(h===me){if(S.god>0)return 0;S.hurtT=0}if(h.bot&&by&&by.bot)d*=.55;if(h.ar>0){const a=Math.min(h.ar,d*.75);h.ar-=a;d-=a;if(h.ar<=0){sound('hit',h.x,h.y);for(let i=0;i<12;i++)chips.put(h.x,(h.z||0)+26,h.y,rs(170),60+Math.random()*80,rs(170),2.600,.5,.6,0x7fd0ff,1,260);if(h===me)ban('보호막 파괴!','','bad')}if(h===me)ui()}return d}
+ function take(h,d,by){if(!S.on)return d;if(h===me){if(S.god>0||S.open)return 0;S.hurtT=0}if(h.bot&&by&&by.bot)d*=.55;if(h.ar>0){const a=Math.min(h.ar,d*.75);h.ar-=a;d-=a;if(h.ar<=0){sound('hit',h.x,h.y);for(let i=0;i<12;i++)chips.put(h.x,(h.z||0)+26,h.y,rs(170),60+Math.random()*80,rs(170),2.600,.5,.6,0x7fd0ff,1,260);if(h===me)ban('보호막 파괴!','','bad')}if(h===me)ui()}return d}
  function hurt(h,d,w,color){if(h.hp<=0||h.remote)return;const was=h.hp;h.hp-=take(h,d,me);h.last={by:me,w,head:false};dmgNum(h,d,false);if(was>0&&h.hp<=0)tally.kills++}
- function onHit(h,s,d,head){if(!S.on||s.o!==me||h===me)return d;if(head)d*=1+.4*has('crit');else if(Math.random()<.15*has('crit')){d*=2;glow.put(s.x,s.z,s.y,0,0,0,26,6,.12,0xffe36b,1)}if(s.bn)d*=1.5;if(has('vamp'))me.hp=Math.min(100,me.hp+d*.08*has('vamp'));
+ function onHit(h,s,d,head){if(!S.on||s.o!==me||h===me)return d;if(head)d*=1+.4*has('crit');else if(Math.random()<.15*has('crit')){d*=2;glow.put(s.x,s.z,s.y,0,0,0,26,6,.12,0xffe36b,1)}if(s.bn)d*=1.5;if(has('vamp')&&me.hp>0)me.hp=Math.min(100,me.hp+d*.08*has('vamp'));
   if(has('fire_'))h.burn=3;if(has('boom')&&!s.sub)pop(s.x,s.y,s.z,58+8*has('boom'),(6+5*has('boom'))*wk(s),h);
   if(has('bolt')&&!s.sub&&(h.bz||0)<t){h.bz=t+.25;let f=h;const done=new Set([h]);for(let i=0;i<1+has('bolt');i++){let n=null,b=260;for(const e of all)if(e.bot&&!done.has(e)&&e.hp>0){const q=D(e.x-f.x,e.y-f.y);if(q<b){b=q;n=e}}if(!n)break;done.add(n);bolt(f,n);hurt(n,(10+4*has('bolt'))*(s.w=='n'?1.6:1),'z');f=n}if(done.size>1)beep(1900,.07,'sawtooth',.06)}
   gain(d*.05);return d}
@@ -71,15 +73,16 @@ FUN=(()=>{
      // steer the rebound toward someone close to its new path
      let n=null,b=.5;const a=Math.atan2(s.vy,s.vx);for(const e of all)if(e.bot&&D(e.x-x,e.y-y)<420){let q=Math.atan2(e.y-y,e.x-x)-a;q=Math.abs(Math.atan2(Math.sin(q),Math.cos(q)));if(q<b){b=q;n=e}}if(n){const h=Math.hypot(s.vx,s.vy),q=Math.atan2(n.y-y,n.x-x);s.vx=Math.cos(q)*h;s.vy=Math.sin(q)*h;s.vz=((n.z||0)+24-s.z)/Math.max(.05,D(n.x-x,n.y-y)/h)}}s.l=Math.max(s.l,.4);glow.put(s.x,s.z,s.y,0,0,0,14,4,.1,0xffe08a,.9);return 'bounce'}return false}
  function rocket(s){explode({type:'g',x:s.x,y:s.y,z:Math.max(ground(s.x,s.y)+2,s.z),by:s.o,m:new T.Object3D(),k:.95,r:.8})}
- function boomBarrel(b){b.hp=-1;b.dead=true;scene.remove(b.m);explode({type:'g',x:b.x,y:b.y,z:b.z+6,by:b.by||me,m:new T.Object3D(),k:.6,r:.62})}
+ let drumF=[];
+ function boomBarrel(b){b.hp=-1;b.dead=true;scene.remove(b.m);if(built===scene){o3.scale.setScalar(0);o3.position.set(b.x,b.z,b.y);o3.updateMatrix();for(const q of drumF){q.setMatrixAt(barrels.indexOf(b),o3.matrix);q.instanceMatrix.needsUpdate=true}}explode({type:'g',x:b.x,y:b.y,z:b.z+6,by:b.by||me,m:new T.Object3D(),k:.6,r:.62})}
  function blastNear(n){if(!S.on)return;const r=FRAG_R*(n.r||1)*.75;for(const b of barrels)if(!b.dead&&D(b.x-n.x,b.y-n.y)<r&&b.hp>0){b.by=n.by;b.fuse=.08+Math.random()*.2;b.hp=0}}
  function kill(e,k){if(!S.on||e===me)return;const mine=k&&k.by===me,n=e.boss?14:mine?5:2;const gz=floorAt(e.x,e.y,e.z||0);gem(e.x,e.y,e.boss?9:HORDE.on?4:5,HORDE.on&&!e.boss?1:n,gz);if(Math.random()<(HORDE.on?.07:.3)||e.cls=='tank')drops.push({x:e.x,y:e.y,k:'ar',z:0,g:gz});
-  if(mine){stop_=.055;gain((HORDE.on?3:12)+(e.boss?40:0));if(has('ghost'))slowT=1.500;if(e.boss)reward(e)}else if(e.boss){boss=null}if(e.boss){E('boss').hidden=true;boss=null}}
+  if(mine){stop_=.055;gain((HORDE.on?3:12)+(e.boss?40:0));if(has('ghost'))slowT=1.500;if(e.boss)reward(e)}else if(e.boss){boss=null;if(HORDE.on)reward(e)}if(e.boss){E('boss').hidden=true;boss=null}}
  function setBoss(e){boss=e;bossDone=true;E('boss').hidden=false;E('boss').firstChild.textContent=e.name}
- function reward(e){ban(HORDE.on?e.name+' 처치!':'현상수배범 처치!','전설 능력 획득 · 코인 +150','r2');apply(v=>{v.coin+=150});S.bossKill=true;setTimeout(()=>offer(2),900)}
+ function reward(e){ban(HORDE.on?e.name+' 처치!':'현상수배범 처치!',(HORDE.on?'전설 능력 획득':'전설 능력 획득 · 코인 +60'),'r2');if(!HORDE.on)apply(v=>{v.coin+=60});S.bossKill=true;setTimeout(()=>offer(2),900)}
  let stop_=0;
  /* time control: hit-stop, final kill slow motion, card screen */
- function scale(dt){if(!S.on)return dt;if(S.open)return 0;if(stop_>0){stop_-=dt;return dt*.12}if(finale>0)return dt*.28;return dt}
+ function scale(dt){if(!S.on)return dt;if(HORDE.coop)return finale>0?dt*.28:dt;if(S.open)return 0;if(stop_>0){stop_-=dt;return dt*.12}if(finale>0)return dt*.28;return dt}
  function revive(){if(!S.on||me.hp>0||!phoenix)return false;phoenix=false;own.phx=0;me.hp=60;me.ar=Math.max(me.ar||0,50);S.god=2;icons();ui();ban('🐦‍🔥 불사조','다시 일어섰습니다!','r2');shake(1);for(let i=0;i<40;i++)glow.put(me.x+rs(20),me.z+10+Math.random()*30,me.y+rs(20),rs(320),60+Math.random()*150,rs(320),40,8,.7,[0xffb02e,0xff5a1a][i%2],.8);for(const e of all)if(e.bot&&D(e.x-me.x,e.y-me.y)<200)hurt(e,45,'g');return true}
  function win(dt){if(!S.on)return true;if(!finale){finale=1.8;S.open=false;pick3.hidden=true;ban('승리!',HORDE.on?'열 번의 웨이브를 모두 막아 냈습니다':'마지막까지 살아남았습니다','r2');shake(.5);beep(523,.2);beep(659,.2,'triangle',.16,.15);beep(784,.2,'triangle',.16,.3);beep(1046,.6,'triangle',.2,.45);return false}finale=Math.max(.01,finale-dt/.28);return finale<=.01}
  function jump(){const n=performance.now(),fresh=n-airAt>90;airAt=n;if(!S.on||!fresh||me.vz==0||me.c||air>=has('jmp'))return;air++;me.vz=275;sound('jump');for(let i=0;i<8;i++)smoke.put(me.x+rs(16),me.z+2,me.y+rs(16),rs(90),-20,rs(90),6,22,.4,0xdff4ff,.5,0,3)}
@@ -94,7 +97,7 @@ FUN=(()=>{
  function event(){let q=EV[Math.floor(Math.random()*EV.length)];if(q[0]==S.lastEv)q=EV[(EV.indexOf(q)+1)%EV.length];S.lastEv=q[0];ev={k:q[0],t:q[3]};ban(q[1],q[2],q[0]=='strike'?'bad':'r1');sound('go');if(q[0]=='strike'){const c=Math.random()<.6?{x:me.x+rs(160),y:me.y+rs(160)}:inZone(.6);for(let i=0;i<9;i++){const a=Math.random()*6.283,r=Math.random()*230;strikes.push({x:c.x+Math.cos(a)*r,y:c.y+Math.sin(a)*r,t:2.600+i*.38})}}}
  const grav=()=>S.on&&ev&&ev.k=='moon'?.42:1;
  const o3=T?new T.Object3D():null,cA=T?new T.Color(0x5be1ff):null,cB=T?new T.Color(0xffd34d):null;
- function tick(dt){if(!S.on)return;t+=dt;xp+=dt*.8;if(xp>=need)gain(0);S.wait=queue>0&&!S.open?(S.wait||0)+dt:0;if(S.wait>.8)offer();if(!HORDE.on&&Math.floor(t/22)>S.tier&&S.tier<({hard:6,norm:4}[save.diff]||0)){S.tier++;for(const e of all)if(e.bot&&!e.boss)e.ar=Math.min(110,(e.ar||0)+9)}slowT=Math.max(0,slowT-dt);S.god=Math.max(0,(S.god||0)-dt);if(me.vz==0)air=0;S.hurtT=(S.hurtT||0)+dt;if(!S.first){S.first=true;S.god=6;queue++;offer()}if(has('reg'))me.hp=Math.min(100,me.hp+1.5*has('reg')*dt);
+ function tick(dt){if(!S.on)return;t+=dt;xp+=dt*.8;if(xp>=need)gain(0);S.wait=queue>0&&!S.open?(S.wait||0)+dt:0;if(S.wait>.8)offer();if(!HORDE.on&&Math.floor(t/22)>S.tier&&S.tier<({hard:6,norm:4}[save.diff]||0)){S.tier++;for(const e of all)if(e.bot&&!e.boss)e.ar=Math.min(110,(e.ar||0)+9)}slowT=Math.max(0,slowT-dt);S.god=Math.max(0,(S.god||0)-dt);if(me.vz==0)air=0;S.hurtT=(S.hurtT||0)+dt;if(!S.first){S.first=true;S.god=6;queue++;offer()}if(HORDE.coop&&S.open&&performance.now()-S.at>12000)choose(0);if(has('reg')&&me.hp>0)me.hp=Math.min(100,me.hp+1.5*has('reg')*dt);
   if(hintT&&t>1.500){hintT=0;ban('파란 보석을 모으세요','레벨이 오르면 능력을 고를 수 있어요','r0')}
   if(has('nade')&&(nadeCd-=dt)<=0){nadeCd=9/has('nade');if(me.nade.g<3){me.nade.g++;nadeHud()}}
   if(ev&&(ev.t-=dt)<=0)ev=null;const sched=HORDE.on?[]:[[18,drop],[34,event],[46,()=>!bossDone&&all.length>3&&spawnBoss()],[58,drop],[72,event],[92,drop],[106,event],[126,event],[140,drop]];while(evN<sched.length&&t>=sched[evN][0])sched[evN++][1]();
@@ -112,7 +115,7 @@ FUN=(()=>{
   // air strike
   strikes=strikes.filter(s=>{s.t-=dt;if(s.t<=0){s.m&&scene.remove(s.m);explode({type:'g',x:s.x,y:s.y,z:ground(s.x,s.y)+3,by:{name:'폭격',bot:true},m:new T.Object3D(),k:.42,r:.6});return false}return true});
   if(boss){E('boss').querySelector('i').style.width=Math.max(0,boss.hp/boss.mhp*100)+'%'}}
- function draw(dt,now){if(!S.on||!scene)return;if(built!==scene)build();const s=now;
+ function draw(dt,now){if(!S.on||!scene)return;if(built!==scene)build();const s=now,nr=(COARSE?230:480)*(scope?2.5:1);for(const b of barrels)if(b.m)b.m.visible=D(b.x-me.x,b.y-me.y)<nr;
   let i=0;for(const g of gems){if(D(g.x-me.x,g.y-me.y)>1000||i>=220)continue;o3.position.set(g.x,g.z+Math.sin(s*3+g.b)*2+4,g.y);o3.rotation.set(0,s*2+g.b,0);o3.scale.set(3.200+(g.v>4?.8:0),5+(g.v>4?1.200:0),3.200+(g.v>4?.8:0));o3.updateMatrix();gemM.setMatrixAt(i,o3.matrix);gemM.setColorAt(i,g.v>4?cB:cA);i++}gemM.count=i;gemM.instanceMatrix.needsUpdate=true;gemM.instanceColor.needsUpdate=true;
   for(const p of pads)p.c&&(p.c.position.y=12+Math.sin(s*4+p.x)*4);const m=mats();
   for(const d of drops){if(!d.m){d.m=new T.Group();if(d.k=='ar'){add(d.m,'ball',m.gem,7,8,4,0,14,0);add(d.m,'box',0xffffff,2,8,8.500,0,14,0)}else{const K=GFX.solid?null:kit(d.m,1);if(!K)d.m.add(boxM());else{K.B(0xd98a2b,30,22,30,3,0,11,0);K.B(0x4a3a24,31,3,31,1,0,11,0);K.B(0xffd23e,8,10,31.500,1.500,0,12,0)}add(d.m,'tube',m.beam,13,900,13,0,450,0);d.c=new T.Group();add(d.c,'dome',0xe8483a,34,26,34,0,62,0);for(const[a,b]of[[-24,-24],[24,-24],[24,24],[-24,24]]){(d.kc||(d.kc=kit(d.c,1))).L(0xf4f4f4,[a*.5,22,b*.5],[a*1.200,62,b*1.200],.4,.4)}d.m.add(d.c)}scene.add(d.m)}d.m.position.set(d.x,d.g+d.z,d.y);if(d.k=='ar')d.m.rotation.y=s*2;else d.c.visible=d.z>0}

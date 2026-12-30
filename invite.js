@@ -33,9 +33,9 @@ button[data-inv]{flex:none;min-width:84px;height:40px;padding:0 12px;background:
  open.onclick=()=>{lsig='';list.hidden=false;drawList(people())};E('invx').onclick=()=>list.hidden=true;
  /* receiving */
  function incoming(m){for(const [fc,q] of m){const v=q.iv;if(!v||typeof v!='object'||!v.to||typeof v.to!='object'||!/^[a-z0-9]{1,12}$/.test(v.c))continue;const id=Object.prototype.hasOwnProperty.call(v.to,myCode())?v.to[myCode()]:0;if(!Number.isFinite(id)||!id)continue;const key=fc+id;
-   if(done.has(key)||quiet.get(fc)>performance.now())continue;if(has()&&roomCode===v.c){done.add(key);continue}return{key,fc,id,c:v.c,team:v.gm==='team',cap:v.gm==='cap',n:nameOf(fc,q)}}return null}
+   if(done.has(key)||quiet.get(fc)>performance.now())continue;if(has()&&roomCode===v.c){done.add(key);continue}return{key,fc,id,c:v.c,team:v.gm==='team',cap:v.gm==='cap',hz:v.gm==='zombie',n:nameOf(fc,q)}}return null}
  function show(v){if((v&&v.key)===(now&&now.key))return;now=v;card.hidden=!v;document.title=v?'📩 초대 도착 - '+title:title;if(!v)return;
-  card.querySelector('b').textContent=`${v.n}님의 초대`;card.querySelector('small').textContent=(v.team?'팀전 5:5':v.cap?'점령전 5:5':'개인전')+(save.friends.includes(v.fc)?' 방으로 부르고 있어요':' · 내 친구 목록에는 없는 사람이에요');uiSound('ring',{len:1.6})||beep(660,0,.12,.4);beep(880,.13,.18,.4);if(navigator.vibrate)try{navigator.vibrate(120)}catch(_){}}
+  card.querySelector('b').textContent=`${v.n}님의 초대`;card.querySelector('small').textContent=(v.team?'팀전 5:5':v.cap?'점령전 5:5':v.hz?'좀비 막기':'개인전')+(save.friends.includes(v.fc)?' 방으로 부르고 있어요':' · 내 친구 목록에는 없는 사람이에요');uiSound('ring',{len:1.6})||beep(660,0,.12,.4);beep(880,.13,.18,.4);if(navigator.vibrate)try{navigator.vibrate(120)}catch(_){}}
  E('invn').onclick=()=>{if(!now)return;done.add(now.key);quiet.set(now.fc,performance.now()+15000);base&&base.presence({no:[now.fc,now.id]});show(null)};
  E('invy').onclick=async()=>{const v=now;if(!v||on)return;done.add(v.key);show(null);if(!E('res').hidden)E('home').click();for(const id of POPS)E(id).hidden=true;for(let i=0;i<30&&joining;i++)await new Promise(r=>setTimeout(r,100));if(lobby)cancel();await queue(v.c);E('lob').scrollIntoView&&setTimeout(()=>E('lob').scrollIntoView({block:'end'}),350)};
  function tick(){if(!base){show(null);return}if(!has()||on)sent={};

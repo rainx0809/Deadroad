@@ -10,7 +10,7 @@ TEAM=(()=>{
  let pts=[],cs=[0,0];
  let bots,src,stat,down,order,tm,mine,hosting,sent,shown,fin,winAt,bd,looseT,leadT;
  const peerId=()=>{const p=room&&room.peers().find(p=>p.sameTab);return p&&p.peer};
- const human=t=>stat[t]||(stat[t]={k:0,d:0});
+ const human=t=>stat[t]||(stat[t]={k:0,d:0,c:0});
  /* called after walls and players were placed and before the scene is built */
  function start(info){S.on=!!info;bar.hidden=!S.on;dead.hidden=true;document.body.classList.toggle('team',S.on);S.cap=S.on&&!!info.cap;pbar.hidden=!S.cap;pts=[];cs=[0,0];if(!S.on)return;S.GOAL=S.cap?CAPGOAL:KILLS;bar.querySelector('span').textContent=S.GOAL+(S.cap?'점':'킬');if(S.cap)points();
   S.t=0;S.over=null;bots=[];src={};stat={};down=[];sent=0;shown='';fin=0;winAt=0;looseT=0;leadT=0;bd=[0,0];zone={x:M/2,y:M/2,r:AREA};items=[];
@@ -61,11 +61,11 @@ TEAM=(()=>{
   if(down.length){for(const e of down)if(S.t>=e.back){place(e);all.push(e);if(e===me){dead.hidden=true;lastHp=100;gun();sound('go')}}down=down.filter(e=>e.hp<=0)}
   if(me.hp<=0)dead.querySelector('b').textContent=Math.max(1,Math.ceil(me.back-S.t));
   if(!S.solo){const pt=me.safe>S.t?1:0;if(pt!==S.pt){S.pt=pt;room.presence({pt})}
-   if(hosting&&S.t-sent>.066){sent=S.t;room.presence({...(S.cap?{cp:pts.map(p=>[+p.v.toFixed(2),p.own]),cs:cs.map(Math.floor)}:{}),bd,bs:bots.map(b=>[b.bi,Math.round(b.x),Math.round(b.y),+b.a.toFixed(2),Math.round(b.z),b.c?1:0,Math.ceil(Math.max(0,b.hp)),b.safe>S.t?1:0,b.fe||0,b.kd||0])})}}
+   if(hosting&&S.t-sent>.066){sent=S.t;room.presence({...(S.cap?{cp:pts.map(p=>[+p.v.toFixed(2),p.own]),cs:cs.map(Math.floor),cc:Object.entries(stat).filter(a=>a[1].c).map(a=>[a[0],a[1].c])}:{}),bd,bs:bots.map(b=>[b.bi,Math.round(b.x),Math.round(b.y),+b.a.toFixed(2),Math.round(b.z),b.c?1:0,Math.ceil(Math.max(0,b.hp)),b.safe>S.t?1:0,b.fe||0,b.kd||0])})}}
   if(S.cap&&S.over===null)capTick(dt);hud();const w=score[0]>=S.GOAL?0:score[1]>=S.GOAL?1:null;if(w!==null){if(S.solo||hosting){if(!S.solo)room.presence({wt:w,mv:best(w)});finish(w)}else if((looseT+=dt)>3)finish(w)}}
- /* MVP: most kills in the winning team, fewer deaths on a tie. The device that runs the bots decides, so everybody sees the same one */
- const best=w=>(table().find(r=>r.team===w)||{}).tag;
- function mvp(){const L=table(),r=L.find(r=>r.tag===S.mv&&r.team===S.over)||L.find(r=>r.team===S.over);return r&&r.k>0?r:null}
+ /* MVP: most kills in the winning team, fewer deaths on a tie; in capture mode each point taken counts as two kills. The device that runs the bots decides, so everybody sees the same one */
+ const pts_=r=>r.k+(S.cap?r.c*2:0),best=w=>(table().find(r=>r.team===w)||{}).tag;
+ function mvp(){const L=table(),r=L.find(r=>r.tag===S.mv&&r.team===S.over)||L.find(r=>r.team===S.over);return r&&pts_(r)>0?r:null}
  function finish(w,mv){if(S.over!==null)return;S.over=w;if(S.cap)cs[w]=CAPGOAL;S.mv=typeof mv=='string'?mv:best(w);fin=.5;dead.hidden=true;hud()}
  let score=[0,0];
  function hud(){score=[0,0];for(const k in src)score[1-src[k].t]+=src[k].n;if(S.cap)score=cs.map(Math.floor);S.score=score;const s=score.join();if(s===shown)return;const [a,b]=bar.querySelectorAll('div');for(const[i,e]of[[0,a],[1,b]]){const n=e.querySelector('b'),v=String(Math.min(S.GOAL,score[i]));if(n.textContent!==v){n.textContent=v;n.classList.remove('hit');void n.offsetWidth;if(shown!==''&&!S.cap)n.classList.add('hit')}e.querySelector('i').style.setProperty('--v',Math.min(1,score[i]/S.GOAL))}
@@ -82,12 +82,12 @@ TEAM=(()=>{
   pts=[a,c,[M-a[0],M-a[1]]].map(([x,y,z],i)=>({x,y,z:z??ground(x,y),n:'ABC'[i],v:0,own:-1}))}
  const inside=(p,e)=>e.hp>0&&D(e.x-p.x,e.y-p.y)<CR&&Math.abs((e.z||0)-p.z)<95;
  function capGoal(e){let b=null,s=1e9;const want=(e.bi+Math.floor(S.t/28))%3;pts.forEach((p,i)=>{const foes=all.some(o=>o.team!==e.team&&inside(p,o)),mates=all.filter(o=>o!==e&&o.team===e.team&&inside(p,o)).length,d=D(p.x-e.x,p.y-e.y);let q=d+(i===want?0:420)+mates*170;if(p.own===e.team)q+=foes||Math.abs(p.v)<1?-120:520;if(q<s){s=q;b=p}});const a=Math.random()*6.283,r=Math.random()*70;return{x:b.x+Math.cos(a)*r,y:b.y+Math.sin(a)*r,z:b.z}}
- function own_(p,w){const was=p.own;p.own=w;if(w<0){if(was===me.team)toast(`${p.n} 거점을 빼앗기고 있어요!`,1-was);return}toast(`${NM[w]}이 ${p.n} 거점 점령!`,w);if(!uiSound(w===me.team?'up':'err'))sound('go');if(w===me.team&&inside(p,me))S.caps=(S.caps||0)+1}
+ function own_(p,w){const was=p.own;p.own=w;if(w<0){if(was===me.team)toast(`${p.n} 거점을 빼앗기고 있어요!`,1-was);return}toast(`${NM[w]}이 ${p.n} 거점 점령!`,w);if(!uiSound(w===me.team?'up':'err'))sound('go');if(hosting)for(const e of all)if(e.team===w&&inside(p,e))human(vtag(e)).c++}
  function capTick(dt){for(const p of pts){const n=[0,0];for(const e of all)if(inside(p,e)&&e.team!==undefined)n[e.team]++;p.fight=n[0]>0&&n[1]>0;p.me=inside(p,me);if(!hosting)continue;
    if(!p.fight){const t=n[0]?0:n[1]?1:-1,to=t<0?(p.own<0?0:p.own?1:-1):t?1:-1,k=t<0?.1:[.24,.34,.42][Math.min(3,n[t])-1],v0=p.v;p.v+=Math.max(-k*dt,Math.min(k*dt,to-p.v));if(p.own>=0&&p.v*(p.own?1:-1)<=0&&v0*(p.own?1:-1)>0)own_(p,-1);if(t>=0&&p.own!==t&&Math.abs(p.v-to)<.001)own_(p,t)}
    if(p.own>=0&&S.t>1)cs[p.own]+=dt}
   [...pbar.children].forEach((e,i)=>{const p=pts[i],s=[p.v.toFixed(2),p.own,p.me].join();if(p.s===s)return;p.s=s;e.style.setProperty('--c',CSS[p.v>0?1:0]);e.style.setProperty('--v',Math.round(Math.abs(p.v)*100));e.style.setProperty('--o',p.own<0?'#39414f':['#1d6fb0','#b03027'][p.own]);e.className=p.me?'in':''})}
- function capRead(q){if(Array.isArray(q.cs)&&q.cs.length===2&&q.cs.every(Number.isFinite))cs=[0,1].map(i=>Math.max(cs[i],Math.min(CAPGOAL,q.cs[i])));if(Array.isArray(q.cp)&&q.cp.length===3)q.cp.forEach((a,i)=>{if(!Array.isArray(a)||!Number.isFinite(a[0])||![-1,0,1].includes(a[1]))return;const p=pts[i];p.v=Math.max(-1,Math.min(1,a[0]));if(p.own!==a[1])own_(p,a[1])})}
+ function capRead(q){if(Array.isArray(q.cc))for(const a of q.cc.slice(0,24))if(Array.isArray(a)&&typeof a[0]=='string'&&Number.isFinite(a[1])){const h=human(a[0]);h.c=Math.max(h.c,Math.min(99,a[1]))}if(Array.isArray(q.cs)&&q.cs.length===2&&q.cs.every(Number.isFinite))cs=[0,1].map(i=>Math.max(cs[i],Math.min(CAPGOAL,q.cs[i])));if(Array.isArray(q.cp)&&q.cp.length===3)q.cp.forEach((a,i)=>{if(!Array.isArray(a)||!Number.isFinite(a[0])||![-1,0,1].includes(a[1]))return;const p=pts[i];p.v=Math.max(-1,Math.min(1,a[0]));if(p.own!==a[1])own_(p,a[1])})}
  const PC=[0x43b0ff,0xff5a4c,0xe8ecf4],LT={};
  function letter(n){if(LT[n])return LT[n];const q=document.createElement('canvas');q.width=q.height=128;const x=q.getContext('2d');x.beginPath();x.arc(64,64,54,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=9;x.strokeStyle='#0b0e14';x.stroke();x.fillStyle='#0b0e14';x.font='900 74px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(n,64,69);return LT[n]=new T.CanvasTexture(q)}
  function capBuild(){for(const p of pts){const ring=new T.MeshBasicMaterial({color:PC[2]}),fl=new T.MeshBasicMaterial({color:PC[2],transparent:true,opacity:.16,depthWrite:false}),bm=new T.MeshBasicMaterial({color:PC[2],transparent:true,opacity:.13,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}),sp=new T.SpriteMaterial({map:letter(p.n),depthTest:false,transparent:true,fog:false});
@@ -106,7 +106,7 @@ TEAM=(()=>{
    for(const s of[-1,1]){const px=x+(t?95:-95),pz=y+s*105;add(scene,'tube',0xd7dde8,2.4,96,2.4,px,48,pz);const g=new T.PlaneGeometry(40,24,10,1),P=g.attributes.position;for(let i=0;i<P.count;i++)P.setZ(i,Math.sin((P.getX(i)+20)*.2)*2.4);const q=new T.Mesh(g,new T.MeshLambertMaterial({color:HEX[t],side:T.DoubleSide}));q.position.set(px+(t?-21:21),82,pz);scene.add(q)}})}
  function map(g,k){if(!S.on)return;BASE.forEach(([x,y],t)=>{g.fillStyle=CSS[t]+'66';g.beginPath();g.arc(x*k,y*k,15,0,7);g.fill()});for(const p of pts){g.fillStyle=p.own<0?'#e8ecf4':CSS[p.own];g.strokeStyle='#0b0e14';g.lineWidth=3;g.beginPath();g.arc(p.x*k,p.y*k,11,0,7);g.fill();g.stroke();g.fillStyle='#0b0e14';g.font='900 15px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(p.n,p.x*k,p.y*k+1)}for(const o of all){if(o===me||o.hp<=0)continue;if(o.team!==me.team&&!(S.t-(o.ft??-9)<1.4))continue;g.fillStyle=CSS[o.team];g.beginPath();g.arc(o.x*k,o.y*k,5,0,7);g.fill()}}
  /* final table, best first inside each team */
- function table(){const L=[{tag:myTag,e:me,me:true},...bots.filter(b=>!b.res).map(e=>({tag:e.tag,e})),...[...others.values()].map(e=>({tag:e.tag,e}))];return L.map(({tag,e,me:m})=>({tag,name:m?who(me):e.name,team:e.team||0,me:!!m,k:(stat[tag]||{k:0}).k,d:(stat[tag]||{d:0}).d,e})).sort((a,b)=>b.k-a.k||a.d-b.d)}
+ function table(){const L=[{tag:myTag,e:me,me:true},...bots.filter(b=>!b.res).map(e=>({tag:e.tag,e})),...[...others.values()].map(e=>({tag:e.tag,e}))];return L.map(({tag,e,me:m})=>({tag,name:m?who(me):e.name,team:e.team||0,me:!!m,k:(stat[tag]||{k:0}).k,d:(stat[tag]||{d:0}).d,c:(stat[tag]||{c:0}).c,e})).sort((a,b)=>pts_(b)-pts_(a)||a.d-b.d)}
  /* room: balanced teams; a player may ask for a side */
  function assign(q){const o={},n=[0,0],put=(p,t)=>{o[p.peer]=t;n[t]++};for(const p of q){const w=p.presence.tw;if((w===0||w===1)&&n[w]<SIZE)put(p,w)}for(const p of q)if(o[p.peer]===undefined)put(p,n[0]<=n[1]?0:1);return o}
  return Object.assign(S,{draw:draw_,start,mvp,skip,fair,goal,los,shot,died,peer,note,tick,scale,color,dress,build,map,table,assign,finish,dbg:{get bots(){return bots},get hosting(){return hosting},get src(){return src},get stat(){return stat},get pts(){return pts},get cs(){return cs},BASE}})})();
