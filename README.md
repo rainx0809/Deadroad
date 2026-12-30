@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-6.4.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-6.5.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -203,12 +203,15 @@
 
 </details>
 
-## 전장 6곳
+## 전장 7곳
+
+<img src="docs/park.webp" alt="놀이공원 맵의 실제 게임 화면: 노점 거리와 대관람차, 회전목마 광장" width="100%">
 
 <img src="docs/maps.webp" alt="끊긴 고속도로, 공사장, 설원 항구, 사막 유적, 네온 야시장, 기차역의 실제 게임 화면" width="100%">
 
 | 전장 | 지형 | 핵심 장소 |
 |:--|:--|:--|
+| **놀이공원** | 회전목마 광장과 물 빠진 수로 | **짚라인**(점프로 타고 내리기), 지붕으로 튀어 오르는 **점프대**, 총과 수류탄에 **부서지는 벽**, 미끄럼틀 탑, 서커스 천막, 거울 미로 |
 | **끊긴 고속도로** | 맵을 가로지르는 도로와 꺼진 구멍 | 걸어 다닐 수 있는 고가도로, 옥상까지 오르는 주차 타워, 버스 주차장, 주유소 |
 | **공사장** | 깊은 구덩이와 흙더미 | 구덩이 위 다리, 옥상까지 오르는 골조 건물, 컨테이너 미로 |
 | **설원 항구** | 얼어붙은 강과 눈 언덕 | 얼음에 갇힌 배, 통나무집, 감시탑. 얼음 위에서는 미끄러집니다 |
@@ -334,7 +337,7 @@ python3 -m http.server 8000 --directory Deadroad
 ```text
 index.html      화면, 맵, 전투, 멀티플레이, 상점
 fun.js          혼자 하기 규칙: 능력, 봇 병과, 보스, 보급품, 이벤트
-world.js        맵 6개의 지형과 구조물, 봇 길 찾기
+world.js        맵 7개의 지형과 구조물, 봇 길 찾기
 gfx.js          총 모델, 빛 번짐과 색 보정, 햇살
 hats.js         모자 15종의 모델
 season2.js      로얄패스 시즌 2 보상
@@ -356,6 +359,7 @@ cine.js         경기 연출: 쓰러짐, 마지막 처치, 자막, 부활
 killcam.js      킬캠: 쓰러지기 직전을 상대 시점으로 다시 보기
 ping.js         핑: 적, 장소, 위험을 우리 팀에 알리기
 train.js        기차역의 급행열차
+park.js         짚라인, 점프대, 부서지는 벽, 대관람차와 롤러코스터
 radar.js        미니맵과 큰 지도
 range.js        훈련장: 사격장 건물, 과녁과 채점, 30초 도전
 menu.js         메뉴 연출: 등장, 맵 전환, 캐릭터 반응, 창 전환, 구매·코인 효과, 출격 셔터, 감상 모드

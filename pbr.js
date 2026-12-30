@@ -6,7 +6,7 @@ PBR=(()=>{
  if(!T||!ren.capabilities.isWebGL2||!T.DataTexture2DArray)return null;
  const S=512,LAY=11,U={tx:{value:null},env:{value:null},sun:{value:new T.Vector3(0,1,0)},sunC:{value:new T.Color()},mist:{value:new T.Vector4()},mistC:{value:new T.Color()},rf:{value:null},rfOn:{value:0},rfH:{value:0},rfS:{value:new T.Vector2(1,1)},map:{value:0},t:{value:0},base:{value:7}};
  // which surface a structure is made of, by its look in world.js. 0 concrete 1 wood 2 metal 3 ashlar 4 brick 5 rock 6 smooth 10 fibres
- const KIND={rod:0,shell:0,pylon:2,dais:2,brick:4,steel:2,con:2,tin:2,tinroof:2,silo:2,hull:2,hullrail:2,cabin:2,ac:2,van:2,vend:2,truss:2,trusstop:2,rail:2,nrail:2,log:1,logs:1,post:1,wstep:1,mast:1,crate:1,stall:1,snowroof:1,palm:10,pine:10,cact:10,rock:5,mesa:5,sand:3,sandroof:3,colu:3,sphinx:3,sphead:3,obel:3,fire:3,awn:6,jar:6,stn:4,car:6,carend:6,carroof:6,chassis:2,loco:2,bridge:2,prail:2,ppost:2,canopy:6,gate:2,shelter:2,relay:2,seat:10,bench:1,desk:1,sleepers:1,gallery:1,kiosk:6,planter:0,clock:4,hallroof:1,log2:6,hcol:6,coal:5,auto:2,canopy5:2,pump:2};
+ const KIND={rod:0,shell:0,pylon:2,dais:2,brick:4,steel:2,con:2,tin:2,tinroof:2,silo:2,hull:2,hullrail:2,cabin:2,ac:2,van:2,vend:2,truss:2,trusstop:2,rail:2,nrail:2,log:1,logs:1,post:1,wstep:1,mast:1,crate:1,stall:1,snowroof:1,palm:10,pine:10,cact:10,rock:5,mesa:5,sand:3,sandroof:3,colu:3,sphinx:3,sphead:3,obel:3,fire:3,awn:6,jar:6,stn:4,car:6,carend:6,carroof:6,chassis:2,loco:2,bridge:2,prail:2,ppost:2,canopy:6,gate:2,shelter:2,relay:2,seat:10,bench:1,desk:1,sleepers:1,gallery:1,kiosk:6,planter:0,clock:4,hallroof:1,log2:6,hcol:6,coal:5,auto:2,canopy5:2,pump:2,caro:6,carotop:2,drum:6,horse:10,csup:2,pcol:2,pdeck:1,keep:6,prail2:2,slide:2,slidew:2,tent:6,tentroof:6,ringb:6,drumb:2,fun:6,funroof:6,mirror:10,bfloor:2,broof:2,bumpr:2,bcar:10,booth:1,pawn:6,plant:6,cart:2,pbench:1,dropb:2,drop:2,cup:10,pot:10,ticket:6};
  let ok=false,ready=null;
  // sun strength, sky light strength, mist (density, height, top), mist colour, rays, reflection height
  const LOOKS=[
@@ -16,6 +16,7 @@ PBR=(()=>{
   {sun:.75,env:.85,hemi:.75,mist:[.0017,-42,60],mc:0x7a3f9a,ray:.0,rh:0,exp:1.15,sat:1.05},
   {sun:1.02,env:.46,hemi:.44,mist:[.0008,-30,70],mc:0xd6dcd2,ray:.42,rh:0,exp:1.02,sat:1.1},
   {sun:1.05,env:.72,hemi:.62,mist:[.0010,-30,70],mc:0xb0607a,ray:.45,rh:0,exp:1.12,sat:1.06},
+  {sun:.95,env:.72,hemi:.66,mist:[.0010,-50,70],mc:0x8a7aa8,ray:.35,rh:0,exp:1.12,sat:1.1},
   {sun:1.15,env:.95,hemi:.95,mist:[.0007,-60,50],mc:0x5a2a1c,ray:0,rh:0,exp:1.2,sat:1.02},
   {sun:1.1,env:.8,hemi:.72,mist:[.0004,-140,50],mc:0x9a90c8,ray:.4,rh:0,exp:1.1,sat:1.1},
   {sun:1.05,env:.5,hemi:.5,mist:[.0004,-40,60],mc:0xdfe6ea,ray:0,rh:-120,exp:1.04,sat:1.1}];
@@ -81,7 +82,7 @@ PBR=(()=>{
     vec2 nm=(s1.xy*2.-1.)*.95+(s2.xy*2.-1.).yx*.55*nr+(s3.xy*2.-1.)*.7;nm=mix(nm,(rk.xy*2.-1.)*1.2,sl);
     vec3 cc=texture2D(map,vUv).rgb;if(uMap>.5&&uMap<2.5)cc*=.84;cc*=mix(s1.z*2.*mix(1.,s2.z*2.,.5*nr)*(.7+.3*s3.z*2.),rk.z*2.,sl)*(.84+.34*mac);
     gR=clamp(mix(s1.w,rk.w,sl),.1,1.);wet_=0.;ice_=0.;float flat_=smoothstep(.985,.998,N0.y);
-    if(uMap<.5){float p=nn(uv_*.0085+7.)*.7+nn(uv_*.031)*.3;wet_=smoothstep(.60,.655,p+(.5-s1.z)*.10)*flat_*smoothstep(6.,1.,abs(vP.y-uRfH));float damp=smoothstep(.50,.62,p)*flat_;cc*=1.-damp*.38;gR=mix(gR,.42,damp*.7);}
+    if(uMap<.5){float p=nn(uv_*.0085+7.)*.7+nn(uv_*.031)*.3-.085*step(.3,uMap);wet_=smoothstep(.60,.655,p+(.5-s1.z)*.10)*flat_*smoothstep(6.,1.,abs(vP.y-uRfH));float damp=smoothstep(.50,.62,p)*flat_;cc*=1.-damp*.38;gR=mix(gR,.42,damp*.7);}
     else if(uMap<1.5){ice_=smoothstep(-43.,-46.5,vP.y);float spk=step(.985,hh(floor(uv_*1.6)))*nr*(1.-ice_);cc+=spk*.35*step(.4,hh(floor(uv_*1.6)+floor(normalize(vP-cameraPosition).xz*40.)));
      vec2 iw=uv_+vec2(nn(uv_*.03),nn(uv_*.03+9.))*30.;float c1=abs(nn(iw*.021)-.5),c2=abs(nn(iw*.06+4.)-.5);float ck=max(1.-smoothstep(0.,.012,c1),(1.-smoothstep(0.,.02,c2))*.5);float fr=smoothstep(.45,.75,nn(uv_*.018+2.));
      cc=mix(cc,mix(mix(vec3(.16,.42,.58),vec3(.45,.72,.86),nn(uv_*.01)),vec3(.86,.94,1.),max(ck*.8,fr*.6)),ice_*.8);gR=mix(gR,mix(.07,.5,max(fr,ck*.6)),ice_);nm=mix(nm,(s3.xy*2.-1.)*.25,ice_);wet_=ice_*(1.-max(fr*.75,ck*.6))*.85;}
@@ -123,7 +124,7 @@ PBR=(()=>{
   if(idx()==3)[0xff3ea5,0x2ff3e0,0xffa040,0x8a6bff,0xff3ea5,0x2ff3e0].forEach((c,i)=>{const b=new T.Mesh(new T.BoxGeometry(6,5,1),new T.MeshBasicMaterial({color:new T.Color(c)}));const a=i*1.047;b.position.set(Math.cos(a)*22,3+i%3*2,Math.sin(a)*22);b.lookAt(0,2,0);s.add(b);ex.push(b)});
   if(!pm)pm=new T.PMREMGenerator(ren);const old=envRT;envRT=pm.fromScene(s,.03,.1,100);if(old)old.dispose();U.env.value=envRT.texture;s.remove(e);e.scale.setScalar(1);e.position.copy(pos);p.add(e);fl.geometry.dispose();fl.material.dispose();for(const b of ex){b.geometry.dispose();b.material.dispose()}}
  // before the walls are placed: light set-up of this map
- function begin(dir){if(!ok)return false;const l=look(),A=air(),i=idx();U.map.value=i==4||i==5?0:i==6?3:i>=7?-1:i;U.sun.value.copy(dir);U.sunC.value.set(A.sun);U.mist.value.set(...l.mist,0);U.mistC.value.set(l.mc);U.rfH.value=l.rh;U.base.value=[7,6,8,9,7,7,9,9,7][i];return true}
+ function begin(dir){if(!ok)return false;const l=look(),A=air(),i=idx();U.map.value=i==6?.4:i>=4&&i<=6?0:i==7?3:i>=8?-1:i;U.sun.value.copy(dir);U.sunC.value.set(A.sun);U.mist.value.set(...l.mist,0);U.mistC.value.set(l.mc);U.rfH.value=l.rh;U.base.value=[7,6,8,9,7,7,7,9,9,7][i];return true}
  function light(hemi,sun){if(!ok)return;const l=look();env();LH=[hemi,sun];
   // characters keep their old light; the world gets the balance of the new materials through its own strengths
   const w=wall();w.envMap=U.env.value;w.envMapIntensity=l.env}
@@ -137,17 +138,17 @@ PBR=(()=>{
    #endif`)};return m}
  function deco(){if(!ok||TH===ARENA)return;const r=seeded(501+idx()),i=idx(),k=COARSE?.45:1,lam=()=>new T.MeshLambertMaterial({color:0xffffff});
   // soil, snow or sand heaped against the foot of the walls, so nothing meets the ground in a hard line
-  const heap=[],peb=[],tuft=[],hc=[[0x7a5c42,0x8a6a4c],[0xeef4fb,0xdfe9f4],[0xd9b36c,0xcfa560],[0x24232f,0x2b2938],[0x79736a,0x868078],[0x6b6052,0x7d705e]][i],pc=[[0x8f8578,0x6f6358,0xa39a8c],[0x8794a3,0xa9b6c4,0x77848f],[0xc49e68,0xa8824e,0xd8b67e],[0x4a4860,0x3a384c,0x5c5a74],[0x8f8a80,0x6f6a62,0xa39d92],[0x6a6864,0x55544f,0x8a867e]][i];
-  for(const w of walls){if(w.lo!==undefined&&w.lo>ground(w.x+w.w/2,w.y+w.h/2)+6||w.m=='rail'||w.m=='deck'||w.m=='step'||w.m=='wstep'||w.m=='pstep'||w.m=='chassis'||w.m=='prail')continue;const pr=2*(w.w+w.h),n=Math.min(26,pr/(i>=3?46:20)*k|0);if(w.w<16&&w.h<16)continue;
+  const heap=[],peb=[],tuft=[],hc=[[0x7a5c42,0x8a6a4c],[0xeef4fb,0xdfe9f4],[0xd9b36c,0xcfa560],[0x24232f,0x2b2938],[0x79736a,0x868078],[0x6b6052,0x7d705e],[0x857a6c,0x92877a]][i],pc=[[0x8f8578,0x6f6358,0xa39a8c],[0x8794a3,0xa9b6c4,0x77848f],[0xc49e68,0xa8824e,0xd8b67e],[0x4a4860,0x3a384c,0x5c5a74],[0x8f8a80,0x6f6a62,0xa39d92],[0x6a6864,0x55544f,0x8a867e],[0x9c9181,0x7d7468,0xb0a595]][i];
+  for(const w of walls){if(w.lo!==undefined&&w.lo>ground(w.x+w.w/2,w.y+w.h/2)+6||w.m=='rail'||w.m=='deck'||w.m=='step'||w.m=='wstep'||w.m=='pstep'||w.m=='chassis'||w.m=='prail'||w.m=='panel'||w.m=='slide'||w.m=='bfloor'||w.m=='caro')continue;const pr=2*(w.w+w.h),n=Math.min(26,pr/(i>=3?46:20)*k|0);if(w.w<16&&w.h<16)continue;
    for(let j=0;j<n;j++){let d=r()*pr,x,y,ry;const s=r()<.5?-1:1;if(d<2*w.w){x=w.x+d/2;y=s<0?w.y:w.y+w.h;ry=0}else{y=w.y+(d-2*w.w)/2;x=s<0?w.x:w.x+w.w;ry=Math.PI/2}const g=ground(x,y);if(Math.abs(g-ground(x+8,y+8))>7||w.top<g+8)continue;
     if(i!=3||r()<.35)heap.push([x,g-1.2,y,9+r()*17,2.2+r()*(i==1?5:3.4),5+r()*6,0,ry+(r()-.5)*.3,0,hc[r()*2|0]]);
     if(r()<.75)for(let q=0;q<2;q++){const a=r()*6.283,e=8+r()*14,X=x+Math.cos(a)*e,Y=y+Math.sin(a)*e;if(!blocked(X,Y,3)){const z=.8+r()*r()*3.2;peb.push([X,ground(X,Y)+z*.2,Y,z*1.2,z*.75,z,r()*3,r()*6,r()*3,pc[r()*3|0]])}}
-    if(i!=3&&r()<(i==0?.5:.25)){const X=x+(r()-.5)*14,Y=y+(r()-.5)*14;if(!blocked(X,Y,2))tuft.push([X,ground(X,Y)-.3,Y,5+r()*5,5+r()*7,5+r()*5,0,r()*6,0,[0x7d8a42,0xa9b89a,0xb59a4a,0,0x7d8a4a,0x8a8048][i]])}}}
+    if(i!=3&&r()<(i==0?.5:.25)){const X=x+(r()-.5)*14,Y=y+(r()-.5)*14;if(!blocked(X,Y,2))tuft.push([X,ground(X,Y)-.3,Y,5+r()*5,5+r()*7,5+r()*5,0,r()*6,0,[0x7d8a42,0xa9b89a,0xb59a4a,0,0x7d8a4a,0x8a8048,0x6f8f52][i]])}}}
   inst(geo.dome_,new T.MeshLambertMaterial({color:0xffffff}),heap);inst(new T.DodecahedronGeometry(1,0),lam(),peb);
   // meadows of bent blades, moving in the wind
   const v=[],nb=9;for(let b=0;b<nb;b++){const a=b*2.4,l=.75+((b*37)%10)/22,x=Math.cos(a),z=Math.sin(a),px=-z*.055,pz=x*.055,b0=[x*.10,0,z*.10],b1=[x*.2,l*.55,z*.2],b2=[x*.46,l,z*.46];v.push(b0[0]-px,0,b0[2]-pz,b0[0]+px,0,b0[2]+pz,b1[0]+px*.8,b1[1],b1[2]+pz*.8, b0[0]-px,0,b0[2]-pz,b1[0]+px*.8,b1[1],b1[2]+pz*.8,b1[0]-px*.8,b1[1],b1[2]-pz*.8, b1[0]-px*.8,b1[1],b1[2]-pz*.8,b1[0]+px*.8,b1[1],b1[2]+pz*.8,...b2)}
   for(let q=0,e=v.length;q<e;q+=9)v.push(v[q],v[q+1],v[q+2],v[q+6],v[q+7],v[q+8],v[q+3],v[q+4],v[q+5]);const gg=new T.BufferGeometry(),nv=[],cv=[];for(let q=0;q<v.length;q+=3){nv.push(0,1,0);const c=.45+.75*v[q+1];cv.push(c,c,c)}gg.setAttribute('position',new T.Float32BufferAttribute(v,3));gg.setAttribute('normal',new T.Float32BufferAttribute(nv,3));gg.setAttribute('color',new T.Float32BufferAttribute(cv,3));
-  if(i!=3){const fields=i==0||i==5?26:i==4?14:i==1?16:20;for(let f=0;f<fields;f++){const cx=80+r()*(M-160),cy=80+r()*(M-160),rad=40+r()*90,wet=i==2&&(D(cx-640,cy-1840)<260||D(cx-1760,cy-560)<260);const n=(i==1?34:60)*k*(wet?1.6:1)|0;for(let j=0;j<n;j++){const a=r()*6.283,q=Math.sqrt(r())*rad,x=cx+Math.cos(a)*q,y=cy+Math.sin(a)*q;if(x<10||y<10||x>M-10||y>M-10||blocked(x,y,4))continue;const g=ground(x,y);if(i==1&&g<-30||i==2&&g<-40)continue;const s=5+r()*8*(1-q/rad*.5);tuft.push([x,g-.4,y,s,s*(.8+r()*.7),s,0,r()*6,0,i==0||i>=4?[0x7d8a42,0x98934a,0x66763a][r()*3|0]:i==1?[0xb9c4a8,0xcfd6c8,0x9fae98][r()*3|0]:wet?[0x5f9a3a,0x7aa848,0x4f8a34][r()*3|0]:[0xc4a552,0xa98f45,0xd0b466][r()*3|0]])}}
+  if(i!=3){const fields=i==0||i==5?26:i==4?14:i==1?16:i==6?9:20;for(let f=0;f<fields;f++){const cx=80+r()*(M-160),cy=80+r()*(M-160),rad=40+r()*90,wet=i==2&&(D(cx-640,cy-1840)<260||D(cx-1760,cy-560)<260);const n=(i==1?34:60)*k*(wet?1.6:1)|0;for(let j=0;j<n;j++){const a=r()*6.283,q=Math.sqrt(r())*rad,x=cx+Math.cos(a)*q,y=cy+Math.sin(a)*q;if(x<10||y<10||x>M-10||y>M-10||blocked(x,y,4))continue;const g=ground(x,y);if(i==1&&g<-30||i==2&&g<-40)continue;const s=5+r()*8*(1-q/rad*.5);tuft.push([x,g-.4,y,s,s*(.8+r()*.7),s,0,r()*6,0,i==0||i>=4?[0x7d8a42,0x98934a,0x66763a][r()*3|0]:i==1?[0xb9c4a8,0xcfd6c8,0x9fae98][r()*3|0]:wet?[0x5f9a3a,0x7aa848,0x4f8a34][r()*3|0]:[0xc4a552,0xa98f45,0xd0b466][r()*3|0]])}}
    if(i==2)for(const[cx,cy]of[[640,1840],[1760,560]])for(let j=0;j<420*k;j++){const a=r()*6.283,q=96+Math.pow(r(),1.6)*130,x=cx+Math.cos(a)*q,y=cy+Math.sin(a)*q;if(blocked(x,y,4))continue;const s=6+r()*9;tuft.push([x,ground(x,y)-.5,y,s,s*(1+r()*.6),s,0,r()*6,0,[0x5f9a3a,0x7aa848,0x4f8a34,0x8fb04a][r()*4|0]])}
    if(!swM){swM=sway(lam(),.12);swM.vertexColors=true}const gm=swM;inst(gg,gm,tuft)}
   if(i==0||i>=3){// loose sheets, planks and tins

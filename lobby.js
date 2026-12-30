@@ -6,7 +6,7 @@ LOBBY=(()=>{
  if(!T)return null;
  const D0=163.5,TH17=Math.tan(17*Math.PI/180),IH=TH17*1.3,IW=IH*16/9,EY=33,small=COARSE||Math.max(screen.width,screen.height)*(devicePixelRatio||1)<1500;
  // light on the character, picked to match each picture: sky, bounce, key colour and strength, rim colour and side
- const L=[[0xffd9d2,0x8a6468,.68,0xffe2c4,.5,0xffa050,-1],[0xd4e4ff,0x5a78a8,.7,0xffe8d8,.42,0x7fe0ff,1],[0xfff0da,0xb88a58,.72,0xfff0d0,.52,0xffc070,1],[0xc8b8ff,0x7a3a70,.66,0xffd8f0,.42,0xff4fb0,-1],[0xffe6d0,0x7a6a60,.68,0xffe6c4,.5,0xffc060,1],[0xffd8c8,0x6a5a90,.68,0xffe0c4,.5,0xffa84a,-1]];
+ const L=[[0xffd9d2,0x8a6468,.68,0xffe2c4,.5,0xffa050,-1],[0xd4e4ff,0x5a78a8,.7,0xffe8d8,.42,0x7fe0ff,1],[0xfff0da,0xb88a58,.72,0xfff0d0,.52,0xffc070,1],[0xc8b8ff,0x7a3a70,.66,0xffd8f0,.42,0xff4fb0,-1],[0xffe6d0,0x7a6a60,.68,0xffe6c4,.5,0xffc060,1],[0xffd8c8,0x6a5a90,.68,0xffe0c4,.5,0xffa84a,-1],[0xd4dcff,0x8a6a6a,.7,0xffe2c0,.5,0xffc070,1]];
  const pic=[],bad=new Set(),V_='varying vec2 q;void main(){q=position.xy;gl_Position=vec4(position.xy,1.,1.);}';
  function load(i){if(pic[i])return pic[i];const p=pic[i]={ok:0},l=new T.TextureLoader(),get=(u,k)=>l.load(u,t=>{t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;p[k]=t;if(p.a&&p.z)p.ok=1},undefined,()=>{bad.add(i)});get(`bg/${i}${small?'s':''}.webp?v=1`,'a');get(`bg/${i}z.webp?v=1`,'z');return p}
  const sc=new T.Scene(),flat=new T.DataTexture(new Uint8Array([14,17,24]),1,1,T.RGBFormat);flat.needsUpdate=true;
@@ -24,6 +24,8 @@ LOBBY=(()=>{
    else if(id<4.5){float s_=n(vec2(u.x*7.-t*.12,u.y*6.-t*.5))*n(vec2(u.x*15.+t*.2,u.y*13.-t*.9));o+=vec3(1.,.86,.72)*s_*(.10+e*.22)*smoothstep(.52,.95,u.x+.12*u.y)*smoothstep(.1,.4,u.y);
     if(ev>0.){float x=en>.5?ev*1.7-.35:1.35-ev*1.7;float b=exp(-pow((u.x-x-(u.y-.5)*.25)*7.,2.));b*=.55+.45*step(.35,fract((u.x-x)*16.));o+=vec3(1.,.82,.5)*b*l*.95;}}
    // the headlights of somebody who never arrives
+   // fireworks behind the big wheel
+   else if(id>5.5){if(ev>0.)for(int k=0;k<3;k++){float j=float(k),a=clamp(ev*2.2-j*.45,0.,1.);if(a<=0.||a>=1.)continue;vec2 p=vec2(.16+.3*j+.12*h(vec2(j,en)),.84+.07*h(vec2(en,j)));vec3 cl=k==0?vec3(1.,.45,.6):k==1?vec3(1.,.8,.35):vec3(.4,.95,.9);float r=pow(a,.45)*.13;vec2 v=(u-p)*vec2(1.78,1.)+vec2(0.,a*a*.05);float g=atan(v.y,v.x),q_=length(v);float s_=smoothstep(.72,1.,cos(g*18.+j));o+=cl*(s_*(smoothstep(r,r*.75,q_)*smoothstep(r*.35,r,q_))*1.5+exp(-q_*22.)*.22)*(1.-a)*step(.9,d);}}
    else if(ev>0.){float a=ev*ev;vec2 c_=vec2(.5+.012*sin(ev*9.),.505-a*.02);for(int i=0;i<2;i++){float g_=distance(u*vec2(1.78,1.),(c_+vec2((float(i)-.5)*(.004+a*.02),0.))*vec2(1.78,1.));o+=vec3(1.,.9,.7)*e*(exp(-g_*(420.-a*300.))*2.+exp(-g_*26.)*.16*a)*step(.9,d);}}
    return o;}
   vec3 one(sampler2D c,sampler2D z,vec2 u,float id){float d=texture2D(z,u).r;d=texture2D(z,u-s*d).r;vec2 v=u-s*d;

@@ -27,7 +27,7 @@ MENU=(()=>{
  const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},E=i=>document.getElementById(i),fx=mk('div');fx.id='mfx';fx.setAttribute('aria-hidden','true');
  fx.innerHTML='<div id="mcap"><div><b></b><span></span></div></div><div id="msay"></div><div id="matt"><div><b></b><span></span></div><p>화면을 누르면 돌아갑니다</p></div><div id="mswp"><i></i><i></i><b></b></div><div id="mgot"></div><div id="mshut"><i class="u"></i><i class="d"></i><div><b></b><span></span></div></div>';document.body.append(fx);
  const re=(e,c='go')=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)},snd=(n,o)=>{if(SND&&SND.ok&&!mute)SND.play(n,o)};
- const LINE=['노을이 지면 작업이 시작된다','얼음 위에선 멈출 수 없다','모래 아래 잠든 전장','불이 꺼지지 않는 거리','다음 열차는 당신을 기다리지 않는다','돌아가는 길은 폐쇄됐다'];
+ const LINE=['노을이 지면 작업이 시작된다','얼음 위에선 멈출 수 없다','모래 아래 잠든 전장','불이 꺼지지 않는 거리','다음 열차는 당신을 기다리지 않는다','돌아가는 길은 폐쇄됐다','마지막 손님은 돌아가지 못했다'];
  const rnd=a=>a[Math.random()*a.length|0],ez=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3),free=()=>!on&&E('menu').style.display!='none'&&!POPS.some(i=>E(i)&&!E(i).hidden);
  /* ---------- camera ---------- */
  let z=1,zt=null,lastF=0,first=true,armed=true;const zoom=(from,to,ms)=>{if(!CALM)zt={a:from,b:to,t:performance.now(),ms}};
