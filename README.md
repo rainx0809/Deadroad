@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-5.2.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-5.3.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -42,7 +42,7 @@
 <td width="50%"><img src="docs/capture.webp" alt="설원 항구의 A 거점을 파랑팀이 차지한 점령전"></td>
 </tr>
 <tr>
-<td><b>팀전</b><br>쓰러지면 3초 뒤 우리 진영에서 부활합니다. 같은 팀은 서로 다치지 않습니다.</td>
+<td><b>팀전</b><br>쓰러지면 3초 뒤 우리 진영에서 부활합니다. 같은 팀은 서로 다치지 않습니다. 팀전과 점령전은 ⚡ 능력을 켜고 할 수도 있습니다.</td>
 <td><b>점령전</b><br>A · B · C 거점의 원 안에 서면 우리 팀 것이 됩니다. 가진 거점마다 1초에 1점씩 오릅니다.</td>
 </tr>
 <tr>
