@@ -32,13 +32,13 @@ SND=(()=>{
  const feet=(e,v,run,land)=>{const s=under(e.x,e.y,e.z||0),own=e===me,k=land&&G['ld_'+s]?'ld_'+s:'st_'+s;play(k,{...own?{pan:(feet.f=-(feet.f||1))*.12}:{x:e.x,y:e.y,z:e.z||0,r:land?430:360},v:v*(s=='met'?.75:s=='sand'?1.5:1),rate:run?1.05:.94,var:.14});if(own&&run&&rnd_()<.35)play('cloth',{v:.12})};
  const shell=(d,k=1)=>{const s=under(me.x,me.y,me.z);play('sh_'+(s=='met'?'met':s=='con'?'con':'soft'),{v:.16*k,d,pan:.35,var:.16})};
  /* ---------- guns ---------- */
- const GUN={p:[.62,1,950],r:[.58,1,1150],s:[.85,1,1100],n:[.95,1,1900]};
+ const GUN={p:[.62,1,950],r:[.58,1,1150],m:[.4,1.32,1000],s:[.85,1,1100],n:[.95,1,1900]};
  function shot(w,x,y){const own=x===undefined,wet=[.3,.12,.34,.42][mp()];if(w=='b'){play('rocket',own?{v:.75,wet}:{x,y,v:.9,r:1000,wet});play('boomf',own?{v:.5,rate:1.7,len:.5}:{x,y,v:.5,r:1000,rate:1.7,len:.5});return}
-  const g=GUN[w];if(own){play(w,{v:g[0],wet:wet*(w=='r'?.5:1),var:.05});if(w=='s'||w=='n')play('boomf',{v:.32,rate:2.1,len:.4,lp:400});if(w=='p'||w=='r'){if(w=='p'||rnd_()<.45)shell(.42+rnd_()*.12)}return}
+  const g=GUN[w];const c=w=='m'?'p':w;if(own){play(c,{v:g[0],rate:g[1],wet:wet*(w=='r'||w=='m'?.5:1),var:.05});if(w=='s'||w=='n')play('boomf',{v:.32,rate:2.1,len:.4,lp:400});if(w=='p'||w=='r'||w=='m'){if(w=='p'||rnd_()<.4)shell(.42+rnd_()*.12)}return}
   const d=D(x-me.x,y-me.y);if(d>g[2])return;let wall=false;try{wall=d>60&&!seen({x,y,z:ground(x,y)+30},me)}catch(_){}
-  play(w,{x,y,v:g[0]*1.05,r:g[2],wall,wet:wet*(1+d/500)})}
+  play(c,{x,y,rate:g[1],v:g[0]*1.05,r:g[2],wall,wet:wet*(1+d/500)})}
  // [share of the reload, clip, loudness, rate]; the picture in index.html follows the same times
- const REL={p:[[.1,'p_out',.8],[.44,'p_in',1],[.76,'p_rack',1]],r:[[.08,'r_out',.9],[.42,'r_in',1],[.73,'r_rack',1]],n:[[.05,'n_back',.9],[.2,'n_out',.8],[.5,'n_in',1],[.8,'n_fwd',1]],s:[[.12,'s_load',1],[.29,'s_load',1],[.46,'s_load',1],[.73,'s_pump',1]],b:[[.1,'case',.6],[.5,'r_in',.9,.7],[.8,'n_fwd',.9,.75]]};
+ const REL={p:[[.1,'p_out',.8],[.44,'p_in',1],[.76,'p_rack',1]],r:[[.08,'r_out',.9],[.42,'r_in',1],[.73,'r_rack',1]],m:[[.08,'r_out',.8,1.15],[.42,'r_in',.9,1.15],[.73,'r_rack',.9,1.2]],n:[[.05,'n_back',.9],[.2,'n_out',.8],[.5,'n_in',1],[.8,'n_fwd',1]],s:[[.12,'s_load',1],[.29,'s_load',1],[.46,'s_load',1],[.73,'s_pump',1]],b:[[.1,'case',.6],[.5,'r_in',.9,.7],[.8,'n_fwd',.9,.75]]};
  const pr=new WeakMap();let dry=false,cyc=0,cw='',lastHurt=0,acc=0,hpWas=100;
  function reload(e){const own=e===me,T0=1.5*(own?FUN.rel():1),q=e.rl>0?1-Math.min(1,e.rl/T0):-1,p=pr.get(e)??-1;pr.set(e,q);if(own&&p<0&&q>=0){play('cloth',{v:.3});dry=false}if(q<0)return;const from=q<p?-1:p;for(const[t,k,v,r]of REL[e.w]||[])if(t>from&&t<=q)play(k,own?{v:v*.62,rate:(r||1)/Math.max(.8,Math.min(1.25,FUN.rel())),var:.04,pan:.08}:{x:e.x,y:e.y,z:e.z||0,r:300,v:v*.6,rate:r||1})}
  /* ---------- called every frame of a match ---------- */
@@ -69,7 +69,7 @@ SND=(()=>{
  const ui=(n,o)=>{if(!ok)return false;const u=UI[n];if(u)play(u[0],{v:u[1],var:.02,...o});return true};
  function impact(s,floor){if(!ok||s.o===me&&D(s.x-me.x,s.y-me.y)>500)return;const p={x:s.x,y:s.y,z:s.z,r:420};if(floor)play('st_'+soil(s.x,s.y,s.z),{...p,v:.5,rate:1.35,var:.3});else{let m='con';near_(s.x,s.y,6,w=>{if(w.top>s.z-4&&!(w.lo>s.z+4)){m=WOOD.test(w.m)?'wood':METAL.test(w.m)?'met':'con';return true}return false});if(m=='met')play('im_met',{...p,v:.42,rate:1.3,var:.4});else play('st_'+m,{...p,v:.6,rate:1.5,var:.3})}}
  const bounce=n=>play('nadehit',{x:n.x,y:n.y,z:n.z,r:420,v:.4,rate:n.type=='f'?1.35:1.1,var:.2,len:.35});
- const fired=()=>{if(me.w=='s'||me.w=='n'){cw=me.w;cyc=me.ammo>1?.24*Math.min(1,FUN.cd(me)):0}},empty=()=>{if(ok&&!dry&&me.rl>0&&me.ammo<=0){dry=true;play('dry',{v:.5})}},draw_=k=>{cyc=0;play(k=='p'?'p_pull':k=='r'?'r_bolt':k=='b'?'case':k=='s'?'s_load':'n_back',{v:.42});play('cloth',{v:.35})};
+ const fired=()=>{if(me.w=='s'||me.w=='n'){cw=me.w;cyc=me.ammo>1?.24*Math.min(1,FUN.cd(me)):0}},empty=()=>{if(ok&&!dry&&me.rl>0&&me.ammo<=0){dry=true;play('dry',{v:.5})}},draw_=k=>{cyc=0;play(k=='p'?'p_pull':k=='r'||k=='m'?'r_bolt':k=='b'?'case':k=='s'?'s_load':'n_back',{v:.42});play('cloth',{v:.35})};
  /* ---------- music and ambience: two seconds of the start are repeated behind the end, so the loop point is never heard ---------- */
  const LOOP={lobby1:116.3637,lobby2:34.9091,battle:59.0769,boss:24.765,a_city:47,a_site:57.0747,a_wind:46,a_night:42.0522},AMB=[['a_site',.8],['a_wind',.75],['a_wind',.5],['a_city',.7]];
  const files={},bufs={},cur={m:null,a:null};
@@ -81,7 +81,7 @@ SND=(()=>{
  function music(){if(!ac)return false;boot();if(!ok)return false;const hide=document.hidden||mute,vol=SET?SET.v.bgm/100:1;bgm.gain.setTargetAtTime(hide?0:vol,ac.currentTime,.15);amb.gain.setTargetAtTime(hide?0:1,ac.currentTime,.2);if(hide)return true;
   const quiet=performance.now()<jingle;let k=null,v=0;
   if(!on){const c=cur.m;if(c&&c.k==song&&ac.currentTime-c.t>LOOP[song]*(song=='lobby1'?1:3))song=song=='lobby1'?'lobby2':'lobby1';k=song;v=quiet?0:.62}
-  else if(count<=0&&me.hp>0&&!training){const n=all.filter(e=>e.hp>0).length,sc=TEAM.on&&TEAM.score?Math.max(...TEAM.score):0;if(all.some(e=>e.boss&&e.hp>0)||TEAM.on&&sc>=17)k='boss';else if(TEAM.on?sc>=12:n<=3)k='battle';v=k=='boss'?.36:.42}
+  else if(count<=0&&me.hp>0&&!training){const n=all.filter(e=>e.hp>0).length,sc=TEAM.on&&TEAM.score?Math.max(...TEAM.score):0;if(all.some(e=>e.boss&&e.hp>0)||TEAM.on&&sc>=TEAM.GOAL*.85)k='boss';else if(TEAM.on?sc>=TEAM.GOAL*.6:HORDE.on?n>1:n<=3)k='battle';v=k=='boss'?.36:.42}
   if(k&&vol>0)put('m',k,v,bgm,k==song?.5:.9);else put('m',null);
   if(on){const a=AMB[mp()];put('a',a[0],a[1]*.5,amb,.8)}else put('a',null);return true}
  return{get ok(){return ok},play,sound,beep,note,ui,impact,bounce,frame,fired,empty,draw:draw_,music,boot,REL,cur,B}})();

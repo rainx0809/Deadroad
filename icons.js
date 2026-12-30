@@ -24,6 +24,7 @@ GI=(()=>{
  const mono=(d,x='')=>`<path d="${d}" fill="currentColor" stroke="none" ${x}/>`,ml=(d,n=5)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${n}"/>`;
  const I={
   // buttons and labels
+  '🧟':c(24,25,17,'#8fcf66')+p('M8 20Q9 5 24 5t16 15l-6-4-4 4-6-5-5 5-5-4z','#3b4a30')+c(17,26,4.4,W)+c(31,26,4.4,W)+c(18,27,1.7,D,N)+c(30,27,1.7,D,N)+p('M15 35h18v4H15z',D)+p('M18 35h3v2.600h-3zM27 36.500h3V39h-3z',W,N),'🚩':l('M12 4v41',S,4)+p('M14 6q8-4 14 0t14 0v18q-8 4-14 0t-14 0z',R),
   '💬':p('M5 7h38v26H24l-11 10V33H5z',Y)+c(15,20,3,D,N)+c(24,20,3,D,N)+c(33,20,3,D,N),
   '😀':face(eyes()+p('M16 34q8 3 16 0-1 7-8 7t-8-7z',W)+cheek),
   '⚡':bolt(),'🎯':target,'🔫':gun,'🎁':p('M5 15h38v10H5z',R)+p('M8 25h32v19H8z','#d42f2a')+p('M20 15h8v29h-8z',Y)+p('M24 15Q10 15 12 8t12 7Q34 1 36 8t-12 7z',Y),
