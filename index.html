@@ -806,7 +806,7 @@ function preview(){
 const shT={};function shopThumb(c,id){if(!T)return'';if(c=='skin')return thumb(id);const sx=save.sex||'m',f=c=='fit'?id:save.fit||'basic',h=c=='hat'?id:save.hat,ok=RIG.ready(f,sx),key=[c,f,h,sx,save.hair,c=='acc'?id:save.acc,ok].join();if(shT[key]!==undefined)return shT[key];
  try{thumbChar.on||(thumbChar.on=1);if(!cr_){cr_=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});cr_.setSize(240,264,false)}const sc=new T.Scene(),cm=new T.PerspectiveCamera(30,240/264,1,200);if(c=='hat'){cm.position.set(0,5.4,14.5);cm.lookAt(0,5.1,0)}else if(c=='acc'){cm.position.set(0,1,19.500);cm.lookAt(0,-.6,0)}else{cm.position.set(0,2.4,21);cm.lookAt(0,1.9,0)}
   sc.add(new T.HemisphereLight(0xffffff,0x555570,1));const dl=new T.DirectionalLight(0xffffff,.45);dl.position.set(1,2,2);sc.add(dl);const g=charModel(f,h,undefined,sx,save.hair,c=='acc'?id:save.acc);g.rotation.y=c=='acc'&&pick_(ACCS,id)[5]?2.6:.32;sc.add(g);lit_(sc,cr_);cr_.render(sc,cm);freeBaked(g);return shT[key]=cr_.domElement.toDataURL()}catch(_){return shT[key]=''}}
-let BOARD=null,PROPS=null,CHAT=null,VOICE=null,SET=null,SND=null;const uiSound=(n,o)=>!!(SND&&SND.ui(n,o));
+let MPW=null,BOARD=null,PROPS=null,CHAT=null,VOICE=null,SET=null,SND=null;const uiSound=(n,o)=>!!(SND&&SND.ui(n,o));
 let save={coin:0,own:['base'],use:'base'};
 try{const v=JSON.parse(localStorage.getItem('deadroad'));if(v&&Number.isFinite(v.coin)&&Array.isArray(v.own))save=v}catch(_){}
 let cloud=null,ready=false,pending=[],writing=false,again=false,myName='',headshots=0;
@@ -1791,7 +1791,7 @@ shop();profile();applyAim();login();
 $('areset').onclick=resetPw;$('asee').onclick=()=>{const s=$('apw').type=='password';$('apw').type=s?'text':'password';$('asee').textContent=s?'비밀번호 숨기기':'비밀번호 보기'};$('aid').addEventListener('input',noReset);$('au').onclick=()=>{noReset();hidePw();$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='4.6.0';seasonTick();setInterval(seasonTick,15e3);
+const VERSION='4.7.0';seasonTick();setInterval(seasonTick,15e3);
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1842,4 +1842,4 @@ addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
 </script><script src="hats.js?v=3.13.0"></script><script src="skins.js?v=3.10.0"></script><script src="seol.js?v=4.0.0"></script><script src="char/rig.js?v=4.4.0"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=4.6.0"></script><script src="horde.js?v=4.5.0"></script><script src="team.js?v=4.6.0"></script><script src="deco.js?v=4.0.0"></script><script src="season2.js?v=4.3.0"></script><script src="history.js?v=4.4.0"></script><script src="gfx.js?v=4.4.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=4.5.0"></script><script src="sound.js?v=4.4.0"></script><script src="stage.js?v=4.0.0"></script><script src="icons.js?v=4.4.0"></script><script src="chat.js?v=4.1.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script>
-<script src="backup.js?v=4.5.0"></script><script src="lobby.js?v=4.0.0"></script><script src="intro.js?v=4.6.0"></script><script src="invite.js?v=4.5.0"></script><script src="board.js?v=3.1.0"></script></body></html>
+<script src="backup.js?v=4.5.0"></script><script src="lobby.js?v=4.0.0"></script><script src="intro.js?v=4.6.0"></script><script src="invite.js?v=4.5.0"></script><script src="board.js?v=3.1.0"></script><script src="mp.js?v=4.7.0"></script></body></html>
