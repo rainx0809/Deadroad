@@ -7,7 +7,7 @@ PARK=(()=>{
  const st=document.createElement('style');st.textContent=`#pkh{position:fixed;left:50%;top:62%;transform:translateX(-50%);padding:8px 18px;background:#0b0f14d9;color:#fff;font:700 clamp(13px,1.6vw,17px)/1.25 "IBM Plex Sans KR",system-ui,sans-serif;border-left:4px solid var(--y,#ffc21a);pointer-events:none;z-index:6;white-space:nowrap}#pkh[hidden],body:not(.play) #pkh,body.mintro #pkh,body.cine #pkh{display:none}#pkh b{color:var(--y,#ffc21a)}`;document.head.append(st);
  const hint=document.createElement('div');hint.id='pkh';hint.className='hud';hint.hidden=true;hint.setAttribute('role','status');document.body.append(hint);
  const say=(a,b)=>{const s=a+'|'+b;if(hint.dataset.s!==s){hint.dataset.s=s;const k=document.createElement('b');k.textContent=a;hint.replaceChildren(k,' '+b)}hint.hidden=false};
- const mirror=l=>l.flatMap(z=>z.length==7?[z.slice(0,6)]:z.length==6?[z,[M-z[0],M-z[1],z[2],M-z[3],M-z[4],z[5]]]:[z,[M-z[0],M-z[1],z[2]]]);
+ const mirror=l=>l.flatMap(z=>z.length==7?[z.slice(0,6)]:z.length==4?[z.slice(0,3)]:z.length==6?[z,[M-z[0],M-z[1],z[2],M-z[3],M-z[4],z[5]]]:[z,[M-z[0],M-z[1],z[2]]]);
  function start(){const x=WORLD&&HF&&!training?WORLD.extra:{zips:[],jumps:[]};zips=mirror(x.zips).map(z=>({a:z.slice(0,3),b:z.slice(3),n:Math.hypot(z[3]-z[0],z[4]-z[1],z[5]-z[2])}));jumps=mirror(x.jumps).map(([x,y,v])=>({x,y,v,z:ground(x,y),t:9}));
   panels=walls.filter(w=>w.m=='panel');panels.forEach((w,i)=>{w.id=i;w.hp=w.s?40:75;w.h0=w.hp});gone=new Set();own=[];latch=false;t=0;told=0;hint.hidden=true;for(const e of all)e.zip=null;me.zip=null;here=TH===MAPS[6]}
  /* ---------- looks ---------- */

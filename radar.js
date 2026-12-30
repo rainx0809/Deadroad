@@ -35,7 +35,7 @@ RADAR=(()=>{
    g.beginPath();g.rect(0,0,n,n);g.arc(zx,zy,zone.r*s,0,TAU,true);g.fillStyle=out?'#a43cff66':'#8a3cff4d';g.fill('evenodd');g.beginPath();g.arc(zx,zy,zone.r*s,0,TAU);g.strokeStyle='#e2c4ff';g.lineWidth=2.2*u;g.stroke();
    if(out){const p=cx+((me.x-X)*Math.cos(th)-(me.y-Y)*Math.sin(th))*s,q=cy+((me.x-X)*Math.sin(th)+(me.y-Y)*Math.cos(th))*s;g.setLineDash([5*u,4*u]);g.beginPath();g.moveTo(p,q);g.lineTo(zx,zy);g.strokeStyle='#fff';g.lineWidth=2*u;g.stroke();g.setLineDash([])}}
   else if(TEAM.on&&zone.r<M)d.area(zone.x,zone.y,zone.r,null,'#e2c4ffaa',1.4);
-  if(TRAIN&&TRAIN.map)TRAIN.map(d);if(PARK)PARK.map(d);if(RIDE)RIDE.map(d);if(HIDE)HIDE.map(d);TEAM.map(d);FUN.map(d);HORDE.map(d);if(RANGE)RANGE.map(d);if(PING)PING.map(d);return d}
+  if(TRAIN&&TRAIN.map)TRAIN.map(d);if(PARK)PARK.map(d);if(RIDE)RIDE.map(d);if(HIDE)HIDE.map(d);if(RACE)RACE.map(d);TEAM.map(d);FUN.map(d);HORDE.map(d);if(RANGE)RANGE.map(d);if(PING)PING.map(d);return d}
  function cone(g,p,q,a,r,u){const f=(fov_()*Math.PI/180)/2,l=g.createRadialGradient(p,q,0,p,q,r);l.addColorStop(0,'#fff3c8a0');l.addColorStop(1,'#fff3c800');g.beginPath();g.moveTo(p,q);g.arc(p,q,r,a-f,a+f);g.closePath();g.fillStyle=l;g.fill()}
  const fov_=()=>{const v=(cam.fov||72)*Math.PI/360;return Math.min(130,2*Math.atan(Math.tan(v)*(cam.aspect||1.7))*180/Math.PI)};
  function draw(){if(made!==scene){made=scene;base=picture();if(on&&!big.hidden)big.hidden=true;look=0}

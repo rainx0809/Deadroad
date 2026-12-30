@@ -81,7 +81,7 @@ body.mpchat :is(#cbtn,#ebtn){z-index:16;top:calc(7px + env(safe-area-inset-top,0
   const nm=mk('div','nm');nm.append(mk('b','',String(p.presence.n||'생존자').slice(0,14)),mk('small','',`Lv.${v.lv} ${RANKS[rankOf(v.lv)][0]}`));if(o.host)d.append(mk('span','tag','방장'));else if(p.sameTab)d.append(mk('span','tag','나'));d.append(nm);return d}
  function empty(o){const d=mk(o.find?'div':'button','mpp e'+(o.find?' w':'')+(o.t===undefined?'':' t'+o.t));d.append(mk('i','',o.find?'':o.sw?'»':'+'),mk('span','',o.find?'찾는 중':o.sw?'이 팀으로':o.bot?'초대 · 비면 봇':'친구 초대'));if(!o.find)d.onclick=()=>{click();if(o.sw)room.presence({tw:o.t}),tick(),tick_();else E('invb')&&E('invb').click()};return d}
  function people(){const ps=room.peers().sort(rank_),l=lineup(ps);return{q:l.q,h:l.q[0],gm:l.gm,map:l.map,mine:ps.find(p=>p.sameTab)}}
- const NM={br:'개인전',duel:'1:1 대결',team:'팀 데스매치 5:5',cap:'점령전 5:5',gun:'무기 레벨업',ride:'탈것전 5:5',hide:'숨바꼭질',zombie:'좀비 막기',boss:'보스전'};
+ const NM={br:'개인전',duel:'1:1 대결',team:'팀 데스매치 5:5',cap:'점령전 5:5',gun:'무기 레벨업',ride:'탈것전 5:5',hide:'숨바꼭질',race:'레이스',zombie:'좀비 막기',boss:'보스전'};
  function tick_(){
   const busy=lobby&&!on&&!!room,over=!E('res').hidden;
   if(busy&&!was)away=false;was=busy;if(!busy)seen.clear();
@@ -100,16 +100,16 @@ body.mpchat :is(#cbtn,#ebtn){z-index:16;top:calc(7px + env(safe-area-inset-top,0
   const qh=busy&&!roomCode?side:q$('#mpq');if(qk.parentNode!==qh)qh===side?E('mprad').after(qk):E('mb').before(qk);qui();
   if(!busy){sig='';return hall()}
   const {gm,h}=q,teams=gm=='team'||gm=='cap'||gm=='ride'||gm=='hide',tm=teams?TEAM.assign(q.q):null,find=!roomCode;E('mprad').hidden=!find;
-  E('mpvs').hidden=!teams&&gm!='duel';const duel=gm=='duel',max=duel?2:find?8:teams||gm=='gun'?10:coop_(gm)?4:8;
+  E('mpvs').hidden=!teams&&gm!='duel';const duel=gm=='duel',max=duel?2:find?8:teams||(gm=='gun'||gm=='race')?10:coop_(gm)?4:8;
   const s=JSON.stringify([gm,roomCode,h&&h.peer,!!armed,q.q.map(p=>[p.peer,p.presence.n,tm&&tm[p.peer],cardOf(p)]),RIG&&RIG.stamp]);
-  if(s!==sig){sig=s;const L=[],box=E('mps');box.className=duel?'n2 one':teams||gm=='gun'&&q.q.length>4?'n5':q.q.length<=4?'n4 one':'n4';
+  if(s!==sig){sig=s;const L=[],box=E('mps');box.className=duel?'n2 one':teams||(gm=='gun'||gm=='race')&&q.q.length>4?'n5':q.q.length<=4?'n4 one':'n4';
    if(teams)for(const t of[0,1]){const a=q.q.filter(p=>tm[p.peer]===t),my=q.mine&&tm[q.mine.peer];a.forEach(p=>L.push(slot(p,{t,host:p===h})));for(let i=a.length;i<5;i++)L.push(empty({t,sw:!armed&&t!==my&&i==a.length,bot:true}))}
-   else{const c=duel?2:q.q.length<=4?4:max;q.q.slice(0,max).forEach((p,i)=>L.push(slot(p,{host:!find&&p===h,...(duel?{t:i}:{})})));for(let i=L.length;i<c;i++)L.push(empty({find,bot:gm=='gun',...(duel?{t:i}:{})}))}
+   else{const c=duel?2:q.q.length<=4?4:max;q.q.slice(0,max).forEach((p,i)=>L.push(slot(p,{host:!find&&p===h,...(duel?{t:i}:{})})));for(let i=L.length;i<c;i++)L.push(empty({find,bot:(gm=='gun'||gm=='race'),...(duel?{t:i}:{})}))}
    box.replaceChildren(...L)}
-  const tt=find?`${duel?'1:1 상대':'상대'}를 찾는 중 · ${rm<0?'랜덤 맵':MAPS[rm].n}`:`${NM[gm]} · ${gm=='boss'?ARENAS[bossOf(h&&h.presence.gb)].n:rm<0?'랜덤 맵':MAPS[rm].n}`,tn=find?`${q.q.length} / ${max}명`:teams||gm=='gun'?`${q.q.length}명 + 봇 ${Math.max(0,10-q.q.length)}명`:`${q.q.length} / ${max}명`,T_=E('mpt').children;if(T_[0].textContent!==tt)T_[0].textContent=tt;if(T_[1].textContent!==tn)T_[1].textContent=tn;
+  const tt=find?`${duel?'1:1 상대':'상대'}를 찾는 중 · ${rm<0?'랜덤 맵':MAPS[rm].n}`:`${NM[gm]} · ${gm=='boss'?ARENAS[bossOf(h&&h.presence.gb)].n:gm=='race'?TRACK.n:rm<0?'랜덤 맵':MAPS[rm].n}`,tn=find?`${q.q.length} / ${max}명`:teams||(gm=='gun'||gm=='race')?`${q.q.length}명 + 봇 ${Math.max(0,10-q.q.length)}명`:`${q.q.length} / ${max}명`,T_=E('mpt').children;if(T_[0].textContent!==tt)T_[0].textContent=tt;if(T_[1].textContent!==tn)T_[1].textContent=tn;
   const rb=q$('#mprad b'),r=q.q.length+'';if(rb.dataset.n!==r){rb.dataset.n=r;rb.replaceChildren(r,mk('small','','명 대기'))}
   for(const b of mapb.children){const y=+b.dataset.i===rm;b.className=y?'on':'';b.setAttribute('aria-pressed',y);b.disabled=!h||!h.sameTab||!!armed}
-  md.hidden=!coop_(gm)||find;mapb.hidden=gm=='boss'||find;bossB(h,find?'':gm);if(!md.hidden){const l='난이도 · '+(LEVELS[h.presence.gd]||LEVELS.easy).n+(h.sameTab?' (눌러서 바꾸기)':'');if(md.textContent!==l)md.textContent=l;md.disabled=!h.sameTab||!!armed;md.onclick=()=>{const k=Object.keys(LEVELS),g=k[(k.indexOf(save.diff)+1)%k.length];apply(v=>{v.diff=g});modeUI();room.presence({gd:g});tick();tick_()}}
+  md.hidden=!coop_(gm)||find;mapb.hidden=gm=='boss'||gm=='race'||find;bossB(h,find?'':gm);if(!md.hidden){const l='난이도 · '+(LEVELS[h.presence.gd]||LEVELS.easy).n+(h.sameTab?' (눌러서 바꾸기)':'');if(md.textContent!==l)md.textContent=l;md.disabled=!h.sameTab||!!armed;md.onclick=()=>{const k=Object.keys(LEVELS),g=k[(k.indexOf(save.diff)+1)%k.length];apply(v=>{v.diff=g});modeUI();room.presence({gd:g});tick();tick_()}}
   const l=find?'매칭 취소':'방 나가기';if(out.textContent!==l)out.textContent=l;
   const left=armed?Math.max(1,Math.ceil((armed.at-performance.now())/1000)):-1,box=E('mpcd');box.hidden=!armed||left>5;if(left!==cd){cd=left;if(!box.hidden){const e=box.firstChild;e.textContent=left;e.className='';void e.offsetWidth;e.className='go';beep(left<2?990:660,0,.12,.35)}}}
  /* before a room: portraits on the cards and friends who are online */
