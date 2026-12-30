@@ -123,6 +123,10 @@ RIG=(()=>{
  const drape=(r,x,z,up)=>r.skirt.scale.set(1+x,1-up,1+z);
  function idle(r,t,calm){if(r.skirt)drape(r,0,0,0);const s=calm?0:1,b=r.b,B=r.B,q=Math.sin(t*1.900);b[H].position.y=B[H][1]+q*.05*s;b[H].position.z=B[H][2]-.35+Math.sin(t*.8)*.12*s;b[H].rotation.set(-.03,0,0);b[SP].rotation.set(.02,Math.sin(t*.5)*.02*s,-q*.008*s);b[CH].rotation.set(.02,0,.03+q*.012*s);b[HD].rotation.set(-.04+Math.sin(t*.7)*.03*s,Math.sin(t*.43)*.14*s,Math.sin(t*.9)*.025*s);
   const i=r.me.morphTargetInfluences,w=t%4.300,k=calm?0:w<.07?w/.07:w<.16?1-(w-.07)/.09:0;if(i){i[0]=k;i[1]=r.sex=='f'?.12:0;if(r.ink){r.ink.morphTargetInfluences[0]=i[0];r.ink.morphTargetInfluences[1]=i[1]}}}
+ /* answering a tap in the menu, on top of the usual stance: 0 wave, 1 salute, 2 raised fist, 3 a jump. w: how far into it */
+ function react(r,k,w,t){const b=r.b,B=r.B,L=(p,q)=>p.map((v,i)=>v+(q[i]-v)*w),y=B[HD][1];heroPose(r);b[NK].rotation.z=0;if(w<=0)return;const s=Math.sin(t*11),A=[[[3.5,y+7.5,-11.5+s*2.2],[-.3,-.6,-1],[.05,1,-.1-s*.35],[1,0,0]],[[5.6,y+6.2,-6.2],[-.2,-.1,-1],[.25,.4,1],[.3,-1,.1]],[[2.5,y+9+Math.abs(Math.sin(t*7.4))*2,-7.5],[-.5,-.2,-1],[.1,1,.1],[0,0,1]],[[-1,B[CH][1]+3,-13],[-.4,-.6,-1],[0,-.2,-1],[0,-1,0]]][k]||0;if(!A)return;
+  reach(r,-1,L([1.2,22.9,-5.5*(r.sex=='f'?.9:1)],A[0]),L([-.75,.1,-1],A[1]),L([.75,-.55,.35],A[2]),L([.2,-.3,1],A[3]));b[HD].rotation.x+=(k==0?.13:0)*w;b[HD].rotation.z+=(k==2?.12:k==1?.05:0)*w;b[CH].rotation.z+=(k==1?.06:0)*w;
+  if(k==3){b[LT].rotation.z+=.75*w;b[LK].rotation.z-=1.2*w;b[RT].rotation.z+=.1*w;b[RK].rotation.z-=.5*w}}
  /* end of a match. k picks the dance: jumping with both fists, a one-arm pump, or clapping overhead */
  const face=(r,t,w,calm)=>{const i=r.me.morphTargetInfluences;if(!i)return;const q=t%3.7;i[0]=calm?0:Math.max(w,q<.07?q/.07:q<.16?1-(q-.07)/.09:0);if(r.ink){r.ink.morphTargetInfluences[0]=i[0]}};
  function cheer(r,t,k,calm){const b=r.b,B=r.B,v=k%3,T_=calm?.3:t*(v==1?5.2:6.2),s=Math.sin(T_),hop=calm?0:Math.max(0,s),land=calm?0:Math.max(0,-s);if(r.skirt)drape(r,.12+hop*.2,.08+hop*.1,hop*.12+land*.12);
@@ -140,4 +144,4 @@ RIG=(()=>{
   else{if(r.skirt)drape(r,.05,0,0);b[H].position.y=B[H][1]-.5*e;b[H].rotation.set(0,0,-.06*e);b[LT].rotation.set(.07,0,.12*e);b[LK].rotation.z=-.2*e;b[RT].rotation.set(-.07,0,.04);b[RK].rotation.z=-.12*e;b[SP].rotation.set(0,0,-.16*e);b[CH].rotation.set(0,0,(-.2+q*.02)*e);b[NK].rotation.z=-.2*e;b[HD].rotation.set(0,(calm?0:Math.sin(t*.8+k)*.16)*e,.16*e);reach(r,1,[3.2,19.5,5.6],[-.6,-.3,1],[.25,-1,0],[0,0,-1]);reach(r,-1,[3.2,19.5,-5.6],[-.6,-.3,-1],[.25,-1,0],[0,0,1])}
   face(r,t,.35*e,calm)}
  const lod=(r,far)=>{if(r.fine||far===r.far)return;r.far=far;r.me.geometry=geom(r.bn,r.hn,far)};
- return{ready,preload,loading,make,move,idle,cheer,slump,heroPose,lod,get stamp(){return stamp},get failed(){return failed},b:{H,CH,HD,LU,RU}}})();
+ return{ready,preload,loading,make,move,idle,react,cheer,slump,heroPose,lod,get stamp(){return stamp},get failed(){return failed},b:{H,CH,HD,LU,RU}}})();

@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-4.15.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-4.16.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -263,6 +263,7 @@ lobby.js        메뉴 배경과 캐릭터 무대
 intro.js        경기 시작 인트로
 cine.js         경기 연출: 쓰러짐, 마지막 처치, 자막, 부활
 train.js        기차역의 급행열차
+menu.js         메뉴 연출: 등장, 맵 전환, 캐릭터 반응, 창 전환, 구매·코인 효과, 출격 셔터, 감상 모드
 team.js         5대5 팀전, 점령전, 무기전: 진영, 부활, 점수, 거점, 방에서 봇 동기화
 horde.js        좀비 막기: 웨이브, 좀비 5종, 보스 3종, 친구와 협동
 logo/           로고 원본(SVG)과 앱 아이콘
