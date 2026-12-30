@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-3.10.0_시즌_2-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-3.11.0_시즌_2-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -186,6 +186,7 @@ fun.js          혼자 하기 규칙: 능력, 봇 병과, 보스, 보급품, 이
 world.js        맵 4개의 지형과 구조물, 봇 길 찾기
 gfx.js          총 모델, 빛 번짐과 색 보정, 햇살
 skins.js        총 스킨 10종의 장식 모델
+deco.js         킬로그 디자인과 프로필 배너 그림
 sound.js        효과음, 장전 소리, 발소리, 주변 소리, 배경음악
 snd/            실제로 녹음한 소리와 음악 파일
 pbr.js          맵 재질과 조명: 표면 질감, 물웅덩이·얼음 반사, 안개, 풀과 돌

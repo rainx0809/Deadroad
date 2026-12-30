@@ -659,7 +659,7 @@ SKINS.push({id:'frog',n:'개구리 왕자',r:'희귀',price:280,body:0x5fc24a,li
  {id:'spider',n:'거미 여왕',r:'전설',price:1700,body:0x17131c,line:0x8a3dc0,barrel:0x2c1a3a,shot:0xff4a6a,len:32,trail:3,d:'여덟 다리와 붉은 눈, 도는 거미줄'},
  {id:'gumiho',n:'구미호',r:'신화',price:2900,body:0xfff8f0,line:0xe2304a,barrel:0x8a1f30,shot:0x8fe4ff,len:52,trail:5,d:'부채처럼 펼친 아홉 꼬리와 푸른 여우불'},
  {id:'turtle',n:'거북선',r:'신화',price:3400,body:0x7a4522,line:0xe9b93a,barrel:0x2f6b4f,shot:0xffa53a,len:54,trail:5,d:'불 뿜는 용머리와 쇠못 등딱지, 노 젓는 배'});
-const FRESH=/^(bee|sushi|frog|mush|arcade|rock|express|spider|gumiho|turtle)$/;let SKINFX=null;
+const FRESH=/^(bee|sushi|frog|mush|arcade|rock|express|spider|gumiho|turtle)$/;let SKINFX=null,DECO=null;
 const skin=id=>SKINS.find(k=>k.id==id)||SKINS[0];
 function gunModel(sk,type){const g=new T.Group(),tip=new T.Group(),lit=[],spin=[],float=[],beat=[];g.add(tip);tip.position.z=-11.5;
  const shine=(c,e)=>GFX.metal?GFX.metal(c,e?{emissive:c,emissiveIntensity:.22,metalness:.9,roughness:.25}:undefined):new T.MeshPhongMaterial({color:c,shininess:90,specular:0x999999,emissive:e?c:0,emissiveIntensity:.35});
@@ -793,9 +793,9 @@ const TITLES=[['신입 작업자','기본',v=>true],['첫 생존자','우승 1�
 ['개근왕','출석 7번',v=>!!v.att&&v.att.n>=7],['코인 부자','3000 코인 보유',v=>v.coin>=3000],['마당발','친구 3명',v=>v.friends.length>=3],['패션 리더','옷 4벌 보유',v=>v.own.filter(i=>i.startsWith('fit:')).length>=4],['전설의 생존자','Lv.29 달성',v=>level(v)>=29]];
 const EMBLEMS=[['👷',1],['🔨',2],['🏗️',3],['🎯',5],['💀',7],['🔥',10],['👑',15],['⚡',1e9,200],['👻',1e9,300],['🐉',1e9,700],['i:skull',1],['i:aim',1],['i:bolt',2],['i:flame',3],['i:wolf',4],['i:blade',6],['i:crown',8],['i:eye',10],['i:wing',12],['i:snow',5],['i:moon',7],['i:snake',9],['i:bio',11],['i:shark',14],['i:sun',18],['i:ace',25],['🃏',1e9,500],['🌌',1e9,800],['🐯',1e9,650]];
 const FRAMES=[['#8a93a3',1],['#ffc21a',3],['#2ff3e0',6],['#ff3ea5',9],['#b48cff',14],['#ffffff',1e9,300],['#ff2b2b',1e9,500],['#62d26f',5],['#ff8a1a',11],['#ffe36b',18],['#ff3b3b',29],['#ff9ad5',1e9,350],['#2ff3a0',1e9,450]];
-const BANNERS=[['linear-gradient(120deg,#2b3566,#ffb36b)',1],['repeating-linear-gradient(-45deg,#ffc21a 0 14px,#171b22 14px 28px)',4],['linear-gradient(120deg,#14102a,#2ff3e0,#ff3ea5)',8],['linear-gradient(120deg,#1a0500,#ff5a14,#ffe36b)',12],['radial-gradient(circle at 80% 30%,#8a5cff,#0b0620 70%)',1e9,500],['linear-gradient(120deg,#7a5a00,#ffe36b,#7a5a00)',1e9,900],
+const BANNERS=[['linear-gradient(120deg,#2b3566,#ffb36b)',1],['repeating-linear-gradient(-45deg,#ffc21a 0 14px,#171b22 14px 28px)',4],['linear-gradient(120deg,#14102a,#2ff3e0,#ff3ea5)',8],['linear-gradient(120deg,#1a0500,#ff5a14,#ffe36b)',12],['radial-gradient(circle at 80% 30%,#8a5cff,#0b0620 70%)',1e9,500,'보랏빛 성운'],['linear-gradient(120deg,#7a5a00,#ffe36b,#7a5a00)',1e9,900,'순금'],
 ['linear-gradient(120deg,#0d3b2e,#2ff3a0)',3],['linear-gradient(120deg,#3a0a12,#ff3b3b)',10],['linear-gradient(120deg,#0a2a4a,#aee6ff,#2a5a8a)',16],['repeating-linear-gradient(90deg,#171b22 0 18px,#8a1f1f 18px 22px)',22],
-['linear-gradient(120deg,#ff7ab0,#ffd1e3,#8a5cff)',1e9,350],['repeating-linear-gradient(45deg,#2b3318 0 16px,#55663a 16px 30px,#1f2a16 30px 42px)',1e9,400],['radial-gradient(circle at 20% 100%,#ffe36b,#ff5a14 35%,#2a0500 75%)',1e9,600],['repeating-linear-gradient(90deg,#05030f 0 22px,#ff3ea5 22px 24px,#05030f 24px 46px,#2ff3e0 46px 48px)',1e9,700]];
+['linear-gradient(120deg,#ff7ab0,#ffd1e3,#8a5cff)',1e9,350,'솜사탕'],['repeating-linear-gradient(45deg,#2b3318 0 16px,#55663a 16px 30px,#1f2a16 30px 42px)',1e9,400,'위장 무늬'],['radial-gradient(circle at 20% 100%,#ffe36b,#ff5a14 35%,#2a0500 75%)',1e9,600,'불타는 노을'],['repeating-linear-gradient(90deg,#05030f 0 22px,#ff3ea5 22px 24px,#05030f 24px 46px,#2ff3e0 46px 48px)',1e9,700,'네온 줄무늬']];
 const ICONS={
 skull:['#ff4d6d','#3a0d18','<path d="M50 14c-22 0-34 15-34 32 0 11 6 18 13 21v15h12v-9h6v9h6v-9h6v9h12V67c7-3 13-10 13-21 0-17-12-32-34-32z" fill="#f4f0e6"/><path d="M27 43l18 6-4 13-12-3zM73 43l-18 6 4 13 12-3zM50 57l6 10H44z" fill="#c6102e"/>'],
 aim:['#2ff3e0','#062a30','<g fill="none" stroke="#2ff3e0" stroke-width="6"><circle cx="50" cy="50" r="28"/><path d="M50 8v26M50 66v26M8 50h26M66 50h26"/></g><circle cx="50" cy="50" r="7" fill="#ff3ea5"/>'],
@@ -956,7 +956,7 @@ async function login(){
   if(snap.exists){const v=snap.data();if(Number.isFinite(v.coin)&&Array.isArray(v.own)){save=fill({...v,own:[...v.own]});pending.forEach(f=>f(save))}}
   cloud=ref;ready=true;pending=[];keep();shop();profile()}catch(_){$('sync').textContent='계정 기록을 불러오지 못해 이 브라우저에만 저장합니다.'}}
 const hex=n=>'#'+n.toString(16).padStart(6,'0');
-const owns=(p,it,lv)=>it[2]?save.own.includes(p+':'+it[0]):lv>=it[1];
+const owns=(p,it,lv)=>it[2]?save.own.includes(p+':'+(it[4]||it[0])):lv>=it[1];
 const HATS=[['yellow','노랑 안전모',0,0xffc21a],['red','반장 안전모',80,0xd8262c],['white','감독 안전모',150,0xf4f4f4],['cat','고양이 귀',250,0x222222],['top','신사 모자',350,0x14141c],['horn','악마 뿔',450,0xc0121a],['halo','천사 고리',600,0xffe36b],['crown','황금 왕관',900,0xe8b923]];
 const AIMS=[['plus','기본 십자',0,'+','#fff'],['dot','점',50,'•','#ff4d4d'],['ring','링',100,'◎','#2ff3e0'],['cross','녹색 십자',100,'✛','#7dff4d'],['heart','하트',200,'♥','#ff6fb0'],['skull','해골',350,'☠','#ffffff'],['star','별',400,'✦','#ffe36b']];
 const KFX=[['none','없음',0,[]],['party','색종이 폭죽',200,[0xffc21a,0x62d26f,0xff5a9a,0x2ff3e0]],['ghost','영혼 승천',400,[0xbfe9ff,0xffffff]],['fire','화염 폭발',550,[0xff4a0a,0xffc21a]],['gold','황금 비',900,[0xffe36b,0xe8b923]]];
@@ -1137,12 +1137,12 @@ function applyAim(){const a=pick_(AIMS,save.aim);$('cr').textContent=a[3];$('cr'
 let cat='skin';
 const CATS={skin:()=>SKINS.filter(k=>!k.pass||save.own.includes(k.id)).map(k=>({key:k.id,id:k.id,n:k.n,price:k.price,pass:k.pass,note:k.d,sw:`linear-gradient(90deg,${hex(k.body)},${hex(k.line)},${hex(k.shot)})`,slot:'use',val:k.id})),
   fit:()=>FITS.map(f=>({key:'fit:'+f[0],id:f[0],n:f[1],price:f[2],note:'멀티에서 상대에게도 보입니다.',sw:`linear-gradient(${hex(f[3])} 60%,${hex(f[4])} 60%)`,slot:'fit',val:f[0]})),
- log:()=>LOGS.map(l=>({key:'log:'+l[0],id:l[0],n:l[1],price:l[2],note:'처치할 때 킬로그가 이 디자인으로 떠요. 멀티 상대에게도 보입니다.',sw:l[3],sym:'☠',color:l[3],slot:'klog',val:l[0]})),
+ log:()=>LOGS.map(l=>({nw:l[4],key:'log:'+l[0],id:l[0],n:l[1],price:l[2],note:'처치할 때 킬로그가 이 디자인으로 떠요. 멀티 상대에게도 보입니다.',sw:l[3],sym:'☠',color:l[3],slot:'klog',val:l[0]})),
  emo:()=>EMOS.map(e=>({key:'emo:'+e[0],id:e[0],n:e[2],price:e[3],note:'채팅의 😀 버튼에서 사용해요. 멀티에서는 머리 위에도 떠요.',sym:e[1],color:'#fff',slot:'emo_',val:null})),
  hat:()=>HATS.map(h=>({key:'hat:'+h[0],id:h[0],n:h[1],price:h[2],note:'멀티에서 상대에게도 보입니다.',sw:hex(h[3]),slot:'hat',val:h[0]})),
  aim:()=>AIMS.map(a=>({key:'aim:'+a[0],id:a[0],n:a[1],price:a[2],note:'화면 가운데 조준점 모양',sym:a[3],color:a[4],slot:'aim',val:a[0]})),
  kfx:()=>KFX.map(f=>({key:'kfx:'+f[0],id:f[0],n:f[1],price:f[2],note:'상대를 처치하면 그 자리에서 터집니다.',sw:f[3].length?`linear-gradient(90deg,${[...f[3],f[3][0]].map(hex)})`:'#333',sym:'✹',color:f[3].length?hex(f[3][0]):'#555',slot:'kfx',val:f[0]})),
- prof:()=>[['emb',EMBLEMS,'emblem','엠블럼'],['frm',FRAMES,'frame','테두리'],['ban',BANNERS,'banner','배너']].flatMap(([p,l,slot,label])=>l.map((it,i)=>({it,i})).filter(x=>x.it[2]).map(({it,i})=>({key:p+':'+it[0],id:p+i,n:p=='emb'?`${ART[it[0]][1]} ${label}`:label,price:it[2],note:'프로필 카드 꾸미기',sw:p=='emb'?'':it[0],sym:p=='emb'?it[0]:p=='frm'?'◯':'',color:p=='frm'?it[0]:'#fff',slot,val:i})))};
+ prof:()=>[['emb',EMBLEMS,'emblem','엠블럼'],['frm',FRAMES,'frame','테두리'],['ban',BANNERS,'banner','배너']].flatMap(([p,l,slot,label])=>l.map((it,i)=>({it,i})).filter(x=>x.it[2]).map(({it,i})=>({key:p+':'+(it[4]||it[0]),nw:it[5],id:p+i,n:p=='emb'?`${ART[it[0]][1]} ${label}`:it[3]?`${it[3]} ${label}`:label,price:it[2],note:'프로필 카드 꾸미기',sw:p=='emb'?'':it[0],sym:p=='emb'?it[0]:p=='frm'?'◯':'',color:p=='frm'?it[0]:'#fff',slot,val:i})))};
 const REWARDS=[50,80,100,150,200,250,500],COST=200;
 const day=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const claimed=()=>!!save.att&&save.att.d>=day();
@@ -1266,12 +1266,12 @@ function shop(){$('coin2').textContent=save.coin.toLocaleString();badges();
  const k=items.find(x=>x.id===sel)||items.find(used)||items[0];sel=k.id;
  for(const b of $('cats').children)b.className=b.dataset.c==cat?'on':'';
  const tr=x=>{const t=x.price?tierOf(x.price):TIERS[0],k=cat=='skin'?skin(x.id).r:t[0];return[x.pass?'시즌 한정':k,{'일반':'#aab6c6','희귀':'#4db8ff','영웅':'#c46bff','전설':'#ffc21a','신화':'#ff4d6d'}[k]||t[1]]},d3=cat=='skin'||cat=='hat'||cat=='fit';
- $('list').replaceChildren(...items.map(x=>{const b=el('button',undefined,(x===k?'on ':'')+(cat=='skin'&&FRESH.test(x.id)&&!has(x)?'new ':'')+(used(x)?'use ':has(x)?'own ':'')),i=el('i');b.style.setProperty('--r',tr(x)[1]);const url=d3?shopThumb(cat,x.id):'';
+ $('list').replaceChildren(...items.map(x=>{const b=el('button',undefined,(x===k?'on ':'')+((cat=='skin'?FRESH.test(x.id):x.nw)&&!has(x)?'new ':'')+(used(x)?'use ':has(x)?'own ':'')),i=el('i');b.style.setProperty('--r',tr(x)[1]);const url=d3?shopThumb(cat,x.id):'';
   if(url){const m=el('img');m.src=url;m.alt='';i.append(m)}else if(cat=='log')i.append(el('span','나 ▸ 적','kl kl-'+x.id));else if(cat=='prof'&&ART[x.sym]){const q=el('span',undefined,'pick');q.style.cssText='width:58px;height:58px';i.append(paint_(q,x.sym))}else{if(x.sw&&x.sym!='◯')i.style.background=x.sw;if(x.sym&&!(cat=='hat'||cat=='fit')){i.textContent=x.sym;i.style.color=cat=='kfx'?'#fff':x.color||'#fff'}}
   b.append(i,el('b',x.n),el('small',used(x)?'사용 중':has(x)?'보유':x.price.toLocaleString()+' 코인'));b.setAttribute('aria-pressed',x===k);b.onclick=()=>{sel=x.id;click();shop();preview()};return b}));
  $('sd').textContent=k.note;$('shn').textContent=k.n;$('shr').textContent=tr(k)[0];$('shv').style.setProperty('--r',tr(k)[1]);$('pv').hidden=!d3;$('ap').hidden=d3;
  $('ap').classList.remove('art');if(cat=='prof'&&ART[k.sym]){const x=el('span',undefined,'pick');x.style.cssText='width:110px;height:110px';$('ap').replaceChildren(paint_(x,k.sym))}else $('ap').textContent=k.sym||'';$('ap').style.color=k.color||'#fff';$('ap').style.background=cat=='prof'&&k.sw?k.sw:'#0d0f14';
- if(cat=='log'){const d=el('div','나  [저격총 헤드샷]  적',('kl kl-'+k.id));$('ap').replaceChildren(d)}const buy=$('buy');buy.textContent=used(k)?'사용 중':has(k)?'장착하기':save.coin<k.price?`${(k.price-save.coin).toLocaleString()} 코인 더 필요`:`${k.price.toLocaleString()} 코인으로 구매`;
+ if(cat=='prof')$('ap').replaceChildren(card({...myCard(),[k.slot]:k.val},myNick()));if(cat=='log'){const d=el('div','나  [저격총 헤드샷]  적',('kl kl-'+k.id));$('ap').replaceChildren(d)}const buy=$('buy');buy.textContent=used(k)?'사용 중':has(k)?'장착하기':save.coin<k.price?`${(k.price-save.coin).toLocaleString()} 코인 더 필요`:`${k.price.toLocaleString()} 코인으로 구매`;
  buy.disabled=used(k)||(!has(k)&&save.coin<k.price);if(cat=='emo'&&has(k)){buy.textContent='보유 중 · 채팅에서 사용';buy.disabled=true}
  buy.onclick=()=>{apply(v=>{if(k.price&&!v.own.includes(k.key)){if(v.coin<k.price)return;v.coin-=k.price;v.own=[...v.own,k.key]}v[k.slot]=k.val});shop();profile();applyAim()}}
 function rankUp(r){const e=$('up');$('upb').replaceChildren(shield(r));$('upn').textContent=RANKS[r][0];e.style.setProperty('--tier',RANKS[r][1]);
@@ -1691,7 +1691,7 @@ shop();profile();applyAim();login();
 $('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='3.10.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='3.11.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1741,4 +1741,4 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse'&&!uiSound('hover'))tone(sfx,'sine',520,ac.currentTime,.04,.06)});
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
-</script><script src="char/rig.js?v=3.9.0"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=3.9.0"></script><script src="team.js?v=3.0.0"></script><script src="skins.js?v=3.10.0"></script><script src="gfx.js?v=3.9.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=3.9.0"></script><script src="sound.js?v=3.9.0"></script><script src="stage.js?v=3.9.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.9.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script><script src="lobby.js?v=3.9.0"></script><script src="intro.js?v=3.9.1"></script><script src="invite.js?v=3.9.0"></script><script src="board.js?v=3.1.0"></script></body></html>
+</script><script src="char/rig.js?v=3.9.0"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=3.9.0"></script><script src="team.js?v=3.0.0"></script><script src="skins.js?v=3.10.0"></script><script src="deco.js?v=3.11.0"></script><script src="gfx.js?v=3.9.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=3.9.0"></script><script src="sound.js?v=3.9.0"></script><script src="stage.js?v=3.9.0"></script><script src="icons.js?v=2.3.0"></script><script src="chat.js?v=3.9.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script><script src="lobby.js?v=3.9.0"></script><script src="intro.js?v=3.9.1"></script><script src="invite.js?v=3.9.0"></script><script src="board.js?v=3.1.0"></script></body></html>
