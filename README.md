@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-4.17.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-4.18.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -192,7 +192,7 @@
 <td width="50%"><img src="docs/shop.webp" alt="은하 파괴자 총 스킨을 돌려 보는 상점"></td>
 </tr>
 <tr>
-<td><b>내 캐릭터</b><br>남녀 캐릭터에 옷 15종과 모자, 장신구, 머리색을 마음대로 조합합니다. 발리송 스킨도 총 스킨과 따로 고릅니다.</td>
+<td><b>내 캐릭터</b><br>남녀 캐릭터에 옷 20종과 모자, 장신구, 머리색을 마음대로 조합합니다. 발리송 스킨도 총 스킨과 따로 고릅니다.</td>
 <td><b>상점</b><br>총 스킨 49종을 비롯해 꾸미기 아이템이 230종이 넘습니다.</td>
 </tr>
 <tr>
@@ -278,6 +278,7 @@ season2.js      로얄패스 시즌 2 보상
 season3.js      로얄패스 시즌 3 보상
 guide.js        처음 하는 사람을 위한 첫 경기 안내
 seol.js         설날(붉은 양의 해) 옷, 모자, 장신구, 총 스킨, 이모티콘
+robots.js       로봇 옷 5종 모델: 깡통이, 냥냥이, 제로, 선봉, 꼬마 거신
 skins.js        총 스킨 10종의 장식 모델
 history.js      전투기록
 deco.js         킬로그 디자인과 프로필 배너 그림

@@ -2,7 +2,7 @@
    Model axes: x forward, y up, z right. Units are game units: feet at 0, neck joint at 34. */
 RIG=(()=>{
  const VER='2.0.0',url=f=>'char/'+f+'?v='+VER;
- const LOOKS={basic:['hood','m1','f1'],vest:['hood','m2','f3'],army:['hood','m1','f1'],suit:['vest','m1','f2'],ninja:['hood','m2','f1'],knight:['vest','m2','f3'],hero:['vest','m2','f3'],cyber:['hood','m1','f4'],gold:['vest','m2','f2'],maid:['vest','m1','f1'],mascot:['hood','m1','f1'],clown:['hood','m2','f4'],hanbok:['vest','m1','f1'],lamb:['hood','m1','f1'],ram:['vest','m2','f2']},PLUSH={mascot:1,lamb:1};
+ const LOOKS={basic:['hood','m1','f1'],vest:['hood','m2','f3'],army:['hood','m1','f1'],suit:['vest','m1','f2'],ninja:['hood','m2','f1'],knight:['vest','m2','f3'],hero:['vest','m2','f3'],cyber:['hood','m1','f4'],gold:['vest','m2','f2'],maid:['vest','m1','f1'],mascot:['hood','m1','f1'],clown:['hood','m2','f4'],hanbok:['vest','m1','f1'],lamb:['hood','m1','f1'],ram:['vest','m2','f2'],tin:['vest','m1','f1'],nyang:['vest','m1','f1'],droid:['vest','m1','f1'],mecha:['vest','m1','f1'],minititan:['vest','m1','f1']},ROBOT={tin:1,nyang:1,droid:1,mecha:1,minititan:1},PLUSH={mascot:1,lamb:1,...ROBOT};
  const COVER={yellow:5.3,red:5.3,white:5.3,top:6};for(const h of HATS)if(h[5])COVER[h[0]]=h[5];
  let hdr=null,bin=null,stamp=0,failed=false;const tx={},gs={},mats={},props={};
  const H=0,SP=1,CH=2,NK=3,HD=4,LS=5,LU=6,LL=7,LH=8,RS=9,RU=10,RL=11,RH=12,LT=13,LK=14,LF=15,RT=16,RK=17,RF=18;
@@ -10,7 +10,7 @@ RIG=(()=>{
  const view=(A,o,n)=>new A(bin.b,bin.o+o,n);
  function tex(f){let t=tx[f];if(!t){t=tx[f]={ok:false,t:null};const i=new Image();if(calm_)i.fetchPriority='low';i.onload=()=>{const q=t.t=new T.Texture(i);q.flipY=false;q.anisotropy=4;q.generateMipmaps=true;q.minFilter=T.LinearMipmapLinearFilter;q.needsUpdate=true;t.ok=true;stamp++;/* onto the graphics card now, not in the middle of a fight */if(want.has(f)&&ren&&ren.initTexture)try{ren.initTexture(q)}catch(_){}};i.onerror=()=>{t.bad=true;setTimeout(()=>{if(tx[f]===t)delete tx[f]},6e3)};i.src=url(f)}return t}
  let calm_=false;const want=new Set();
- const id=f=>LOOKS[f]?f:'basic',files=(f,s,team)=>['o_'+(id(f)=='basic'&&team==0xe4574c?'red':id(f)=='hanbok'?'hanbok_'+s:id(f))+'.webp',...(PLUSH[id(f)]?[]:['h_'+id(f)+'_'+s+'.webp'])];
+ const id=f=>LOOKS[f]?f:'basic',files=(f,s,team)=>ROBOT[id(f)]?[]:['o_'+(id(f)=='basic'&&team==0xe4574c?'red':id(f)=='hanbok'?'hanbok_'+s:id(f))+'.webp',...(PLUSH[id(f)]?[]:['h_'+id(f)+'_'+s+'.webp'])];
  const ready=(f,s,team)=>{if(!hdr)return false;const a=files(f,s,team).map(tex);return a.every(x=>x.ok)};
  /* fetch looks before they are needed: [outfit, sex, team colour]. The match waits a moment for the ones asked for with `now` */
  let wait_=new Set();
@@ -98,9 +98,9 @@ RIG=(()=>{
  let rifle=null;function gunProp(){if(rifle)return rifle;const p=new T.Group(),K=kit(p,1),{B,G}=K,d=0x2b303a;B(d,7,2.400,1.500,.6,2.500,1.700,0);B(0x4a5364,6,1.800,1.700,.6,8.200,1.900,0);G('tube',0x171a20,.75,6,.75,13,2,0,0,0,Math.PI/2);G('tube',0x171a20,1.150,1.600,1.150,15.600,2,0,0,0,Math.PI/2);B(0x171a20,1.700,4.600,1.150,.4,3.900,-1.300,0,0,0,.2);B(0x171a20,1.400,2.900,1.100,.4,.2,-.3,0,0,0,-.25);B(0x4a5364,4.600,2.500,1.200,.6,-3,1.300,0);B(0x171a20,4,.5,.8,.2,3,3.200,0);B(0xffb92e,1.600,.35,1.550,.1,8.200,2.900,0);B(0x171a20,1.600,1.300,1,.35,2.600,3.800,0);bake(p,'char');if(GFX.vmetal)p.traverse(m=>{if(m.isMesh)m.material=GFX.vmetal()});return rifle=p}
  /* build a character: {g, b bones, mesh, set(pose)} */
  function make(fit,sex,hat,o={}){const k=id(fit),L=LOOKS[k],bn=L[0]+(sex=='f'?'F':'M'),hn=L[sex=='f'?2:1],B=hdr.mesh[bn].B,b=B.map((p,i)=>{const q=new T.Bone();const r=hdr.par[i];q.position.set(p[0]-(r<0?0:B[r][0]),p[1]-(r<0?0:B[r][1]),p[2]-(r<0?0:B[r][2]));return q});b.forEach((q,i)=>{if(i)b[hdr.par[i]].add(q)});
-  const g=new T.Group(),[of,hf]=files(k,sex,o.team),cut=COVER[hat]??99,inv=B.map(p=>new T.Matrix4().makeTranslation(-p[0],-p[1],-p[2])),sk=new T.Skeleton(b,inv),gm=geom(bn,hn,false),me=new T.SkinnedMesh(o.fine?gm:geom(bn,hn,!!o.far),[skinMat(of,99,o.fine,'',o.zom),hf?skinMat(hf,cut,o.fine,o.hair,o.zom):none()]);
+  const g=new T.Group(),[of,hf]=files(k,sex,o.team),cut=COVER[hat]??99,inv=B.map(p=>new T.Matrix4().makeTranslation(-p[0],-p[1],-p[2])),sk=new T.Skeleton(b,inv),gm=geom(bn,hn,false),me=new T.SkinnedMesh(o.fine?gm:geom(bn,hn,!!o.far),[of?skinMat(of,99,o.fine,'',o.zom):none(),hf?skinMat(hf,cut,o.fine,o.hair,o.zom):none()]);
   g.add(b[0],me);me.bind(sk,new T.Matrix4());const r={g,b,B,me,k,sex,bn,hn,c:V(...B[CH]),fine:!!o.fine,far:!!o.far,blink:0};
-  if(o.fine){const n=new T.SkinnedMesh(gm,hf?ink():[ink(),none()]);n.bind(sk,new T.Matrix4());g.add(n);r.ink=n}
+  if(o.fine){const n=new T.SkinnedMesh(gm,hf?ink():[of?ink():none(),none()]);n.bind(sk,new T.Matrix4());g.add(n);r.ink=n}
   const pr=gear(k,sex,hat,!!o.fine,o.acc);for(const i in pr){const q=pr[i].clone();if(i=='skirt'){r.skirt=q;b[H].add(q)}else b[i].add(q)}
   if(o.zom){r.zom=true;grab(r,0,0)}
   if(o.gun){const q=r.gun=gunProp().clone();const h=new T.Group();h.add(q);h.position.set(6.500-B[CH][0],27.600-B[CH][1],3.200);h.rotation.y=.12;b[CH].add(h);r.gh=h;hold(r)}
