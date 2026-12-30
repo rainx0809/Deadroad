@@ -81,7 +81,7 @@ body.mpchat :is(#cbtn,#ebtn){z-index:16;top:calc(7px + env(safe-area-inset-top,0
   const nm=mk('div','nm');nm.append(mk('b','',String(p.presence.n||'생존자').slice(0,14)),mk('small','',`Lv.${v.lv} ${RANKS[rankOf(v.lv)][0]}`));if(o.host)d.append(mk('span','tag','방장'));else if(p.sameTab)d.append(mk('span','tag','나'));d.append(nm);return d}
  function empty(o){const d=mk(o.find?'div':'button','mpp e'+(o.find?' w':'')+(o.t===undefined?'':' t'+o.t));d.append(mk('i','',o.find?'':o.sw?'»':'+'),mk('span','',o.find?'찾는 중':o.sw?'이 팀으로':o.bot?'초대 · 비면 봇':'친구 초대'));if(!o.find)d.onclick=()=>{click();if(o.sw)room.presence({tw:o.t}),tick(),tick_();else E('invb')&&E('invb').click()};return d}
  function people(){const ps=room.peers().sort(rank_),l=lineup(ps);return{q:l.q,h:l.q[0],gm:l.gm,map:l.map,mine:ps.find(p=>p.sameTab)}}
- const NM={br:'개인전',duel:'1:1 대결',team:'팀 데스매치 5:5',cap:'점령전 5:5',gun:'무기 레벨업',zombie:'좀비 막기',boss:'보스전'};
+ const NM={br:'개인전',duel:'1:1 대결',team:'팀 데스매치 5:5',cap:'점령전 5:5',gun:'무기 레벨업',ride:'탈것전 5:5',zombie:'좀비 막기',boss:'보스전'};
  function tick_(){
   const busy=lobby&&!on&&!!room,over=!E('res').hidden;
   if(busy&&!was)away=false;was=busy;if(!busy)seen.clear();
@@ -99,7 +99,7 @@ body.mpchat :is(#cbtn,#ebtn){z-index:16;top:calc(7px + env(safe-area-inset-top,0
   home.hidden=busy;room_.hidden=!busy;const host_=busy?side:home;if(ms.parentNode!==host_)host_.append(ms);
   const qh=busy&&!roomCode?side:q$('#mpq');if(qk.parentNode!==qh)qh===side?E('mprad').after(qk):E('mb').before(qk);qui();
   if(!busy){sig='';return hall()}
-  const {gm,h}=q,teams=gm=='team'||gm=='cap',tm=teams?TEAM.assign(q.q):null,find=!roomCode;E('mprad').hidden=!find;
+  const {gm,h}=q,teams=gm=='team'||gm=='cap'||gm=='ride',tm=teams?TEAM.assign(q.q):null,find=!roomCode;E('mprad').hidden=!find;
   E('mpvs').hidden=!teams&&gm!='duel';const duel=gm=='duel',max=duel?2:find?8:teams||gm=='gun'?10:coop_(gm)?4:8;
   const s=JSON.stringify([gm,roomCode,h&&h.peer,!!armed,q.q.map(p=>[p.peer,p.presence.n,tm&&tm[p.peer],cardOf(p)]),RIG&&RIG.stamp]);
   if(s!==sig){sig=s;const L=[],box=E('mps');box.className=duel?'n2 one':teams||gm=='gun'&&q.q.length>4?'n5':q.q.length<=4?'n4 one':'n4';

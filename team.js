@@ -21,7 +21,7 @@ body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body
  const peerId=()=>{const p=room&&room.peers().find(p=>p.sameTab);return p&&p.peer};
  const human=t=>stat[t]||(stat[t]={k:0,d:0,c:0});
  /* called after walls and players were placed and before the scene is built */
- function start(info){S.on=!!info;bar.hidden=!S.on;dead.hidden=true;document.body.classList.toggle('team',S.on);S.gun=S.on&&!!info.gun;S.cap=S.on&&!S.gun&&!!info.cap;lad.hidden=!S.gun;document.body.classList.toggle('gunm',S.gun);S.duel=S.on&&!S.gun&&!S.cap&&!!info.duel;S.ffa=S.gun||S.duel;document.body.classList.toggle('duelm',S.duel);S.rb=0;S.round=1;S.rt=0;S.gone=0;S.met=S.left=false;top_=null;topT=0;S.lv=0;dead.querySelector('span').textContent=S.gun?'잠시 뒤 다시 들어갑니다':S.duel?'다음 라운드가 시작됩니다':'우리 진영에서 부활합니다';pbar.hidden=!S.cap;pts=[];cs=[0,0];if(!S.on)return;S.GOAL=S.gun?(LADDER.length-1)*PER+1:S.cap?CAPGOAL:S.duel?ROUNDS:KILLS;bar.querySelector('span').textContent=S.duel?'1라운드':S.GOAL+(S.cap?'점':'킬');if(S.cap)points();
+ function start(info){S.on=!!info;bar.hidden=!S.on;dead.hidden=true;document.body.classList.toggle('team',S.on);S.gun=S.on&&!!info.gun;S.cap=S.on&&!S.gun&&!!info.cap;S.ride=S.on&&!S.gun&&!S.cap&&!!info.ride&&!!RIDE;lad.hidden=!S.gun;document.body.classList.toggle('gunm',S.gun);S.duel=S.on&&!S.gun&&!S.cap&&!!info.duel;S.ffa=S.gun||S.duel;document.body.classList.toggle('duelm',S.duel);S.rb=0;S.round=1;S.rt=0;S.gone=0;S.met=S.left=false;top_=null;topT=0;S.lv=0;dead.querySelector('span').textContent=S.gun?'잠시 뒤 다시 들어갑니다':S.duel?'다음 라운드가 시작됩니다':'우리 진영에서 부활합니다';pbar.hidden=!S.cap;pts=[];cs=[0,0];if(!S.on)return;S.GOAL=S.gun?(LADDER.length-1)*PER+1:S.cap?CAPGOAL:S.duel?ROUNDS:S.ride?30:KILLS;bar.querySelector('span').textContent=S.duel?'1라운드':S.GOAL+(S.cap?'점':'킬');if(S.cap)points();
   S.t=0;S.over=null;bots=[];src={};stat={};down=[];sent=0;shown='';fin=0;winAt=0;looseT=0;leadT=0;bd=[0,0];zone={x:M/2,y:M/2,r:S.duel?RING:AREA};items=[];
   // keep both bases clear; the pieces move outside the arena so that every wall keeps its model
   if(!WORLD&&!S.gun)walls.forEach((w,i)=>{if(BASE.some(b=>near(w,b[0],b[1],165))){w.x=120+(i*151)%2100;w.y=i%2?25:M-25-w.h}});
@@ -44,7 +44,7 @@ body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body
  const fair=(h,by)=>!by?1:by.ai?(h.ai?S.gun?1.15:.8:S.solo?diff().dmg+.15:.55):by===me&&h.ai&&S.solo?diff().own:1;
  const enemyBase=t=>BASE[1-t];
  /* where a bot walks without a target: at the nearest enemy, a little spread out, or along a lane */
- function goal(e){const pg=PING&&PING.goal(e);if(pg)return pg;if(S.cap)return capGoal(e);let n=null,b=1e9;for(const o of all)if(o.team!==e.team&&!skip(o,e)){const d=D(o.x-e.x,o.y-e.y);if(d<b){b=d;n=o}}
+ function goal(e){const vg=S.ride&&RIDE.goal(e);if(vg)return vg;const pg=PING&&PING.goal(e);if(pg)return pg;if(S.cap)return capGoal(e);let n=null,b=1e9;for(const o of all)if(o.team!==e.team&&!skip(o,e)){const d=D(o.x-e.x,o.y-e.y);if(d<b){b=d;n=o}}
   if(S.gun){if(n&&Math.random()<.7)return{x:n.x+rs(80),y:n.y+rs(80),z:n.z};const a=Math.random()*6.283,r=Math.random()*AREA*.7;return{x:M/2+Math.cos(a)*r,y:M/2+Math.sin(a)*r}}
   const lane=((e.bi*37)%5-2)*190;if(n&&Math.random()<.65)return WORLD?{x:n.x+rs(60),y:n.y+rs(60),z:n.z}:{x:n.x+rs(180),y:n.y+rs(180)};const f=Math.random();return{x:M/2+(e.team?-1:1)*(f*330-120),y:M/2+lane+rs(90)}}
  function los(e,f,dt){if(!f){e.los=0;return}e.lt=(e.lt||0)-dt;if(e.lt<=0||e.lf!==f){if(e.lf!==f)e.los=0;e.lf=f;e.lt=.15;e.see=seen({x:e.x,y:e.y,z:(e.z||0)+25},f)}e.los=e.see?(e.los||0)+dt:0}
@@ -139,5 +139,5 @@ body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body
  function table(){const L=[{tag:myTag,e:me,me:true},...bots.filter(b=>!b.res).map(e=>({tag:e.tag,e})),...[...others].filter(([id])=>!S.gun||!bots.some(b=>b.seat===id&&!b.res)).map(([,e])=>({tag:e.tag,e}))];return L.map(({tag,e,me:m})=>({tag,name:m?who(me):e.name,team:e.team||0,me:!!m,k:(stat[tag]||{k:0}).k,d:(stat[tag]||{d:0}).d,c:(stat[tag]||{c:0}).c,e})).sort((a,b)=>pts_(b)-pts_(a)||a.d-b.d)}
  /* room: balanced teams; a player may ask for a side */
  function assign(q){const o={},n=[0,0],put=(p,t)=>{o[p.peer]=t;n[t]++};for(const p of q){const w=p.presence.tw;if((w===0||w===1)&&n[w]<SIZE)put(p,w)}for(const p of q)if(o[p.peer]===undefined)put(p,n[0]<=n[1]?0:1);return o}
- const seats_=(gm,q)=>gm=='gun'||gm=='duel'?Object.fromEntries(q.map((p,i)=>[p.peer,i])):gm=='team'||gm=='cap'?assign(q):null;
+ const seats_=(gm,q)=>gm=='gun'||gm=='duel'?Object.fromEntries(q.map((p,i)=>[p.peer,i])):gm=='team'||gm=='cap'||gm=='ride'?assign(q):null;
  return Object.assign(S,{seats:seats_,LADDER,cast:()=>bots,draw:draw_,start,mvp,skip,fair,goal,los,shot,died,peer,note,tick,scale,color,dress,build,map,table,assign,finish,dbg:{get bots(){return bots},get hosting(){return hosting},get src(){return src},get stat(){return stat},get pts(){return pts},get cs(){return cs},BASE}})})();
