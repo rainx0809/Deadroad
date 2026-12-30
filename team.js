@@ -47,7 +47,7 @@ TEAM=(()=>{
   if(!hosting&&id===lead()){if(S.cap)capRead(q);if(Array.isArray(q.bd)&&q.bd.every(Number.isFinite)){bd=[0,1].map(t=>Math.max(bd[t],q.bd[t]));src.bots0={t:0,n:bd[0]};src.bots1={t:1,n:bd[1]}}if(Array.isArray(q.bs))q.bs.forEach(apply_);if(q.wt===0||q.wt===1)finish(q.wt,q.mv)}}
  function apply_(a){if(!Array.isArray(a)||!a.slice(1,7).every(Number.isFinite))return;const b=bots[a[0]],[,x,y,an,z,c,hp,safe,f,k]=a;if(!b||!b.remote)return;
   const far=D(x-b.x,y-b.y)>220;b.x+=(x-b.x)*(far?1:.35);b.y+=(y-b.y)*(far?1:.35);b.a=an;b.z=z;b.c=!!c;b.safe=safe?1e9:0;
-  if(hp<=0&&!b.dead){b.dead=true;b.hp=0;all=all.filter(e=>e!==b);if(Array.isArray(k)){const own=k[4]===myTag;if(FUN.pvp)FUN.kill(b,own?{by:me}:null);if(own){tally.kills++;boom(b)}feed(k[1]&&String(k[1]).slice(0,14),k[2],k[3],b.name,own,k[5]);note(b.tag,k[4]||undefined)}}
+  if(hp<=0&&!b.dead){b.dead=true;b.hp=0;all=all.filter(e=>e!==b);if(Array.isArray(k)){const own=k[4]===myTag;if(FUN.pvp)FUN.kill(b,own?{by:me}:null);if(own){tally.kills++;boom(b)}else boomOf(byTag(k[4]),b);feed(k[1]&&String(k[1]).slice(0,14),k[2],k[3],b.name,own,k[5]);note(b.tag,k[4]||undefined)}}
   else if(hp>0){b.res=null;b.hp=hp;if(b.dead||!all.includes(b)){b.dead=false;b.x=x;b.y=y;all.push(b)}}
   if(Array.isArray(f)&&f[0]!==b.fn){if(b.fn!==undefined&&W.hasOwnProperty(f[4])&&[f[1],f[2],f[3],f[5],f[6]].every(Number.isFinite)){b.ft=S.t;b.w=f[4];if(b.hp>0)fire({x:f[1],y:f[2],a:f[3],p:f[5],z0:f[6],w:f[4],cd:0,ammo:9,bot:false,remoteShot:b})}b.fn=f[0]}}
  /* the device that runs the bots: first one in match order that is still playing */
@@ -109,4 +109,4 @@ TEAM=(()=>{
  function table(){const L=[{tag:myTag,e:me,me:true},...bots.filter(b=>!b.res).map(e=>({tag:e.tag,e})),...[...others.values()].map(e=>({tag:e.tag,e}))];return L.map(({tag,e,me:m})=>({tag,name:m?who(me):e.name,team:e.team||0,me:!!m,k:(stat[tag]||{k:0}).k,d:(stat[tag]||{d:0}).d,c:(stat[tag]||{c:0}).c,e})).sort((a,b)=>pts_(b)-pts_(a)||a.d-b.d)}
  /* room: balanced teams; a player may ask for a side */
  function assign(q){const o={},n=[0,0],put=(p,t)=>{o[p.peer]=t;n[t]++};for(const p of q){const w=p.presence.tw;if((w===0||w===1)&&n[w]<SIZE)put(p,w)}for(const p of q)if(o[p.peer]===undefined)put(p,n[0]<=n[1]?0:1);return o}
- return Object.assign(S,{draw:draw_,start,mvp,skip,fair,goal,los,shot,died,peer,note,tick,scale,color,dress,build,map,table,assign,finish,dbg:{get bots(){return bots},get hosting(){return hosting},get src(){return src},get stat(){return stat},get pts(){return pts},get cs(){return cs},BASE}})})();
+ return Object.assign(S,{cast:()=>bots,draw:draw_,start,mvp,skip,fair,goal,los,shot,died,peer,note,tick,scale,color,dress,build,map,table,assign,finish,dbg:{get bots(){return bots},get hosting(){return hosting},get src(){return src},get stat(){return stat},get pts(){return pts},get cs(){return cs},BASE}})})();

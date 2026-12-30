@@ -3,9 +3,9 @@
 KILLFX=(()=>{
  if(!T)return null;
  const TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),MAX=520;
- const GLOW=0,FLAME=1,PUFF=2,RING=3,SPARK=4,PAPER=5,CURL=6,COIN=7,GHOST=8,BEAM=9,POUCH=10,SHEEP=11,STAR=12,PETAL=13,RAYS=14,WISP=15;
+ const GLOW=0,FLAME=1,PUFF=2,RING=3,SPARK=4,PAPER=5,CURL=6,COIN=7,GHOST=8,BEAM=9,POUCH=10,SHEEP=11,STAR=12,PETAL=13,RAYS=14,WISP=15,SHARD=16,FLAKE=17,CRYSTAL=18,ROWS=5;
  let atlas=null;
- function paint(){const S=256,c=document.createElement('canvas');c.width=c.height=S*4;const x=c.getContext('2d');
+ function paint(){const S=256,c=document.createElement('canvas');c.width=S*4;c.height=S*ROWS;const x=c.getContext('2d');
   const cell=(i,f)=>{x.save();x.translate((i%4)*S+S/2,(i>>2)*S+S/2);x.beginPath();x.rect(-S/2,-S/2,S,S);x.clip();x.lineJoin=x.lineCap='round';f();x.restore()};
   const rad=(r,st,ox=0,oy=0)=>{const g=x.createRadialGradient(ox,oy,0,ox,oy,r);st.forEach(([p,c])=>g.addColorStop(p,c));return g},disc=(r,f,ox=0,oy=0)=>{x.fillStyle=f;x.beginPath();x.arc(ox,oy,r,0,TAU);x.fill()},W=a=>`rgba(255,255,255,${a})`;
   const star=(n,R,r)=>{x.beginPath();for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,q=i%2?r:R;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath()};
@@ -25,6 +25,10 @@ KILLFX=(()=>{
   cell(PETAL,()=>{const g=x.createLinearGradient(0,-100,0,100);g.addColorStop(0,'#fff');g.addColorStop(1,'#e8d2d8');x.fillStyle=g;x.beginPath();x.moveTo(0,100);x.bezierCurveTo(-96,30,-70,-90,-14,-98);x.lineTo(0,-76);x.lineTo(14,-98);x.bezierCurveTo(70,-90,96,30,0,100);x.fill()});
   cell(RAYS,()=>{for(let i=0;i<14;i++){x.save();x.rotate(i*TAU/14);x.fillStyle=rad(120,[[0,W(.9)],[1,W(0)]]);const w=i%2?.11:.06;x.beginPath();x.moveTo(0,0);x.lineTo(120*Math.cos(w),120*Math.sin(w));x.lineTo(120*Math.cos(w),-120*Math.sin(w));x.fill();x.restore()}});
   cell(WISP,()=>{const g=x.createLinearGradient(0,-110,0,110);g.addColorStop(0,W(0));g.addColorStop(.75,W(.85));g.addColorStop(1,W(.2));x.fillStyle=g;x.beginPath();x.moveTo(8,-112);x.bezierCurveTo(-20,-40,44,-10,30,60);x.bezierCurveTo(20,112,-30,108,-32,58);x.bezierCurveTo(-34,10,16,-30,8,-112);x.fill()});
+  const gem=(l,a,b,d)=>{const g=x.createLinearGradient(-60,-100,60,100);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.strokeStyle=d;x.lineWidth=5;x.beginPath();l.forEach(p=>x.lineTo(...p));x.closePath();x.fill();x.stroke()},face=(l,f)=>{x.fillStyle=f;x.beginPath();l.forEach(p=>x.lineTo(...p));x.closePath();x.fill()};
+  cell(SHARD,()=>{gem([[-10,-108],[44,-30],[26,96],[-34,70],[-48,-24]],'#fff','#a9dcf8','#e8f8ff');face([[-10,-108],[44,-30],[4,-12]],W(.75));face([[4,-12],[26,96],[-34,70]],'rgba(70,160,220,.35)')});
+  cell(FLAKE,()=>{x.strokeStyle='#fff';x.lineWidth=13;for(let i=0;i<6;i++){x.save();x.rotate(i*TAU/6);x.beginPath();x.moveTo(0,0);x.lineTo(0,-106);x.moveTo(-30,-92);x.lineTo(0,-62);x.lineTo(30,-92);x.moveTo(-19,-56);x.lineTo(0,-36);x.lineTo(19,-56);x.stroke();x.restore()}});
+  cell(CRYSTAL,()=>{const s=(x0,w,h,r)=>{x.save();x.translate(x0,112);x.rotate(r);gem([[-w,0],[-w,-h*.72],[0,-h],[w,-h*.72],[w,0]],'#f4fcff','#6cc0ee','#d8f4ff');face([[-w,0],[-w,-h*.72],[0,-h],[-w*.25,-h*.66],[-w*.25,0]],W(.6));face([[w*.45,0],[w*.45,-h*.62],[w,-h*.72],[w,0]],'rgba(40,120,200,.35)');x.restore()};s(-62,22,128,-.32);s(62,22,120,.34);s(-36,27,176,-.12);s(38,26,164,.14);s(0,36,218,0)});
   const t=new T.CanvasTexture(c);t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;return t}
  const cols={},rgb=c=>cols[c]||(cols[c]=new T.Color(c));
  class Sys{
@@ -34,7 +38,7 @@ KILLFX=(()=>{
     // sz: half width, half height, turn, lying flat; pic: atlas cell, how much it adds light
     vertexShader:`attribute vec3 at;attribute vec4 sz,tone;attribute vec2 pic;uniform float K;varying vec2 u;varying vec4 c;varying float ad;
 void main(){float s=sin(sz.z),k=cos(sz.z);vec2 q=position.xy*sz.xy;q=vec2(q.x*k-q.y*s,q.x*s+q.y*k);vec3 p=at;if(sz.w>.5)p+=vec3(q.x,0.,q.y);vec4 m=modelViewMatrix*vec4(p,1.);if(sz.w<.5)m.xy+=q*K;gl_Position=projectionMatrix*m;
-c=tone;if(K==1.)c.a*=smoothstep(12.,55.,-m.z);ad=pic.y;u=(vec2(mod(pic.x,4.),3.-floor(pic.x/4.+.01))+position.xy*.48+.5)*.25;}`,
+c=tone;if(K==1.)c.a*=smoothstep(12.,55.,-m.z);ad=pic.y;u=(vec2(mod(pic.x,4.),${ROWS-1}.-floor(pic.x/4.+.01))+position.xy*.48+.5)*vec2(.25,${1/ROWS});}`,
     fragmentShader:`uniform sampler2D map;uniform float Z;varying vec2 u;varying vec4 c;varying float ad;void main(){vec4 t=texture2D(map,u);float a=t.a*c.a;if(a<.004)discard;gl_FragColor=vec4(t.rgb*c.rgb*a,a*(1.-ad*(1.-Z)));}`}));
    this.m.frustumCulled=false;this.m.renderOrder=6;this.m.userData.keep=true}
   put(o){if(this.l.length<MAX)this.l.push({t:-(o.d||0),x:0,y:0,z:0,vx:0,vy:0,vz:0,s0:5,s1:5,w:1,life:1,col:0xffffff,a:1,ad:0,gr:0,drag:0,r:0,vr:0,fl:0,ph:Math.random()*TAU,flat:0,fi:0,fo:3,wob:0,floor:-1e9,...o})}
@@ -72,6 +76,12 @@ c=tone;if(K==1.)c.a*=smoothstep(12.,55.,-m.z);ad=pic.y;u=(vec2(mod(pic.x,4.),3.-
    for(const[s,c,d,h]of[[60,0x8fe9ff,.25,.32],[44,0xa58bff,.33,.9]])P({c:RING,y:26,s0:8,s1:s,h,r:.35,life:.75,col:c,a:.8,ad:1,fo:1.5,d});
    for(const[c,s,a]of[[0x5a3cff,30,.38],[0x2a9adf,23,.34],[0xff5ad0,19,.25]])P({c:FLAME,x:rnd(-9,9),y:26+rnd(-6,6),s0:10,s1:s,life:1.7,col:c,a,ad:.9,fi:7,fo:1.6,vr:.5,d:.27});
    n(46,()=>P({c:Math.random()<.3?STAR:SPARK,y:26,...ball(118,10),drag:2.5,s0:3.8,s1:1.5,life:rnd(1,2.1),col:pick(C),ad:.85,tw:rnd(4,9),r:rnd(0,1),vr:rnd(-1,1),d:.26}))},
+  frost({P,n,ball,flash,ring,pick}){const d=.46;ring(0xa8e4ff,30,.5,0,.7);P({c:CRYSTAL,y:28,s0:27,s1:27,w:.86,life:d+.05,pop:.22,fo:30,col:0x86c4ea,a:.96});P({c:GLOW,y:26,s0:20,s1:36,life:d+.1,col:0x4fb0ff,a:.28,ad:1,fi:5,fo:6});
+   n(12,()=>P({c:SPARK,x:rnd(-14,14),z:rnd(-10,14),y:rnd(8,52),s0:4,s1:1.5,life:rnd(.25,.45),col:0xffffff,ad:1,fi:6,d:rnd(.05,.35)}));
+   if(!CALM)P({c:GLOW,y:28,s0:24,s1:56,life:.26,col:0xd8f4ff,a:.85,ad:1,fo:1,d});ring(0x8fdcff,68,.6,d);ring(0xffffff,42,.7,d+.05,.7);
+   n(40,()=>P({c:SHARD,y:rnd(14,42),...ball(125,70),drag:1.5,gr:210,s0:rnd(3.5,8.5),s1:3.4,w:.7,life:rnd(1,1.9),col:pick([0xcdeeff,0x8fd0f4,0x5fb0e8]),r:rnd(0,6),vr:rnd(-9,9),fl:rnd(4,10),fo:5,bounce:1.8,lie:1,d}));
+   n(9,()=>P({c:PUFF,y:rnd(8,28),...ball(58,10),drag:2.6,s0:7,s1:rnd(13,19),life:rnd(.8,1.4),col:0xb8def5,a:.3,fi:7,fo:1.5,r:rnd(0,6),vr:rnd(-.7,.7),d}));
+   n(20,()=>P({c:FLAKE,x:rnd(-30,30),z:rnd(-30,30),y:rnd(28,64),vy:rnd(-17,-8),s0:rnd(2,4.2),s1:2,life:rnd(1.4,2.5),col:pick([0xffffff,0xcdf0ff]),a:.95,ad:.3,fi:5,wob:3.500,r:rnd(0,6),vr:rnd(-1.6,1.6),d:d+rnd(0,.35)}))},
   wool({P,n,ball,flash,ring}){flash(0xffeef4,36,24,.25);ring(0xffd9e6,46,.55,0,.7);
    n(20,()=>P({c:PUFF,y:22,...ball(66,26),drag:2.9,gr:-5,s0:5,s1:rnd(8,13),life:rnd(1,1.7),col:Math.random()<.35?0xffe0ea:0xffffff,a:.97,r:rnd(0,6),vr:rnd(-1,1),pop:.2,fo:3.5}));
    P({c:SHEEP,y:24,vy:74,gr:62,s0:14,s1:15,life:2.2,pop:.3,puls:6,fo:5,bounce:15,r:-.12,vr:.12,d:.08});
@@ -94,5 +104,5 @@ c=tone;if(K==1.)c.a*=smoothstep(12.,55.,-m.z);ad=pic.y;u=(vec2(mod(pic.x,4.),3.-
  const thumbs={};
  function thumb_(id){if(!FX[id])return'';if(thumbs[id])return thumbs[id];try{
    if(!cr_){cr_=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});cr_.setSize(240,264,false)}
-   const s=new Sys(1.0001),sc=new T.Scene(),cm=new T.PerspectiveCamera(30,240/264,1,900),at_={ghost:.8,bok:.75,gold:.62,wool:.5,stardust:.55,fire:.5}[id]||.4;s.m.material.uniforms.Z.value=1;sc.add(s.m);s.play(id,0,0,0);s.l=s.l.filter(p=>!p.flat);for(let q=0;q<at_;q+=.02)s.step(.02);cm.position.set(0,42,170);cm.lookAt(0,id=='ghost'?36:31,0);cr_.render(sc,cm);const u=cr_.domElement.toDataURL();s.g.dispose();s.m.material.dispose();return thumbs[id]=u}catch(_){return''}}
+   const s=new Sys(1.0001),sc=new T.Scene(),cm=new T.PerspectiveCamera(30,240/264,1,900),at_={ghost:.8,bok:.75,gold:.62,wool:.5,stardust:.55,fire:.5,frost:.58}[id]||.4;s.m.material.uniforms.Z.value=1;sc.add(s.m);s.play(id,0,0,0);s.l=s.l.filter(p=>!p.flat);for(let q=0;q<at_;q+=.02)s.step(.02);cm.position.set(0,42,170);cm.lookAt(0,id=='ghost'?36:31,0);cr_.render(sc,cm);const u=cr_.domElement.toDataURL();s.g.dispose();s.m.material.dispose();return thumbs[id]=u}catch(_){return''}}
  const A={play,show,thumb:thumb_,main,Sys,FX};KILLFX=A;if(!document.getElementById('shop').hidden)shop();return A})();

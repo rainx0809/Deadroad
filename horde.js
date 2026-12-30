@@ -19,7 +19,7 @@ HORDE=(()=>{
  // everybody still standing
  const players=()=>{const l=me.hp>0?[me]:[];if(S.coop)for(const o of others.values())if(o.hp>0&&all.includes(o))l.push(o);return l};
  const near1=(x,y)=>{let b=null,d=1e9;for(const u of PL)if(u.hp>0){const q=D(u.x-x,u.y-y);if(q<d){d=q;b=u}}return b};
- const ev=(...a)=>{if(S.coop&&hosting){evs.push([++en,...a]);if(evs.length>22)evs.shift()}};
+ const ev=(...a)=>{if(S.coop&&hosting){evs.push([++en,...a]);if(evs.length>40)evs.shift()}};
  function start(info){stop();if(plain||(multi?!S.coop:save.mode!='zombie')||!FUN.on)return;S.on=true;S.bosses=0;S.diff=info&&LEVELS[info.df]?info.df:'easy';hosting=true;order=[];evs=[];en=seenEv=zn=lastZ=qn=0;dmg=new Map();gone=new Map();dirty=false;leadT=sent=lostT=dmgSent=heard=S.t=0;term=0;chief='';PL=[me];size=1;S.wave=0;S.won=false;st='rest';t=3;queue=[];tele=[];booms=[];spawnT=0;id=0;boss=null;quiet=0;moan=2;all=[me];zone={x:M/2,y:M/2,r:M*.74};
   // the player starts in the open middle part of the map
   for(let i=0;i<80;i++){const p=spot();if(D(p.x-M/2,p.y-M/2)<520&&!pocket(p.x,p.y,p.z)){Object.assign(me,p);break}}
@@ -104,7 +104,7 @@ HORDE=(()=>{
  const cry=e=>{if(SND&&SND.ok)SND.play('ow_M',{x:e.x,y:e.y,z:e.z||0,r:1100,v:1,rate:.45,var:.1})};
  /* index.html reports everyone who falls */
  function died(e,k){if(e===me){if(S.coop){dead.hidden=false;setScope(false);aim=null;mouse.down=false;fireT=null;duck=false}return}if(!e.zb)return;if(e.pup){if(!e.lost){count_(e);gone.set(e.zi,S.t)}}
-  const own=!!k&&k.by===me;if(e.zb=='boom'&&!(e.fuse<=0))booms.push({x:e.x,y:e.y,z:e.z,by:own?me:e.fz?e:S.coop?null:e});if(e.boss){S.bosses=Math.max(S.bosses,[4,7,10].filter(w=>w<=S.wave).length);boss=null;shake(1);burst(e.x,e.y,150,0xffd34d);if(hosting)for(const o of all)if(o.zb&&!o.boss&&o!==e&&o.hp>0)o.blind=2}}
+  const own=!!k&&k.by===me;if(S.coop&&hosting&&k&&k.by&&!k.by.zb&&!e.lost)ev('k',e.zi,own?myTag:k.by.tag||'');if(e.zb=='boom'&&!(e.fuse<=0))booms.push({x:e.x,y:e.y,z:e.z,by:own?me:e.fz?e:S.coop?null:e});if(e.boss){S.bosses=Math.max(S.bosses,[4,7,10].filter(w=>w<=S.wave).length);boss=null;shake(1);burst(e.x,e.y,150,0xffd34d);if(hosting)for(const o of all)if(o.zb&&!o.boss&&o!==e&&o.hp>0)o.blind=2}}
  function tick(dt){S.t=(S.t||0)+dt;if(S.coop)net(dt);PL=players();
   for(const b of booms.splice(0))explode({type:'g',x:b.x,y:b.y,z:(b.z||0)+14,by:b.by||{name:'동료'},m:new T.Object3D(),k:b.by===me?.7:.95*df().hit/Math.max(.2,fair(me,b.by||me)),r:.6});
   tele=tele.filter(q=>{q.t-=dt;if(q.t<=0){scene.remove(q.m);ACT[q.act](q);return false}grow(q);return true});
@@ -142,7 +142,8 @@ HORDE=(()=>{
    e.nx=x;e.ny=y;e.nz=z;e.na=an;e.ammo=1e6-am;if((f&1)&&!e.fs)FUN.ban('기절!','지금 공격하세요','r1');e.fs=f&1;e.fz=f&2;
    // own hits show at once; the word of the leading device wins when it is lower, or after it has had time to hear about them
    count_(e);if(hp<e.hp||S.t-(e.ht||0)>.7){e.hp=e.lhp=hp;e.ht=S.t}}
-  for(const e of zs())if(e.pup&&!here.has(e.zi)&&e.hp>0){e.lost=true;e.hp=0;e.last={by:o,w:'r',head:false}}
+  const kb=new Map(Array.isArray(q.ze)?q.ze.filter(v=>Array.isArray(v)&&v[1]=='k').map(v=>[v[2],v[3]]):[]);
+  for(const e of zs())if(e.pup&&!here.has(e.zi)&&e.hp>0){const t=kb.get(e.zi),by=t===myTag?me:byTag(t);e.lost=true;e.hp=0;e.last={by:by||o,w:'r',head:false,nofx:!by}}
   if(Array.isArray(q.ze))for(const v of q.ze){if(!Array.isArray(v)||!(v[0]>seenEv))continue;seenEv=v[0];const n=v.slice(3).every(Number.isFinite);
    if(v[1]=='w'&&ACT.hasOwnProperty(v[2])&&n){const[, , act,x,y,r,a,T_,zi]=v;warn({act,x,y,r:act=='r'?0:Math.min(260,r),a,T:Math.max(.2,Math.min(3,T_)),zi})}
    else if(v[1]=='s'&&n)spit(byId(v[2]),...v.slice(3,9));else if(v[1]=='b'&&v[3]===myTag&&Number.isFinite(v[4])&&live()){const e=byId(v[2]);bite(e,Math.min(60,v[4]));if(v[5]>0)push_(e,Math.min(500,v[5]))}}}
@@ -150,4 +151,5 @@ HORDE=(()=>{
  let shown='';
  function hud(){const rest=st=='rest',a=rest?(S.wave?'다음 웨이브':'시작까지'):`웨이브 ${S.wave} / ${LAST}`,b=rest?Math.max(1,Math.ceil(t))+'초':String((hosting?queue.length:qn)+zs().length);if(a+b===shown)return;shown=a+b;bar.firstChild.textContent=a;bar.lastChild.textContent=b;bar.classList.toggle('rest',rest)}
  function map(g,k){if(!S.on)return;for(const e of all)if(e.zb&&!e.boss){g.fillStyle='#8be05a';g.beginPath();g.arc(e.x*k,e.y*k,4.5,0,7);g.fill()}g.strokeStyle='#ff3b30';g.lineWidth=3;if(S.coop){g.fillStyle='#4db4ff';for(const u of PL)if(u!==me){g.beginPath();g.arc(u.x*k,u.y*k,6,0,7);g.fill()}}for(const q of tele)if(q.r){g.beginPath();g.arc(q.x*k,q.y*k,q.r*k,0,7);g.stroke()}}
- return Object.assign(S,{start,stop,skip,peer,brain,died,tick,map,dbg:{get st(){return st},get tele(){return tele},get queue(){return queue},add:add_,jump(w){S.wave=w-1;all=all.filter(e=>!e.zb);queue=[];tele.forEach(q=>scene.remove(q.m));tele=[];st='rest';t=.1},get boss(){return boss},get hosting(){return hosting},get st_(){return[st,t,qn]},dmg:()=>dmg}})})();
+ const cast=()=>[0,1].flatMap(s=>FITS_.map(fit=>({fit,sx:s?'f':'m',bot:true}))).concat(Object.values(BOSS));
+ return Object.assign(S,{cast,start,stop,skip,peer,brain,died,tick,map,dbg:{get st(){return st},get tele(){return tele},get queue(){return queue},add:add_,jump(w){S.wave=w-1;all=all.filter(e=>!e.zb);queue=[];tele.forEach(q=>scene.remove(q.m));tele=[];st='rest';t=.1},get boss(){return boss},get hosting(){return hosting},get st_(){return[st,t,qn]},dmg:()=>dmg}})})();

@@ -8,9 +8,14 @@ RIG=(()=>{
  const H=0,SP=1,CH=2,NK=3,HD=4,LS=5,LU=6,LL=7,LH=8,RS=9,RU=10,RL=11,RH=12,LT=13,LK=14,LF=15,RT=16,RK=17,RF=18;
  if(T&&location.protocol!='file:')fetch(url('geo.bin')).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>{const n=new Uint32Array(b,4,1)[0];hdr=JSON.parse(new TextDecoder().decode(new Uint8Array(b,8,n)));bin={b,o:8+n};stamp++}).catch(()=>{failed=true});
  const view=(A,o,n)=>new A(bin.b,bin.o+o,n);
- function tex(f){let t=tx[f];if(!t){t=tx[f]={ok:false,t:null};const i=new Image();i.onload=()=>{const q=t.t=new T.Texture(i);q.flipY=false;q.anisotropy=4;q.generateMipmaps=true;q.minFilter=T.LinearMipmapLinearFilter;q.needsUpdate=true;t.ok=true;stamp++};i.onerror=()=>{t.bad=true};i.src=url(f)}return t}
+ function tex(f){let t=tx[f];if(!t){t=tx[f]={ok:false,t:null};const i=new Image();if(calm_)i.fetchPriority='low';i.onload=()=>{const q=t.t=new T.Texture(i);q.flipY=false;q.anisotropy=4;q.generateMipmaps=true;q.minFilter=T.LinearMipmapLinearFilter;q.needsUpdate=true;t.ok=true;stamp++;/* onto the graphics card now, not in the middle of a fight */if(want.has(f)&&ren&&ren.initTexture)try{ren.initTexture(q)}catch(_){}};i.onerror=()=>{t.bad=true;setTimeout(()=>{if(tx[f]===t)delete tx[f]},6e3)};i.src=url(f)}return t}
+ let calm_=false;const want=new Set();
  const id=f=>LOOKS[f]?f:'basic',files=(f,s,team)=>['o_'+(id(f)=='basic'&&team==0xe4574c?'red':id(f)=='hanbok'?'hanbok_'+s:id(f))+'.webp',...(PLUSH[id(f)]?[]:['h_'+id(f)+'_'+s+'.webp'])];
  const ready=(f,s,team)=>{if(!hdr)return false;const a=files(f,s,team).map(tex);return a.every(x=>x.ok)};
+ /* fetch looks before they are needed: [outfit, sex, team colour]. The match waits a moment for the ones asked for with `now` */
+ let wait_=new Set();
+ function preload(l,now){if(!T||failed||location.protocol=='file:')return;const s=new Set();for(const[f,x,t]of l)for(const q of files(f,x,t))s.add(q);calm_=!now;for(const f of s){want.add(f);tex(f)}calm_=false;if(now)wait_=s}
+ const loading=()=>!failed&&(!hdr||[...wait_].some(f=>tx[f]&&!tx[f].ok&&!tx[f].bad));
  /* one geometry per body+head pair: group 0 body, group 1 head, near and far index share the vertices */
  function geom(bn,hn,far){const k=bn+hn,c=gs[k]||(gs[k]=build(bn,hn));return c[far?1:0]}
  function build(bn,hn){const a=hdr.mesh[bn],h=hdr.mesh[hn],n=a.n+h.n,P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2),J=new Uint16Array(n*4),W=new Float32Array(n*4),Y=new Float32Array(n).fill(-99),D=new Uint8Array(n),B=new Float32Array(n*3),Q=new Float32Array(n*3),hj=a.B[HD];
@@ -132,4 +137,4 @@ RIG=(()=>{
   else{if(r.skirt)drape(r,.05,0,0);b[H].position.y=B[H][1]-.5*e;b[H].rotation.set(0,0,-.06*e);b[LT].rotation.set(.07,0,.12*e);b[LK].rotation.z=-.2*e;b[RT].rotation.set(-.07,0,.04);b[RK].rotation.z=-.12*e;b[SP].rotation.set(0,0,-.16*e);b[CH].rotation.set(0,0,(-.2+q*.02)*e);b[NK].rotation.z=-.2*e;b[HD].rotation.set(0,(calm?0:Math.sin(t*.8+k)*.16)*e,.16*e);reach(r,1,[3.2,19.5,5.6],[-.6,-.3,1],[.25,-1,0],[0,0,-1]);reach(r,-1,[3.2,19.5,-5.6],[-.6,-.3,-1],[.25,-1,0],[0,0,1])}
   face(r,t,.35*e,calm)}
  const lod=(r,far)=>{if(r.fine||far===r.far)return;r.far=far;r.me.geometry=geom(r.bn,r.hn,far)};
- return{ready,make,move,idle,cheer,slump,heroPose,lod,get stamp(){return stamp},get failed(){return failed},b:{H,CH,HD,LU,RU}}})();
+ return{ready,preload,loading,make,move,idle,cheer,slump,heroPose,lod,get stamp(){return stamp},get failed(){return failed},b:{H,CH,HD,LU,RU}}})();
