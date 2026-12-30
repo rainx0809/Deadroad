@@ -20,7 +20,7 @@ HORDE=(()=>{
  const players=()=>{const l=me.hp>0?[me]:[];if(S.coop)for(const o of others.values())if(o.hp>0&&all.includes(o))l.push(o);return l};
  const near1=(x,y)=>{let b=null,d=1e9;for(const u of PL)if(u.hp>0){const q=D(u.x-x,u.y-y);if(q<d){d=q;b=u}}return b};
  const ev=(...a)=>{if(S.coop&&hosting){evs.push([++en,...a]);if(evs.length>40)evs.shift()}};
- function start(info){const rd=S.raid;stop();if(plain||(multi?!S.coop:save.mode!=(rd?'boss':'zombie'))||!FUN.on)return;S.raid=rd;S.LAST=rd?3:LAST;S.on=true;downT=0;S.bosses=0;S.diff=info&&LEVELS[info.df]?info.df:'easy';hosting=true;order=[];evs=[];en=seenEv=zn=lastZ=qn=0;dmg=new Map();gone=new Map();dirty=false;leadT=sent=lostT=dmgSent=heard=S.t=0;term=0;chief='';PL=[me];size=1;S.wave=0;S.won=false;st='rest';t=3;queue=[];tele=[];booms=[];spawnT=0;id=0;boss=null;quiet=0;moan=2;all=[me];zone={x:M/2,y:M/2,r:M*.74};
+ function start(info){const rd=S.raid;stop();if(plain||(multi?!S.coop:save.mode!=(rd?'boss':'zombie'))||!FUN.on)return;S.raid=rd;S.LAST=rd?3:LAST;S.on=true;downT=0;S.bosses=0;S.diff=info&&LEVELS[info.df]?info.df:'easy';hosting=true;order=[];evs=[];en=seenEv=zn=lastZ=qn=0;dmg=new Map();gone=new Map();dirty=false;leadT=sent=lostT=dmgSent=heard=S.t=0;term=0;chief='';PL=[me];size=1;S.bt=-9;S.wave=0;S.won=false;st='rest';t=3;queue=[];tele=[];booms=[];spawnT=0;id=0;boss=null;quiet=0;moan=2;all=[me];zone={x:M/2,y:M/2,r:M*.74};
   // the player starts in the open middle part of the map
   for(let i=0;i<80;i++){const p=spot();if(D(p.x-M/2,p.y-M/2)<520&&!pocket(p.x,p.y,p.z)){Object.assign(me,p);break}}
   if(rd){RAID.start();const[x,y]=WORLD.start(5);Object.assign(me,{x,y,z:ground(x,y)});t=2.2}
@@ -51,7 +51,8 @@ HORDE=(()=>{
  // true when a hit from `by` must not count here: zombies are hurt only by this device's player, players only by zombies and themselves
  const skip=(h,by)=>S.on&&!!by&&(h.zb?by!==me:by!==h&&!by.zb);
  const hit=(e,u,d,push)=>{if(u===me){bite(e,d);if(push)push_(e,push)}else if(u)ev('b',e.zi,u.tag,d,push||0)};
- function bite(e,d){if(!live())return;const k=FUN.take(me,d*df().hit*(S.raid?.8:1),e);if(me.hp>0&&k>0)me.last={by:e,w:'zb',head:false};me.hp-=k;shake(Math.min(.5,.12+d/90));sound('hit',e.x,e.y)}
+ function bite(e,d){if(!live())return;let c=1;if(S.raid){const n=S.t-(S.bt||0);c=n>=0&&n<.45?.35:1;if(c==1)S.bt=S.t}// boss battle: hits landing together do not stack up
+  const k=FUN.take(me,d*c*(S.raid?RAID.hit():df().hit),e);if(me.hp>0&&k>0)me.last={by:e,w:'zb',head:false};me.hp-=k;shake(Math.min(.5,.12+d/90));sound('hit',e.x,e.y)}
  const push_=(e,v)=>{const a=Math.atan2(me.y-e.y,me.x-e.x);me.mx=Math.cos(a)*v;me.my=Math.sin(a)*v;if(me.vz==0)me.vz=150};
  /* a red mark on the ground that turns into an attack after T seconds */
  let MR,MF,GR,GP;
@@ -104,13 +105,13 @@ HORDE=(()=>{
  const ACT={r(q){const e=all.find(e=>e.zi===q.zi);if(e&&!e.pup){e.dash=.86;e.da=q.a;e.hitme=[];e.ammo--}if(e){sound('slide');cry(e)}},
   q(q){burst(q.x,q.y,q.r,0xc07aff);sound('hit',q.x,q.y);if(live()&&D(me.x-q.x,me.y-q.y)<q.r&&me.z-q.gz<70)bite(byId(q.zi),24)},
   g(q){const e=byId(q.zi),d=D(me.x-q.x,me.y-q.y);shake(d<700?1:.3);burst(q.x,q.y,q.r,0xffa04a);sound('land',q.x,q.y);sound('g',q.x,q.y);if(!live()||d>=q.r)return;if(me.z-floorAt(me.x,me.y,me.z)<9&&Math.abs(me.z-q.gz)<70){bite({...e,x:q.x,y:q.y},38);push_({x:q.x,y:q.y},300)}else FUN.ban('점프 성공!','','r1')}};
- for(const k of['st','sl','ms','ch','lz','er'])ACT[k]=q=>S.raid&&RAID.ACT[k](q);
+ for(const k of['st','sl','ms','ch','lz','er','rg'])ACT[k]=q=>S.raid&&RAID.ACT[k](q);
  const cry=e=>{if(SND&&SND.ok)SND.play('ow_M',{x:e.x,y:e.y,z:e.z||0,r:1100,v:1,rate:.45,var:.1})};
  /* index.html reports everyone who falls */
  function died(e,k){if(e===me){if(S.coop){dead.hidden=false;dead.lastChild.textContent=S.raid?'잠시 뒤 다시 일어납니다. 동료가 버텨야 해요':'동료가 이번 웨이브를 막으면 되살아나요';downT=0;setScope(false);aim=null;mouse.down=false;fireT=null;duck=false}return}if(!e.zb)return;if(e.zb=='gen')RAID.broke(e);if(e.zb=='titan'){if(!S.bosses)RAID.dead(e);S.bosses=1;boss=null}if(e.pup){if(!e.lost){count_(e);gone.set(e.zi,S.t)}}
   const own=!!k&&k.by===me;if(S.coop&&hosting&&k&&k.by&&!k.by.zb&&!e.lost)ev('k',e.zi,own?myTag:k.by.tag||'');if(e.zb=='boom'&&!(e.fuse<=0))booms.push({x:e.x,y:e.y,z:e.z,by:own?me:e.fz?e:S.coop?null:e});if(e.boss&&!S.raid){S.bosses=Math.max(S.bosses,[4,7,10].filter(w=>w<=S.wave).length);boss=null;shake(1);burst(e.x,e.y,150,0xffd34d);if(hosting)for(const o of all)if(o.zb&&!o.boss&&o!==e&&o.hp>0)o.blind=2}}
  function tick(dt){S.t=(S.t||0)+dt;if(S.coop)net(dt);PL=players();
-  for(const b of booms.splice(0))explode({type:'g',x:b.x,y:b.y,z:(b.z||0)+14,by:b.by||{name:'동료'},m:new T.Object3D(),k:b.by===me?.7:.95*df().hit/Math.max(.2,fair(me,b.by||me)),r:.6});
+  for(const b of booms.splice(0))explode({type:'g',x:b.x,y:b.y,z:(b.z||0)+14,by:b.by||{name:'동료'},m:new T.Object3D(),k:b.by===me?.7:(S.raid?.42*RAID.hit():.95*df().hit)/Math.max(.2,fair(me,b.by||me)),r:.6});
   if(S.raid)RAID.tick(dt);
   tele=tele.filter(q=>{q.t-=dt;if(q.t<=0){scene.remove(q.m);ACT[q.act](q);return false}grow(q);return true});
   if(me.hp<=0){if(!S.coop){end('탈락','');return}
@@ -119,7 +120,8 @@ HORDE=(()=>{
   if((moan-=dt)<0){moan=1.4+rnd(2.4);const l=zs().filter(e=>D(e.x-me.x,e.y-me.y)<520),e=l[l.length*Math.random()|0];if(e&&SND&&SND.ok)SND.play(e.sx=='f'?'ow_F':'ow_M',{x:e.x,y:e.y,z:e.z||0,r:560,v:.5,rate:.42+rnd(.16)})}
   if(st=='won'){if(S.raid&&!RAID.done){hud();return}if(FUN.win(dt))end('우승','');return}
   if(!hosting){if(st=='rest')t-=dt;hud();return}
-  if(S.raid&&st=='fight'){if(!boss){for(const e of all)if(e.zb)e.hp=0,e.last=null;all=all.filter(e=>!e.zb);relief(S.LAST)}else if(RAID.step(boss,S.wave)){S.wave++;clearTele();boss.cast=boss.dash=boss.stun=0;boss.go=boss.sweep=false;boss.next=2.2;boss.seq=0;RAID.gens(size,S.coop?S.diff:save.diff,S.wave,()=>++id);announce(S.wave);for(let i=0;i<Math.min(6,({easy:1,norm:2,hard:3}[S.coop?S.diff:save.diff]||1)+size);i++)add_(i%3==2?'boom':'run')}hud();return}
+  if(S.raid&&st=='fight'){if(!boss){for(const e of all)if(e.zb)e.hp=0,e.last=null;all=all.filter(e=>!e.zb);relief(S.LAST)}else if(RAID.step(boss,S.wave)){S.wave++;clearTele();boss.cast=boss.dash=boss.stun=0;boss.go=boss.sweep=false;boss.next=2.2;boss.seq=0;S.rt=0;RAID.gens(size,S.coop?S.diff:save.diff,S.wave,()=>++id);announce(S.wave);for(let i=0;i<Math.min(6,({easy:1,norm:2,hard:3}[S.coop?S.diff:save.diff]||1)+size);i++)add_(i%3==2?'boom':'run')}else if(S.wave>1&&(S.rt=(S.rt||0)+dt)>({norm:24,hard:17}[S.coop?S.diff:save.diff]||34)){// reinforcements
+   S.rt=0;if(zs().filter(e=>e.zb!='gen'&&e.zb!='titan').length<3+size)for(let i=0;i<1+size;i++)add_(i%3==1?'boom':'run')}hud();return}
   const n=zs().length;
   if(st=='rest'){if((t-=dt)<=0)wave();hud();return}
   if(queue.length&&(spawnT-=dt)<0&&n<CAP()){spawnT=n<4?.25:Math.max(.35,1.15-S.wave*.07)/(1+.3*(size-1));add_(queue.shift())}

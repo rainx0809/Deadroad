@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-5.0.1-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-5.1.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -71,9 +71,12 @@
 | 공격 | 피하는 법 |
 |:--|:--|
 | 내려찍기 · 미사일 | 빨간 원 밖으로 나가고, 퍼지는 충격파는 점프로 넘으세요 |
+| 연속 충격파 | 퍼지는 고리 세 개를 박자에 맞춰 차례로 뛰어넘으세요 |
 | 돌진 | 길에서 비키세요. 기둥에 박으면 기절합니다 |
 | 노심 광선 (2단계부터) | 기둥 뒤에 숨으세요 |
 | 바닥 분출 (2단계부터) | 바닥이 달아오르면 초록 테두리 발판 위로 올라가세요 |
+
+2단계부터는 공격이 쉬지 않고 이어집니다. 내려찍기 뒤에 또 내려찍기가 오고, 3단계 광선에는 미사일이 함께 쏟아집니다. 보통과 어려움에서는 움직이는 방향을 예측해 내려찍고, 마지막 체력에서는 과부하로 더 빨라집니다. 저절로 회복되는 양이 적으니 구급상자를 챙기세요.
 
 2단계와 3단계는 보호막과 함께 시작합니다. 가장자리의 축전기 4개를 부수면 보호막이 깨지고 거신이 잠시 기절합니다. 친구와 할 때 쓰러지면 잠시 뒤 다시 일어나지만, 모두 쓰러지면 끝납니다.
 
@@ -293,7 +296,8 @@ train.js        기차역의 급행열차
 menu.js         메뉴 연출: 등장, 맵 전환, 캐릭터 반응, 창 전환, 구매·코인 효과, 출격 셔터, 감상 모드
 team.js         5대5 팀전, 점령전, 무기전: 진영, 부활, 점수, 거점, 방에서 봇 동기화
 horde.js        좀비 막기: 웨이브, 좀비 5종, 보스 3종, 친구와 협동
-boss.js         보스전: 전용 전장, 고철 거신 모델과 움직임, 공격 6종, 단계
+getfx.js        아이템 획득 연출
+boss.js         보스전: 전용 전장, 고철 거신 모델과 움직임, 공격 7종, 단계
 logo/           로고 원본(SVG)과 앱 아이콘
 killfx.js       처치 효과 그림과 움직임
 aims.js         조준점 17종 그림과 움직임

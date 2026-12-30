@@ -1,4 +1,4 @@
-/* Boss battle (save.mode "boss", alone or up to four friends): one giant machine in an arena of its own (map 5 in world.js).
+/* Boss battle (save.mode "boss", alone or up to four friends): one giant machine in an arena of its own (map 6 in world.js).
    Runs on top of horde.js, which brings the co-op messages, the red marks, supplies and revival; this file adds the machine:
    its model, its thinking (only on the device that runs the match), its attacks (every device judges its own player), the
    shield between the stages and the look of the arena. Three stages; stages 2 and 3 start with a shield fed by four generators. */
@@ -11,8 +11,10 @@ RAID=(()=>{
 body.raidsh #boss i{background:linear-gradient(90deg,#2a7ad8,#8fe0ff)!important}body.raid #boss>div{position:relative}body.raid #boss>div::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 33%,#fff 33% 33.6%,#0000 33.6% 66.4%,#fff 66.4% 67%,#0000 67%)}
 @media(prefers-reduced-motion:reduce){#rtitle b,#rtitle i,#rtitle s{animation:none}}`;document.head.append(st);
  const title=mk('div');title.id='rtitle';title.hidden=true;title.append(mk('i','','보스 출현'),mk('b','',NAME),mk('s'));document.body.append(title);
- const HP={titan:8000,gen:210},DFH={easy:.8,norm:1.15,hard:1.5};
- let shocks=[],beams=[],hot=null,wreck=null,landed=false,lastHp=0,xp=0,sec=0,titleT=0,said='',lava=null,crack=null,streams=[],cur=null,meT=0,pushT=0;
+ const HP={titan:13000,gen:330},DFH={easy:.8,norm:1.15,hard:1.5},df=()=>HORDE.coop?HORDE.diff:save.diff||'easy',of=o=>o[df()]??o.easy;
+ // easy, norm, hard. HIT: damage to players, REST: recovery out of combat, PACE: length of the warnings, WAIT: breath between attacks, DOWN: how long it stays stunned
+ const HIT={easy:.9,norm:1.35,hard:1.75},REST={easy:{rest:3.5,heal:6,cap:75},norm:{rest:5,heal:4,cap:50},hard:{rest:6,heal:3,cap:35}},PACE={easy:1.15,norm:1,hard:.88},WAIT={easy:1,norm:.75,hard:.6},DOWN={easy:1,norm:.8,hard:.65};
+ let shocks=[],beams=[],hot=null,wreck=null,landed=false,lastHp=0,xp=0,sec=0,titleT=0,said='',lava=null,crack=null,streams=[],cur=null,meT=0,pushT=0,raged=false;
  const G=()=>all.filter(e=>e.zb=='gen'&&e.hp>0),boss=()=>all.find(e=>e.zb=='titan'&&e.hp>0),turn=(e,a,k)=>{e.a+=Math.atan2(Math.sin(a-e.a),Math.cos(a-e.a))*Math.min(1,k)},rnd=n=>Math.random()*n;
  const shield=()=>G().length>0,coreZ=h=>h.stun>0||h.fs?128:182;
  /* ---------- hits ---------- */
@@ -22,24 +24,31 @@ body.raidsh #boss i{background:linear-gradient(90deg,#2a7ad8,#8fe0ff)!important}
  function core(h,s){const l=Math.hypot(s.vx,s.vy)||1,dx=s.vx/l,dy=s.vy/l;if(dx*Math.cos(h.a)+dy*Math.sin(h.a)>-.35)return false;const x=h.x+Math.cos(h.a)*52-s.x,y=h.y+Math.sin(h.a)*52-s.y,k=x*dx+y*dy;return k>-30&&Math.abs(x*dy-y*dx)<27&&Math.abs(s.z+s.vz/l*k-(h.z||0)-coreZ(h))<27}
  const make=(zi,ki,hp,mhp)=>{const t=ki==8;return{zb:t?'titan':'gen',zi,ki,bot:true,name:t?NAME:'축전기',tag:'z'+zi,hp,mhp,lhp:hp,ar:0,w:'zb',ammo:1e6,rl:0,cd:9,a:0,x:C,y:C,z:0,vz:0,t:0,c:false,big:t?BIG:1.5,sp:78,at:1,wind:0,age_:0,seq:0,next:1.6,dash:0,cast:0,stun:0,boss:t,bd:26,fit:'basic',hat:'none'}};
  /* ---------- thinking, on the running device only ---------- */
- const PLAN={1:['sl','ms','ch','sl','ms','st'],2:['lz','sl','ms','er','ch','ms'],3:['er','ms','lz','ch','sl','lz','ms']};
+ const PLAN={1:['sl','ms','ch','rg','sl','ms','st'],2:['lz','sl','rg','ms','er','ch','ms'],3:['er','sl','lz','rg','ch','ms','lz','sl']};
+ // what follows at once, without a breath in between: [stage 1, 2, 3], one step further on hard
+ const COMBO={sl:[[],['sl'],['sl','sl'],['sl','sl','ms']],ch:[[],['st'],['ch','st'],['ch','ch','st']],ms:[[],[],['sl'],['sl','sl']],st:[[],['ms'],['rg'],['rg','sl']]};
+ const rage=e=>HORDE.wave>2&&!shield()&&e.hp<e.mhp/6;
  function brain(e,dt){e.vz=0;if(e.zb=='gen')return;e.age_+=dt;const w=Math.min(3,HORDE.wave)||1;
   if(e.age_<ENT){const k=e.age_/ENT;e.z=900*(1-k*k);if(e.age_+dt>=ENT)e.z=0;return}e.z=0;
   const l=H.players();let u=null,b=1e9;for(const p of l){const d=D(p.x-e.x,p.y-e.y);if(d<b){b=d;u=p}}if(!u)return;const face=Math.atan2(u.y-e.y,u.x-e.x);
   if(e.stun>0){e.stun-=dt;return}
-  if(e.dash>0){e.dash-=dt;const v=640*dt,x=e.x+Math.cos(e.a)*v,y=e.y+Math.sin(e.a)*v;for(const p of l)if(!e.hitme.includes(p)&&D(p.x-x,p.y-y)<84&&(p.z||0)<120){e.hitme.push(p);H.hit(e,p,30,460)}
-   if(walls.some(q=>q.m=='pylon'&&x>q.x-46&&x<q.x+q.w+46&&y>q.y-46&&y<q.y+q.h+46)){e.dash=0;e.stun=4.2;e.next=1.2;ban_('기둥에 충돌!','지금입니다. 가슴의 노심을 쏘세요','r2');shake(.8);sound('g',e.x,e.y);return}
-   if(D(x-C,y-C)>455){e.dash=0;e.next=1.2;return}e.x=x;e.y=y;return}
+  if(e.dash>0){e.dash-=dt;const v=640*dt,x=e.x+Math.cos(e.a)*v,y=e.y+Math.sin(e.a)*v;for(const p of l)if(!e.hitme.includes(p)&&D(p.x-x,p.y-y)<84&&(p.z||0)<120){e.hitme.push(p);H.hit(e,p,38,460)}
+   if(walls.some(q=>q.m=='pylon'&&x>q.x-46&&x<q.x+q.w+46&&y>q.y-46&&y<q.y+q.h+46)){e.dash=0;e.stun=4.2*of(DOWN);e.next=1;e.chain=[];ban_('기둥에 충돌!','지금입니다. 가슴의 노심을 쏘세요','r2');shake(.8);sound('g',e.x,e.y);return}
+   if(D(x-C,y-C)>455){e.dash=0;e.next=e.chain&&e.chain.length?.15:1.2*of(WAIT);return}e.x=x;e.y=y;return}
   if(e.cast>0){e.cast-=dt;if(e.sweep){const s=beams[beams.length-1];if(s&&s.zi===e.zi)turn(e,s.a,dt*9)}else if(e.track)turn(e,face,dt*3);if(e.cast<=0){e.sweep=false;if(e.go){e.go=false;e.dash=1.3;e.hitme=[]}}return}
   // back toward the middle, and toward whoever is nearest, never among the pillars
   turn(e,face,dt*2.6);const R0=D(e.x-C,e.y-C);let tx=u.x,ty=u.y;if(R0>300){tx=C;ty=C}if(b>170||R0>300){const a=Math.atan2(ty-e.y,tx-e.x),v=(e.sp+w*12)*dt*(FUN.pace?Math.max(.5,FUN.pace(e)):1),x=e.x+Math.cos(a)*v,y=e.y+Math.sin(a)*v;if(R0>300||D(x-C,y-C)<296){e.x=x;e.y=y}}
-  if((e.next-=dt)>0)return;const L=PLAN[w];let k=L[e.seq++%L.length];if(shield()&&(k=='ch'||k=='er'))k='ms';if(b<150&&k!='er'&&rnd(1)<.6)k='st';attack(e,k,u,l,w)}
- function attack(e,k,u,l,w){const F=[1,1,.92,.84][w]*({easy:1.3,norm:1.12,hard:.95}[HORDE.coop?HORDE.diff:save.diff]||1.3),W=q=>H.warn({zi:e.zi,...q});e.act_=k;e.next=[0,2.1,1.7,1.15][w];e.track=false;
+  if((e.next-=dt)>0)return;const L=PLAN[w];let k;if(e.chain&&e.chain.length)k=e.chain.shift();else{k=L[e.seq++%L.length];if(shield()&&(k=='ch'||k=='er'))k='ms';if(b<150&&k!='er'&&rnd(1)<.6)k='st';e.chain=shield()?[]:[...((COMBO[k]||[])[w-1+(df()=='hard'?1:0)]||[])]}attack(e,k,u,l,w);if(e.chain.length)e.next=.12}
+ function attack(e,k,u,l,w){const F=[1,1,.92,.84][w]*of(PACE)*(rage(e)?.85:1),W=q=>H.warn({zi:e.zi,...q});e.act_=k;e.next=[0,1.7,1.4,1][w]*of(WAIT)*(rage(e)?.5:1);e.track=false;
   if(k=='st'){e.cast=.95*F;W({act:'st',x:e.x,y:e.y,r:165,T:.95*F})}
-  if(k=='sl'){e.cast=1.25*F+.5;const d=D(u.x-e.x,u.y-e.y),q=Math.min(d,330)/(d||1);W({act:'sl',x:e.x+(u.x-e.x)*q,y:e.y+(u.y-e.y)*q,r:140,T:1.25*F})}
-  if(k=='ms'){e.cast=1.1;e.track=true;const n=2+w*2+l.length;for(let i=0;i<n;i++){const o=l[i%l.length],f=i<l.length,g=i<l.length*2&&!f,a=rnd(TA),r=f?0:90+rnd(230);let x=o.x+(g?(o.mx||0)*.9:Math.cos(a)*r),y=o.y+(g?(o.my||0)*.9:Math.sin(a)*r);const D_=D(x-C,y-C);if(D_>620){x=C+(x-C)*620/D_;y=C+(y-C)*620/D_}W({act:'ms',x,y,r:72,T:1.35+i*.13})}}
+  if(k=='sl'){// aims where the player is heading, except on easy
+   const T_=1.2*F,v=of({easy:0,norm:.35,hard:.45}),X=u.x+Math.max(-150,Math.min(150,(u.mx||0)*v)),Y=u.y+Math.max(-150,Math.min(150,(u.my||0)*v)),d=D(X-e.x,Y-e.y),q=Math.min(d,430)/(d||1);e.cast=T_+.4;W({act:'sl',x:e.x+(X-e.x)*q,y:e.y+(Y-e.y)*q,r:140,T:T_})}
+  if(k=='rg'){e.cast=1*F+2.1;W({act:'rg',x:e.x,y:e.y,r:150,T:1*F})}
+  if(k=='ms'){e.cast=1.1;e.track=true;const n=of({easy:3,norm:5,hard:7})+w*2+l.length;for(let i=0;i<n;i++){const o=l[i%l.length],f=i<l.length,g=i<l.length*2&&!f,a=rnd(TA),r=f?0:90+rnd(230);let x=o.x+(g?(o.mx||0)*.9:Math.cos(a)*r),y=o.y+(g?(o.my||0)*.9:Math.sin(a)*r);const D_=D(x-C,y-C);if(D_>620){x=C+(x-C)*620/D_;y=C+(y-C)*620/D_}W({act:'ms',x,y,r:76,T:Math.max(.95,1.3*F)+i*.12})}}
   if(k=='ch'){e.cast=1.3*F;e.go=true;const a=Math.atan2(u.y-e.y,u.x-e.x);e.a=a;W({act:'ch',x:e.x,y:e.y,a,T:1.3*F})}
-  if(k=='lz'){const s=rnd(1)<.5?-1:1,a=Math.atan2(u.y-e.y,u.x-e.x)-s*1.15;e.cast=1.6+2.7;e.sweep=true;e.a=a;W({act:'lz',x:e.x,y:e.y,a,r:s*(w>2?2:1),T:1.6})}
+  if(k=='lz'){const s=rnd(1)<.5?-1:1,a=Math.atan2(u.y-e.y,u.x-e.x)-s*1.15;e.cast=1.6+2.7;e.sweep=true;e.a=a;W({act:'lz',x:e.x,y:e.y,a,r:s*(w>2?2:1),T:1.6});
+   // hiding behind a pillar is not a rest: missiles come down around everyone
+   if(w>2||of({easy:0,norm:0,hard:1}))for(let i=0;i<of({easy:2,norm:4,hard:6});i++){const o=l[i%l.length],t=rnd(TA),r=30+rnd(150);let x=o.x+Math.cos(t)*r,y=o.y+Math.sin(t)*r;const q=D(x-C,y-C);if(q>620){x=C+(x-C)*620/q;y=C+(y-C)*620/q}W({act:'ms',x,y,r:68,T:2+i*.33})}}
   if(k=='er'){e.cast=4.1;W({act:'er',x:C,y:C,T:3.3})}}
  // called once a frame on the running device; true: the next stage begins
  function step(e,w){if(!e)return false;const g=e.mhp*(3-w)/3;if(shield()||e.age_<ENT)e.hp=Math.max(e.hp,e.keep||1);else if(w<3&&e.hp<=g+.5){e.hp=e.keep=g;return true}e.keep=e.hp;return false}
@@ -47,8 +56,9 @@ body.raidsh #boss i{background:linear-gradient(90deg,#2a7ad8,#8fe0ff)!important}
  function gens(size,df,w,next){for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2,hp=Math.round(HP.gen*(DFH[df]||1)*(1+.5*(size-1))*(w>2?1.25:1)),g=make(next(),9,hp,hp);g.x=C+Math.cos(a)*600;g.y=C+Math.sin(a)*600;all.push(g)}}
  /* ---------- marks on the ground, one kind per attack ---------- */
  const flat=(c,o)=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:T.DoubleSide,fog:false,blending:T.AdditiveBlending});let LM=null;
- function mark(q){const e=all.find(e=>e.zi===q.zi);if(e){e.an={k:q.act,t:0,T:q.T,s:q.r};if(q.act!='ms'||!(e.cry>performance.now())){e.cry=performance.now()+1500;roar(e,q.act)}}
+ function mark(q){const e=all.find(e=>e.zi===q.zi);if(e){if(q.act!='ms'||!e.an||e.an.k!='lz')e.an={k:q.act=='rg'?'st':q.act,t:0,T:q.T,s:q.r};if(q.act!='ms'||!(e.cry>performance.now())){e.cry=performance.now()+1500;roar(e,q.act)}}
   if(q.act=='ch'){q.len=430;q.wd=150;return null}
+  if(q.act=='rg'){ban_('연속 충격파!','세 번 이어서 뛰어넘으세요','bad');return null}
   if(q.act=='er'){hot={t:-q.T,T:q.T,hit:false};ban_('바닥이 끓어오른다!','초록빛 발판 위로 올라가세요','bad');return new T.Group()}
   if(q.act=='lz'){ban_('노심 광선!','기둥 뒤로 숨으세요','bad');const s=Math.sign(q.r)||1,g=new T.Group(),w=new T.Mesh(new T.RingGeometry(70,650,40,1,s>0?-2.35:0,2.35),flat(0xff3b20,.13)),b=new T.Mesh(geo.box,flat(0xff5a30,.8));w.rotation.x=-Math.PI/2;b.scale.set(580,1.5,9);b.position.set(360,.6,0);for(const m of[w,b]){m.userData.keep=m.userData.baked=true;g.add(m)}g.position.set(q.x,3,q.y);g.rotation.y=-q.a;q.grow=k=>{b.material.opacity=.35+.6*k*(Math.sin(k*40)*.3+.7);w.material.opacity=.06+.12*k};return g}
   return null}
@@ -56,14 +66,15 @@ body.raidsh #boss i{background:linear-gradient(90deg,#2a7ad8,#8fe0ff)!important}
  const ban_=(a,b,c)=>FUN.ban(a,b,c),alive=()=>me.hp>0,by=zi=>all.find(e=>e.zi===zi)||wreckE,wreckE=make(0,8,1,1);
  const on_floor=()=>me.z-ground(me.x,me.y)<9;
  const ACT={
-  st(q){const d=D(me.x-q.x,me.y-q.y);fx(q,0xffa04a);shake(d<600?.8:.3);if(alive()&&d<q.r&&me.z<70){H.bite(by(q.zi),22);H.push_({x:q.x,y:q.y},420)}},
-  sl(q){const d=D(me.x-q.x,me.y-q.y);fx(q,0xff8a3a);shake(d<700?1:.4);if(alive()&&d<q.r&&me.z-q.gz<70){H.bite(by(q.zi),28);H.push_({x:q.x,y:q.y},380)}ring(q.x,q.y)},
-  ms(q){fx(q,0xff6a1a,1);sound('g',q.x,q.y);if(alive()&&D(me.x-q.x,me.y-q.y)<q.r&&me.z-q.gz<70)H.bite(by(q.zi),16)},
+  st(q){const d=D(me.x-q.x,me.y-q.y);fx(q,0xffa04a);shake(d<600?.8:.3);if(alive()&&d<q.r&&me.z<70){H.bite(by(q.zi),26);H.push_({x:q.x,y:q.y},420)}},
+  sl(q){const d=D(me.x-q.x,me.y-q.y);fx(q,0xff8a3a);shake(d<700?1:.4);if(alive()&&d<q.r&&me.z-q.gz<70){H.bite(by(q.zi),34);H.push_({x:q.x,y:q.y},380)}ring(q.x,q.y)},
+  ms(q){fx(q,0xff6a1a,1);sound('g',q.x,q.y);if(alive()&&D(me.x-q.x,me.y-q.y)<q.r&&me.z-q.gz<70)H.bite(by(q.zi),20)},
+  rg(q){ACT.st(q);for(let i=0;i<3;i++)ring(q.x,q.y,i*1.02)},
   ch(q){const e=all.find(e=>e.zi===q.zi);if(e&&e.an)e.an={k:'run',t:0,T:1};sound('slide',q.x,q.y)},
   lz(q){beams.push({zi:q.zi,x:q.x,y:q.y,a:q.a,s:Math.sign(q.r)||1,n:Math.abs(q.r)>1.5?1:0,t:0,T:2.6,hit:0});sound('b',q.x,q.y)},
   er(){if(hot)hot.t=0;shake(.8);sound('g')}};
  function fx(q,c,small){H.burst(q.x,q.y,q.r,c);if(!small){sound('land',q.x,q.y);sound('g',q.x,q.y)}for(let i=0;i<(small?8:18);i++){const a=rnd(TA);chips.put(q.x,ground(q.x,q.y)+6,q.y,Math.cos(a)*rnd(q.r*2),120+rnd(230),Math.sin(a)*rnd(q.r*2),4,.6,.9,i%2?0xff9a4a:0x4a4040,1,420)}}
- function ring(x,y){const m=new T.Mesh(new T.TorusGeometry(1,.045,6,56),flat(0xffa04a,.95)),w=new T.Mesh(new T.CylinderGeometry(1,1,1,56,1,true),flat(0xff6a1a,.35));m.rotation.x=Math.PI/2;for(const k of[m,w]){k.userData.keep=k.userData.baked=true;scene.add(k)}shocks.push({x,y,r:20,m,w,hit:false,air:false})}
+ function ring(x,y,late=0){const m=new T.Mesh(new T.TorusGeometry(1,.045,6,56),flat(0xffa04a,.95)),w=new T.Mesh(new T.CylinderGeometry(1,1,1,56,1,true),flat(0xff6a1a,.35));m.rotation.x=Math.PI/2;for(const k of[m,w]){k.userData.keep=k.userData.baked=true;scene.add(k)}shocks.push({x,y,r:20-330*late,m,w,hit:false,air:false})}
  /* ---------- every device, every frame ---------- */
  function tick(dt){const e=boss();sec+=HORDE.st=='fight'&&e?dt:0;if(titleT>0&&(titleT-=dt)<=0)title.hidden=true;
   document.body.classList.toggle('raidsh',!!e&&shield());
@@ -71,13 +82,14 @@ body.raidsh #boss i{background:linear-gradient(90deg,#2a7ad8,#8fe0ff)!important}
    if(e.an){e.an.t+=dt;if(e.an.t>e.an.T+(e.an.k=='lz'?2.8:e.an.k=='er'?1:.7))e.an=null}
    // experience for the whole team as the machine wears down
    if(lastHp>e.hp){xp+=(lastHp-e.hp)/e.mhp*300;if(xp>4){FUN.gain(xp);xp=0}}lastHp=e.hp;
+   if(!raged&&rage(e)){raged=true;ban_('노심 과부하!','공격이 더 빨라집니다. 끝까지 버티세요','bad');roar(e);shake(.8)}
    // nobody stands inside it
    if(alive()&&landed){const d=D(me.x-e.x,me.y-e.y);if(d<62&&me.z<200){const a=Math.atan2(me.y-e.y,me.x-e.x)||0;move(me,Math.cos(a)*Math.min(62-d,340*dt),Math.sin(a)*Math.min(62-d,340*dt))}}}
   // the edge of the floor
   for(const o of all){if(o.remote||o.pup||o.zb=='titan')continue;const d=D(o.x-C,o.y-C);if(d>640){o.x=C+(o.x-C)*640/d;o.y=C+(o.y-C)*640/d}}
   for(const q of H.tele())if(q.act=='ms'&&q.t<.75){const k=q.t/.75;glow.put(q.x+k*90,q.gz+k*620,q.y,0,0,0,34,16,.22,0xff7a24,.95);if(rnd(1)<.5)smoke.put(q.x+k*90,q.gz+k*620,q.y,rs(20),30,rs(20),12,34,.6,0x2a2020,.6,0,2)}
-  shocks=shocks.filter(s=>{const r0=s.r;s.r+=330*dt;const k=1-s.r/640,z=2;s.m.position.set(s.x,z+4,s.y);s.m.scale.set(s.r,s.r,s.r*.5+40);s.w.position.set(s.x,z+13,s.y);s.w.scale.set(s.r,26,s.r);s.m.material.opacity=Math.min(1,k*2);s.w.material.opacity=.38*Math.min(1,k*2);
-   if(alive()&&!s.hit){const d=D(me.x-s.x,me.y-s.y);if(d>r0-12&&d<s.r+12){if(me.z<22&&on_floor()){s.hit=true;H.bite(by(0),13);H.push_({x:s.x,y:s.y},240)}else if(me.z>=22&&me.vz&&!s.air){s.air=true;ban_('충격파 회피!','','r1')}}}
+  shocks=shocks.filter(s=>{const r0=s.r;s.r+=330*dt;s.m.visible=s.w.visible=s.r>=20;if(s.r<20)return true;if(r0<20&&r0+330*dt>20.01){sound('land',s.x,s.y);shake(.35)}const k=1-s.r/640,z=2;s.m.position.set(s.x,z+4,s.y);s.m.scale.set(s.r,s.r,s.r*.5+40);s.w.position.set(s.x,z+13,s.y);s.w.scale.set(s.r,26,s.r);s.m.material.opacity=Math.min(1,k*2);s.w.material.opacity=.38*Math.min(1,k*2);
+   if(alive()&&!s.hit){const d=D(me.x-s.x,me.y-s.y);if(d>r0-12&&d<s.r+12){if(me.z<22&&on_floor()){s.hit=true;H.bite(by(0),16);H.push_({x:s.x,y:s.y},240)}else if(me.z>=22&&me.vz&&!s.air){s.air=true;ban_('충격파 회피!','','r1')}}}
    if(k<=0){drop_(s.m);drop_(s.w);return false}return true});
   beams=beams.filter(b=>beam_(b,dt));
   if(hot)heat(dt);
@@ -90,24 +102,24 @@ body.raidsh #boss i{background:linear-gradient(90deg,#2a7ad8,#8fe0ff)!important}
   const A=V(b.x+c*56,182,b.y+s*56),B=V(b.x+c*L,3,b.y+s*L),p=b.fan.geometry.attributes.position;p.setXYZ(0,A.x,A.y,A.z);p.setXYZ(1,B.x,B.y,B.z);p.setXYZ(2,b.x+c*70,3,b.y+s*70);p.needsUpdate=true;
   const d=B.clone().sub(A),l=d.length(),f=.85+.15*Math.sin(b.t*70);for(const m of[b.line,b.halo]){m.position.copy(A).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());m.scale.set(f,l,f)}b.foot.position.set(b.x+c*(L+70)/2,3,b.y+s*(L+70)/2);b.foot.rotation.y=-b.a;b.foot.scale.set(L-70,2,8*f);
   glow.put(B.x,6,B.z,rs(80),90,rs(80),30,8,.3,0xff9a3a,.9);if(rnd(1)<.6)chips.put(B.x,6,B.z,rs(160),100+rnd(120),rs(160),3,.5,.5,0xffc060,1,300);
-  if((b.hit-=dt)<=0&&alive()){const dx=me.x-b.x,dy=me.y-b.y,u=dx*c+dy*s,o=Math.abs(-dx*s+dy*c);if(u>40&&u<L+6&&o<17){b.hit=.7;H.bite(e,26)}}return true}
+  if((b.hit-=dt)<=0&&alive()){const dx=me.x-b.x,dy=me.y-b.y,u=dx*c+dy*s,o=Math.abs(-dx*s+dy*c);if(u>40&&u<L+6&&o<17){b.hit=.6;H.bite(e,30)}}return true}
  function heat(dt){hot.t+=dt;const k=hot.t<0?Math.pow(1+hot.t/hot.T,1.4)*.85:hot.t<.9?1:Math.max(0,1-(hot.t-.9)/.5);if(crack){crack.material.uniforms.k.value=k;crack.visible=k>.01}
   if(hot.t<0){if(rnd(1)<dt*14*k)glow.put(C+rs(1100),4,C+rs(1100),0,120+rnd(100),0,16,4,.7,0xff8a2a,.8)}
   else if(hot.t<.9){for(let i=0;i<(COARSE?3:7);i++){const a=rnd(TA),r=Math.sqrt(rnd(1))*620,x=C+Math.cos(a)*r,y=C+Math.sin(a)*r;if(!blocked(x,y,4))glow.put(x,6,y,rs(30),260+rnd(260),rs(30),46,10,.5,i%2?0xff5a14:0xffb040,.9)}
-   if(!hot.hit&&alive()&&me.z<26&&on_floor()){hot.hit=true;H.bite(by(0),36);me.vz=230}}
+   if(!hot.hit&&alive()&&me.z<26&&on_floor()){hot.hit=true;H.bite(by(0),42);me.vz=230}}
   if(hot.t>1.4){hot=null;if(crack)crack.visible=false}}
  /* ---------- stages ---------- */
  function announce(w){if(w==1){landed=false;sound('go');return}
   // guests get the same help as the running device: back on their feet, health, supplies
-  H.supply(30);ban_(w==2?'2단계 · 보호막 가동':'3단계 · 폭주','푸른 축전기 4개를 부수면 보호막이 꺼집니다','bad');shake(.7);const e=boss();if(e){roar(e);glow.put(e.x,120,e.y,0,0,0,330,60,.6,0x4ab8ff,.9)}}
+  H.supply(of({easy:30,norm:25,hard:15}));ban_(w==2?'2단계 · 보호막 가동':'3단계 · 폭주','푸른 축전기 4개를 부수면 보호막이 꺼집니다','bad');shake(.7);const e=boss();if(e){roar(e);glow.put(e.x,120,e.y,0,0,0,330,60,.6,0x4ab8ff,.9)}}
  function broke(e){// the last generator is gone
   if(e.zb!='gen')return;H.burst(e.x,e.y,110,0x5ac8ff);sound('g',e.x,e.y);const n=G().length;if(n){ban_('축전기 파괴',`${n}개 남았습니다`,'r1');return}
-  const b=boss();if(b){if(!b.pup){b.stun=5.5;b.cast=b.dash=0;b.go=b.sweep=false;b.next=1.5;b.seq=0}b.an=null;for(let i=0;i<26;i++){const a=rnd(TA);glow.put(b.x+Math.cos(a)*100,110+rs(180),b.y+Math.sin(a)*100,Math.cos(a)*260,rs(200),Math.sin(a)*260,34,6,.6,0x7ad0ff,.9)}ban_('보호막 해제!','거신이 멈췄습니다. 노심을 집중 공격하세요','r2');shake(.7)}}
- function dead(e){clear();wreck={v:view(e),t:0,n:0,x:e.x,y:e.y,a:e.a};wreck.v.position.set(e.x,0,e.y);wreck.v.scale.setScalar(BIG);wreck.v.rotation.y=-e.a;scene.add(wreck.v);lastHp=0;sound('g',e.x,e.y);roar(e);apply(v=>{v.bossw=(v.bossw||0)+1;const k=HORDE.coop?HORDE.diff:save.diff,b=v.bosst||{},s=Math.round(sec);v.bosst={...b,[k]:b[k]?Math.min(b[k],s):s}})}
+  const b=boss();if(b){if(!b.pup){b.stun=5.5*of(DOWN);b.chain=[];b.cast=b.dash=0;b.go=b.sweep=false;b.next=1.5;b.seq=0}b.an=null;for(let i=0;i<26;i++){const a=rnd(TA);glow.put(b.x+Math.cos(a)*100,110+rs(180),b.y+Math.sin(a)*100,Math.cos(a)*260,rs(200),Math.sin(a)*260,34,6,.6,0x7ad0ff,.9)}ban_('보호막 해제!','거신이 멈췄습니다. 노심을 집중 공격하세요','r2');shake(.7)}}
+ function dead(e){clear();wreck={v:view(e),t:0,n:0,x:e.x,y:e.y,a:e.a};wreck.v.position.set(e.x,0,e.y);wreck.v.scale.setScalar(BIG);wreck.v.rotation.y=-e.a;scene.add(wreck.v);lastHp=0;sound('g',e.x,e.y);roar(e);apply(v=>{v.bossw=(v.bossw||0)+1;const k=HORDE.coop?HORDE.diff:save.diff,b=v.bossr||{},s=Math.round(sec);v.bossr={...b,[k]:b[k]?Math.min(b[k],s):s}})}
  function ruin(dt){const w=wreck;w.t+=dt;const k=Math.min(1,w.t/2.2),J=w.v.J;J.hip.position.y=88-58*k*k;J.torso.rotation.z=-.75*k*k;J.torso.rotation.x=.22*k;J.armL.rotation.z=.5*k;J.armR.rotation.z=.3*k;J.legL.rotation.z=.9*k;J.legR.rotation.z=.7*k;J.shinL.rotation.z=-1.6*k;J.shinR.rotation.z=-1.3*k;w.v.core.color.setRGB(3.2*(1-k)+.1,.9*(1-k)+.03,.05);
   if(w.t>w.n*.17&&w.n<16){w.n++;const x=w.x+rs(130),y=w.y+rs(130),z=30+rnd(170);glow.put(x,z,y,0,0,0,130,20,.35,0xffa04a,.95);smoke.put(x,z,y,rs(40),60,rs(40),40,150,1.6,0x2a2422,.75,0,2);for(let i=0;i<5;i++)chips.put(x,z,y,rs(420),rnd(300),rs(420),5,1,1.1,i%2?0xff9a4a:0x4a515c,1,420);if(w.n%2)sound('g',w.x,w.y);shake(.35)}}
  function clear(){for(const s of shocks){drop_(s.m);drop_(s.w)}for(const b of beams)if(b.g)scene.remove(b.g);shocks=[];beams=[];hot=null;if(crack)crack.visible=false}
- function start(){clear();wreck=null;landed=false;lastHp=xp=sec=titleT=0;title.hidden=true;document.body.classList.add('raid')}
+ function start(){raged=false;clear();wreck=null;landed=false;lastHp=xp=sec=titleT=0;title.hidden=true;document.body.classList.add('raid')}
  function stop(){clear();wreck=null;title.hidden=true;document.body.classList.remove('raid','raidsh')}
  /* ---------- the machine ---------- */
  let PARTS=null;
@@ -200,5 +212,5 @@ body.raidsh #boss i{background:linear-gradient(90deg,#2a7ad8,#8fe0ff)!important}
   x.fillStyle='#35f0c028';for(const[a,b,w,h]of[[475,-145,120,290],[-595,-145,120,290],[-145,475,290,120],[-145,-595,290,120]])x.fillRect(C+a-10,C+b-10,w+20,h+20)}
  const hp=(df,size)=>Math.round(HP.titan*(DFH[df]||1)*(1+.7*(size-1)));
  const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
- return{NAME,ACT,make,hp,brain,step,gens,mark,mul,core,tick,announce,broke,dead,start,stop,view,pose,scenery,floor,clock,guard(e){if(e.zb=='titan'&&(shield()||e.age_<ENT)&&e.lhp>e.hp)e.hp=e.lhp},get sec(){return sec},get done(){return !wreck||wreck.t>3},dbg:{attack:(k,w=1)=>{const e=boss();e.cast=0;attack(e,k,me,[me],w)},boss,G,get hot(){return hot},get beams(){return beams},get shocks(){return shocks},get wreck(){return wreck}}}})();
+ return{NAME,ACT,hit:()=>of(HIT),rest:()=>of(REST),make,hp,brain,step,gens,mark,mul,core,tick,announce,broke,dead,start,stop,view,pose,scenery,floor,clock,guard(e){if(e.zb=='titan'&&(shield()||e.age_<ENT)&&e.lhp>e.hp)e.hp=e.lhp},get sec(){return sec},get done(){return !wreck||wreck.t>3},dbg:{attack:(k,w=1)=>{const e=boss();e.cast=0;attack(e,k,me,[me],w)},boss,G,get hot(){return hot},get beams(){return beams},get shocks(){return shocks},get wreck(){return wreck}}}})();
 if(RAID)modeUI();
