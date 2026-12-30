@@ -12,7 +12,7 @@ VOICE=(()=>{
  let cur=null,peer=null,pid='',stream=null,want=false,asking=false,run=0,offT=0,retryT=0,an=null,buf=null,src=null,loud=0,shown='',told=false,sentV='';
  const out=new Map(),inn=new Map(),off=new Set(),failed=new Map(),live=()=>on&&multi&&!!room,may=()=>save.vmic!==0,hear=()=>save.vear!==0,note=t=>CHAT&&CHAT.system(t);
  /* people in this match who may hear me and whom I may hear */
- function mates(){const l=[];for(const p of room.peers()){const q=p.presence,o=others.get(p.peer);if(p.sameTab||q.m!==match||!o)continue;if(TEAM.on&&!TEAM.gun&&o.team!==TEAM.team)continue;const v=q.vc;if(!Array.isArray(v)||v[0]!==match||typeof v[1]!='string'||!v[1])continue;l.push({id:p.peer,vp:v[1],mic:!!v[2],talk:!!v[3],o,name:String(q.n||'생존자').slice(0,14)})}return l}
+ function mates(){const l=[];for(const p of room.peers()){const q=p.presence,o=others.get(p.peer);if(p.sameTab||q.m!==match||!o)continue;if(TEAM.on&&!TEAM.ffa&&o.team!==TEAM.team)continue;const v=q.vc;if(!Array.isArray(v)||v[0]!==match||typeof v[1]!='string'||!v[1])continue;l.push({id:p.peer,vp:v[1],mic:!!v[2],talk:!!v[3],o,name:String(q.n||'생존자').slice(0,14)})}return l}
  const quiet=id=>!hear()||off.has(id)||!!(CHAT&&CHAT.muted.has(id));
  function begin(){const my=++run;cur=match;loadPeer().then(()=>{if(my===run)connect(my)}).catch(()=>{})}
  function connect(my){const p=peer=new Peer();
@@ -39,7 +39,7 @@ VOICE=(()=>{
     if(my!==run){s.getTracks().forEach(t=>t.stop());return}stream=s;for(const t of s.getTracks())t.onended=()=>{if(stream===s){want=false;release();note('마이크 연결이 끊겼어요.');paint()}};
     if(audio()){an=ac.createAnalyser();an.fftSize=2048;buf=new Uint8Array(2048);src=ac.createMediaStreamSource(s);src.connect(an)}
    }catch(e){if(my===run)note(e.name=='NotAllowedError'?'마이크가 막혀 있어요. 주소창의 사이트 설정에서 마이크를 허용해 주세요.':e.name=='NotFoundError'?'연결된 마이크가 없어요.':'마이크를 켜지 못했어요. 다른 앱이 쓰고 있는지 확인해 주세요.');return}finally{if(my===run)asking=false;paint()}}
-  want=true;open_();beep(880,0,.07,.2);if(!told){told=true;note(TEAM.on&&!TEAM.gun?'마이크 켜짐: 우리 팀에게만 들려요.':'마이크 켜짐: 같은 경기 사람들에게 들려요.')}tick()}
+  want=true;open_();beep(880,0,.07,.2);if(!told){told=true;note(TEAM.on&&!TEAM.ffa?'마이크 켜짐: 우리 팀에게만 들려요.':'마이크 켜짐: 같은 경기 사람들에게 들려요.')}tick()}
  function turnOff(){if(!want)return;want=false;open_();loud=0;beep(520,0,.07,.2);clearTimeout(offT);offT=setTimeout(release,15000);tick()}
  /* a tap switches the microphone on or off; holding the key talks only while it is held */
  let downAt=0;

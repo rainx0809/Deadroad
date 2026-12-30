@@ -31,7 +31,7 @@ RADAR=(()=>{
    bar(a,b,w,h,c){g.save();g.translate(cx,cy);g.rotate(th);g.fillStyle=INK;g.fillRect((a-X)*s-1.4*u,(b-Y)*s-1.4*u,w*s+2.8*u,h*s+2.8*u);g.fillStyle=c;g.fillRect((a-X)*s,(b-Y)*s,w*s,h*s);g.restore()}}}
  function field(g,n,cx,cy,s,th,X,Y,rim,u){const d=board(g,cx,cy,s,th,X,Y,rim,u,n/2);
   g.save();g.translate(cx,cy);g.rotate(th);g.scale(s*M/S,s*M/S);g.imageSmoothingEnabled=true;g.drawImage(base,-X*S/M,-Y*S/M);g.restore();
-  if(zone.r<M*1.5&&!HORDE.on&&!TEAM.on&&!training){const dx=(zone.x-X)*s,dy=(zone.y-Y)*s,zx=cx+dx*Math.cos(th)-dy*Math.sin(th),zy=cy+dx*Math.sin(th)+dy*Math.cos(th),out=D(me.x-zone.x,me.y-zone.y)>zone.r;
+  if(zone.r<M*1.5&&!HORDE.on&&(!TEAM.on||TEAM.duel)&&!training){const dx=(zone.x-X)*s,dy=(zone.y-Y)*s,zx=cx+dx*Math.cos(th)-dy*Math.sin(th),zy=cy+dx*Math.sin(th)+dy*Math.cos(th),out=D(me.x-zone.x,me.y-zone.y)>zone.r;
    g.beginPath();g.rect(0,0,n,n);g.arc(zx,zy,zone.r*s,0,TAU,true);g.fillStyle=out?'#a43cff66':'#8a3cff4d';g.fill('evenodd');g.beginPath();g.arc(zx,zy,zone.r*s,0,TAU);g.strokeStyle='#e2c4ff';g.lineWidth=2.2*u;g.stroke();
    if(out){const p=cx+((me.x-X)*Math.cos(th)-(me.y-Y)*Math.sin(th))*s,q=cy+((me.x-X)*Math.sin(th)+(me.y-Y)*Math.cos(th))*s;g.setLineDash([5*u,4*u]);g.beginPath();g.moveTo(p,q);g.lineTo(zx,zy);g.strokeStyle='#fff';g.lineWidth=2*u;g.stroke();g.setLineDash([])}}
   else if(TEAM.on&&zone.r<M)d.area(zone.x,zone.y,zone.r,null,'#e2c4ffaa',1.4);

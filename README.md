@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-6.3.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-6.4.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -235,6 +235,8 @@
 
 <img src="docs/multi.webp" alt="점령전 방에 네 명이 모인 멀티플레이 창" width="100%">
 
+- **1:1 대결**은 멀티플레이에만 있습니다. 한 번 쓰러뜨리면 한 라운드를 이기고, 5라운드를 먼저 이기면 승리합니다. 빠른 매칭과 친구 방에서 모두 할 수 있습니다.
+- 빠른 매칭도 **모드(개인전, 1:1)와 맵**을 고를 수 있습니다. 랜덤으로 두면 누구와도 바로 만납니다.
 - **빠른 매칭**으로 바로 만나거나, **방을 만들어** 다섯 자리 코드나 친구 초대로 부르세요.
 - **메시지함**에서 친구와 일대일로 글과 이모티콘을 주고받으세요. 상대가 접속해 있지 않으면 내 기기에 보관했다가, 둘 다 접속했을 때 전달합니다. 내용은 암호화되어 받는 사람만 읽을 수 있고, 모르는 사람은 차단할 수 있습니다.
 - 방장은 모드와 맵을 고르고 **⚡ 능력**을 켜고 끌 수 있습니다. 끄면 모두 같은 조건으로 겨룹니다. 빠른 매칭은 항상 능력 없이 진행합니다.
@@ -357,7 +359,7 @@ train.js        기차역의 급행열차
 radar.js        미니맵과 큰 지도
 range.js        훈련장: 사격장 건물, 과녁과 채점, 30초 도전
 menu.js         메뉴 연출: 등장, 맵 전환, 캐릭터 반응, 창 전환, 구매·코인 효과, 출격 셔터, 감상 모드
-team.js         5대5 팀전, 점령전, 무기전: 진영, 부활, 점수, 거점, 방에서 봇 동기화
+team.js         5대5 팀전, 점령전, 무기전, 1:1 대결: 진영, 부활, 점수, 거점, 방에서 봇 동기화
 horde.js        좀비 막기: 웨이브, 좀비 5종, 보스 3종, 친구와 협동
 getfx.js        아이템 획득 연출
 boss.js         보스전 「고철 거신」: 모델과 움직임, 공격, 단계
