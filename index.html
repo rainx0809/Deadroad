@@ -415,7 +415,7 @@ body.play #guns button{border:0;border-bottom:3px solid #0000;background:#0b0e14
 <div class="pop scr" id="charp" hidden><header class="sctop"><button id="chx" aria-label="닫기">←</button><h1>내 캐릭터</h1><b class="cn"><svg><use href="#i-coin"/></svg><span class="num" id="chcoin">0</span></b></header>
 <section id="chview"><canvas id="chv" aria-label="캐릭터 미리보기. 끌어서 돌리기"></canvas><div id="chsex" role="group" aria-label="성별"><button data-s="m">남자</button><button data-s="f">여자</button></div><div id="chinfo"><em id="chr_"></em><h2 id="chn"></h2><p id="chd"></p><button id="chbuy"></button></div></section>
 <section id="chright"><div id="chtabs"><button data-c="fit">👕 옷</button><button data-c="hat">🎩 모자</button><button data-c="skin">🔫 총 스킨</button></div><div id="chlist"></div></section></div>
-<div class="pop" id="authp" hidden><h1>로그인</h1><p id="awho"></p><div id="aform"><input id="aid" maxlength="16" placeholder="아이디" aria-label="아이디" autocomplete="username"><input id="apw" type="password" maxlength="40" placeholder="비밀번호 (6자 이상)" aria-label="비밀번호" autocomplete="current-password"><button id="ain">로그인</button><button id="ajoin">회원가입</button></div><button id="aout">로그아웃</button><p id="amsg"></p><p><small>계정과 기록은 이 브라우저에만 저장돼요. 비밀번호를 잊으면 찾을 수 없어요.<br>다른 사이트에서 쓰는 비밀번호는 넣지 마세요.</small></p><button id="ax">닫기</button></div>
+<div class="pop" id="authp" hidden><h1>로그인</h1><p id="awho"></p><div id="aform"><input id="aid" maxlength="16" placeholder="아이디" aria-label="아이디" autocomplete="username"><input id="apw" type="password" maxlength="40" placeholder="비밀번호 (6자 이상)" aria-label="비밀번호" autocomplete="current-password"><button id="ain">로그인</button><button id="ajoin">회원가입</button><button id="asee" type="button" aria-pressed="false" style="grid-column:1/-1;justify-self:center;min-height:36px;padding:4px 16px;background:none;border:0;color:#c4cddb;font-size:14px;text-decoration:underline">비밀번호 보기</button></div><button id="areset" hidden>비밀번호 새로 정하기</button><button id="aout">로그아웃</button><p id="amsg"></p><p><small>계정과 기록은 이 브라우저에만 저장돼요. 비밀번호를 잊으면 이 브라우저에서 새로 정할 수 있어요.<br>다른 사이트에서 쓰는 비밀번호는 넣지 마세요.</small></p><button id="ax">닫기</button></div>
 <div class="pop" id="fp" hidden><div id="fpbody"></div><button id="fpdel">친구 삭제</button><button id="fpx">닫기</button></div>
 <div class="pop" id="passp" hidden><h1>로얄패스 · 시즌 1</h1><div id="ptabs"><button data-p="pass">패스</button><button data-p="quest">퀘스트</button></div><div id="pbox"></div><button id="qx">닫기</button></div>
 <div class="pop scr" id="rankp" hidden><header class="sctop"><button id="kx" aria-label="닫기">←</button><h1>순위표</h1><nav id="rtabs"><button data-v="board">순위표</button><button data-v="rank">내 등급</button></nav></header><div id="lbody"><div id="lme"></div><div id="lmain"><div id="lbar"></div><div id="llist"></div><div id="lpin"></div></div></div><div id="rbody" hidden></div></div>
@@ -932,16 +932,28 @@ function useAccount(id,first){acct=id;const v=readJSON(slot(id));
  try{localStorage.setItem('deadroad-user',id)}catch(_){}
  keep();$('sync').textContent=id?`아이디 ‘${id}’의 기록을 이 브라우저에 저장 중`:'손님 기록을 사용 중';authUI();shop();profile();applyAim();maps()}
 function authUI(){$('aun').textContent=acct||'로그인';$('au').setAttribute('aria-label',acct?`${acct} 계정`:'로그인 / 회원가입');$('aout').hidden=!acct;$('aform').hidden=!!acct;$('awho').textContent=acct?`‘${acct}’ 계정으로 저장하고 있어요.`:'로그인하지 않으면 손님 기록에 저장돼요.'}
-let authBusy=false;
-async function auth(join){if(authBusy)return;const id=$('aid').value.normalize('NFC').replace(/[\s\u200b-\u200d\ufeff]/g,'').toLowerCase(),pw=$('apw').value,msg=t=>$('amsg').textContent=t;
+// the same keys typed with the other keyboard language or with caps lock on
+const H2Q='ㄱr ㄲR ㄴs ㄷe ㄸE ㄹf ㅁa ㅂq ㅃQ ㅅt ㅆT ㅇd ㅈw ㅉW ㅊc ㅋz ㅌx ㅍv ㅎg ㅏk ㅐo ㅑi ㅒO ㅓj ㅔp ㅕu ㅖP ㅗh ㅘhk ㅙho ㅚhl ㅛy ㅜn ㅝnj ㅞnp ㅟnl ㅠb ㅡm ㅢml ㅣl ㄳrt ㄵsw ㄶsg ㄺfr ㄻfa ㄼfq ㄽft ㄾfx ㄿfv ㅀfg ㅄqt'.split(' ').reduce((o,x)=>(o[x[0]]=x.slice(1),o),{});
+const Q2H=Object.fromEntries(Object.entries(H2Q).filter(x=>x[1].length==1).map(([h,q])=>[q,h]));
+function pwTries(p){const L='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',V='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',F=' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ',t=p.trim(),swap=t.replace(/[a-z]/gi,c=>c==c.toLowerCase()?c.toUpperCase():c.toLowerCase()),cap=t.charAt(0)==t.charAt(0).toUpperCase()?t.charAt(0).toLowerCase()+t.slice(1):t.charAt(0).toUpperCase()+t.slice(1);
+ const en=[...t.normalize('NFC')].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?H2Q[L[n/588|0]]+H2Q[V[(n%588)/28|0]]+(n%28?H2Q[F[n%28]]:''):H2Q[c]||c}).join(''),ko=[...t].map(c=>Q2H[c]||Q2H[c.toLowerCase()]||c).join('');
+ return[...new Set([p,t,t.normalize('NFC'),t.normalize('NFD'),cap,swap,en,ko])]}
+let authBusy=false,resetId='';
+// accounts exist only in this browser, so whoever holds the device may choose a new password; the record itself is kept
+async function resetPw(){if(authBusy)return;const id=resetId,pw=$('apw').value,msg=t=>$('amsg').textContent=t;if(!id)return;if(pw.length<6)return msg('위 칸에 새 비밀번호를 6자 이상 적어 주세요.');
+ const b=$('areset');if(b.dataset.ok!==pw){b.dataset.ok=pw;$('apw').type='text';$('asee').textContent='비밀번호 숨기기';b.textContent='이 비밀번호로 바꾸기';return msg(`‘${id}’의 비밀번호를 위에 보이는 것으로 바꿀까요? 기록은 그대로 남아요.`)}
+ authBusy=true;try{const l=accounts(),salt=toHex(crypto.getRandomValues(new Uint8Array(16)));l[id]={salt,hash:await hashPw(pw,salt)};localStorage.setItem('deadroad-accounts',JSON.stringify(l));noReset();useAccount(id);$('apw').value='';hidePw();msg('비밀번호를 바꾸고 로그인했어요.')}catch(_){msg('저장하지 못했어요. 브라우저의 저장 설정을 확인해 주세요.')}finally{authBusy=false}}
+function noReset(){resetId='';const b=$('areset');b.hidden=true;b.dataset.ok='';b.textContent='비밀번호 새로 정하기'}
+function hidePw(){$('apw').type='password';$('asee').textContent='비밀번호 보기'}
+async function auth(join){if(authBusy)return;noReset();const id=$('aid').value.normalize('NFC').replace(/[\s\u200b-\u200d\ufeff]/g,'').toLowerCase(),pw=$('apw').value,msg=t=>$('amsg').textContent=t;
  if(!/^[a-z0-9가-힣_]{2,16}$/.test(id))return msg('아이디는 2~16자의 한글, 영문, 숫자, _ 만 쓸 수 있어요.');
  if(pw.length<6)return msg('비밀번호는 6자 이상이어야 해요.');
  if(!window.crypto||!crypto.subtle)return msg('이 환경에서는 로그인을 쓸 수 없어요. https 주소로 접속해 주세요.');
  authBusy=true;try{const all_=accounts(),has=Object.prototype.hasOwnProperty.call(all_,id);
-  if(join){if(has)return msg('이미 있는 아이디예요.');const salt=toHex(crypto.getRandomValues(new Uint8Array(16))),first=Object.keys(all_).length?blank():fill(JSON.parse(JSON.stringify(save)));
+  if(join){if(has)return msg('이미 이 브라우저에 있는 아이디예요. 회원가입 말고 로그인을 눌러 주세요.');const salt=toHex(crypto.getRandomValues(new Uint8Array(16))),first=Object.keys(all_).length?blank():fill(JSON.parse(JSON.stringify(save)));
    all_[id]={salt,hash:await hashPw(pw,salt)};if(!first.nick)first.nick=id.slice(0,12);localStorage.setItem('deadroad-accounts',JSON.stringify(all_));useAccount(id,first);msg('가입했어요.')}
-  else{if(!has)return msg(`이 브라우저에는 ‘${id}’ 계정이 없어요. 계정은 가입한 기기와 브라우저에만 저장돼요. 가입했던 브라우저로 접속하거나, 같은 아이디로 여기서 새로 가입해 주세요.`);const ok=async p=>await hashPw(p,all_[id].salt)===all_[id].hash;if(!await ok(pw)&&!(pw.trim()!==pw&&await ok(pw.trim())))return msg('비밀번호가 맞지 않아요. 대소문자와 한/영 상태를 확인해 주세요.');useAccount(id);msg('로그인했어요.')}
-  $('apw').value=''}catch(_){msg('저장하지 못했어요. 브라우저의 저장 설정을 확인해 주세요.')}finally{authBusy=false}}
+  else{if(!has)return msg(`이 브라우저에는 ‘${id}’ 계정이 없어요. 계정은 가입한 기기와 브라우저에만 저장돼요. 가입했던 브라우저로 접속하거나, 같은 아이디로 여기서 새로 가입해 주세요.`);const ok=async p=>await hashPw(p,all_[id].salt)===all_[id].hash;let hit=false;for(const p of pwTries(pw))if(await ok(p)){hit=true;break}if(!hit){resetId=id;$('areset').hidden=false;return msg('가입할 때 저장된 비밀번호와 달라요. 기억나지 않으면 아래에서 새로 정할 수 있어요.')}useAccount(id);msg('로그인했어요.')}
+  $('apw').value='';hidePw()}catch(_){msg('저장하지 못했어요. 브라우저의 저장 설정을 확인해 주세요.')}finally{authBusy=false}}
 async function login(){
  if(!window.claude)return;
  try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
@@ -1688,10 +1700,10 @@ for(const b of $('tabs').children)b.onclick=()=>{tab=b.dataset.t;profile()};$('f
 $('pf').onclick=()=>{tab='info';profile();$('nick').value=save.nick;$('prof').hidden=false;profChar()};$('px').onclick=()=>$('prof').hidden=true;
 $('nick').onchange=e=>{const n=e.target.value.trim();apply(v=>v.nick=n);profile()};
 shop();profile();applyAim();login();
-$('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
+$('areset').onclick=resetPw;$('asee').onclick=()=>{const s=$('apw').type=='password';$('apw').type=s?'text':'password';$('asee').textContent=s?'비밀번호 숨기기':'비밀번호 보기'};$('aid').addEventListener('input',noReset);$('au').onclick=()=>{noReset();hidePw();$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='3.11.1';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='3.11.2';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
