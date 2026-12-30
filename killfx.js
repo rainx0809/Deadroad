@@ -67,6 +67,13 @@ c=tone;if(K==1.)c.a*=smoothstep(12.,55.,-m.z);ad=pic.y;u=(vec2(mod(pic.x,4.),${R
    n(24,()=>P({c:FLAME,y:rnd(14,30),...ball(74,26),drag:3.4,s0:9,s1:23,life:rnd(.42,.85),col:0xffc24a,col2:0xe02a04,a:.95,ad:.85,fo:1.7,r:rnd(0,6),vr:rnd(-2,2),d:rnd(0,.1)}));
    n(9,i=>{const a=i*TAU/9;P({c:WISP,x:Math.cos(a)*13,z:Math.sin(a)*13,y:9,vy:26,s0:10,s1:15,w:.85,life:rnd(.6,1),col:0xffb03a,col2:0xff3a08,a:.9,ad:.9,fi:6,fo:1.6,d:rnd(.05,.28)})});
    n(34,()=>P({c:GLOW,y:22,...ball(135,75),drag:1.3,gr:95,s0:2.5,s1:.9,life:rnd(.7,1.5),col:0xffd66a,col2:0xff4a0a,ad:1,fo:2,tw:9,bounce:1}))},
+  titan({P,n,ball,flash,ring}){// a glowing hammer of light falls, then the ground bursts
+   const d=.2;P({c:BEAM,y:60,s0:60,s1:62,w:.3,life:.42,col:0xffa040,a:.8,ad:1,fo:3});P({c:SPARK,y:120,vy:-560,s0:20,s1:26,life:d,col:0xffd27a,ad:1,fo:30});
+   ring(0xffb040,86,.5,d);ring(0xff4a0a,58,.8,d+.08,.8);ring(0xffe0a0,40,.35,d);P({c:RAYS,y:20,s0:20,s1:62,life:.45,col:0xffb050,a:.85,ad:1,fo:1.5,d});P({c:GLOW,y:20,s0:34,s1:66,life:.35,col:0xffd27a,a:CALM?.3:.8,ad:1,fo:1,d});
+   n(16,()=>P({c:PUFF,y:rnd(6,20),...ball(60,24),drag:2.2,s0:8,s1:21,life:rnd(1,1.7),col:0x5a4a42,col2:0x24211f,a:.5,fi:7,fo:1.3,r:rnd(0,6),vr:rnd(-1,1),d:d+rnd(0,.08)}));
+   n(20,()=>P({c:FLAME,y:rnd(8,18),...ball(110,40),drag:3.6,s0:8,s1:19,life:rnd(.35,.7),col:0xffc24a,col2:0xe02a04,a:.95,ad:.85,fo:1.7,r:rnd(0,6),d}));
+   n(26,i=>P({c:PAPER,y:14,...ball(150,120),drag:.9,gr:260,s0:rnd(1.6,3.6),s1:rnd(1.4,3),w:rnd(.5,1),life:rnd(1.2,2),col:[0xb04a1c,0x4a525e,0xe2a520,0x8b95a1][i%4],r:rnd(0,6),vr:rnd(-9,9),fl:rnd(4,10),fo:5,bounce:1.4,lie:1,d}));
+   n(34,()=>P({c:GLOW,y:14,...ball(190,95),drag:1.2,gr:170,s0:2.700,s1:.9,life:rnd(.6,1.4),col:0xffe08a,col2:0xff4a0a,ad:1,fo:2,tw:9,bounce:1,d}))},
   gold({P,n,ball,flash,ring}){flash(0xffe08a,50,24,.32);ring(0xffd23e,62,.7);P({c:RAYS,y:27,s0:22,s1:46,life:1.1,col:0xffd860,a:.7,ad:1,fi:9,fo:1.5,vr:.7});P({c:BEAM,y:50,s0:52,s1:56,w:.34,life:1.3,col:0xffc93a,a:.5,ad:1,fi:7,fo:1.6});
    n(34,i=>{const a=rnd(0,TAU),v=rnd(18,64);P({c:COIN,y:20,vx:Math.cos(a)*v,vz:Math.sin(a)*v,vy:rnd(95,175),gr:215,s0:4,s1:4,life:rnd(1.8,2.5),fl:rnd(8,15),fo:7,bounce:4,d:i*.013})});
    n(26,()=>P({c:SPARK,x:rnd(-20,20),z:rnd(-20,20),y:rnd(6,66),vy:rnd(-22,-5),s0:4,s1:1.5,life:rnd(.6,1.2),col:0xfff3b8,ad:1,fi:5,tw:9,d:rnd(.1,1.1)}))},

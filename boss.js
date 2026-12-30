@@ -115,11 +115,13 @@ body.raidsh #boss i{background:linear-gradient(90deg,#2a7ad8,#8fe0ff)!important}
  function broke(e){// the last generator is gone
   if(e.zb!='gen')return;H.burst(e.x,e.y,110,0x5ac8ff);sound('g',e.x,e.y);const n=G().length;if(n){ban_('축전기 파괴',`${n}개 남았습니다`,'r1');return}
   const b=boss();if(b){if(!b.pup){b.stun=5.5*of(DOWN);b.chain=[];b.cast=b.dash=0;b.go=b.sweep=false;b.next=1.5;b.seq=0}b.an=null;for(let i=0;i<26;i++){const a=rnd(TA);glow.put(b.x+Math.cos(a)*100,110+rs(180),b.y+Math.sin(a)*100,Math.cos(a)*260,rs(200),Math.sin(a)*260,34,6,.6,0x7ad0ff,.9)}ban_('보호막 해제!','거신이 멈췄습니다. 노심을 집중 공격하세요','r2');shake(.7)}}
- function dead(e){clear();wreck={v:view(e),t:0,n:0,x:e.x,y:e.y,a:e.a};wreck.v.position.set(e.x,0,e.y);wreck.v.scale.setScalar(BIG);wreck.v.rotation.y=-e.a;scene.add(wreck.v);lastHp=0;sound('g',e.x,e.y);roar(e);apply(v=>{v.bossw=(v.bossw||0)+1;const k=HORDE.coop?HORDE.diff:save.diff,b=v.bossr||{},s=Math.round(sec);v.bossr={...b,[k]:b[k]?Math.min(b[k],s):s}})}
+ function dead(e){clear();wreck={v:view(e),t:0,n:0,x:e.x,y:e.y,a:e.a};wreck.v.position.set(e.x,0,e.y);wreck.v.scale.setScalar(BIG);wreck.v.rotation.y=-e.a;scene.add(wreck.v);lastHp=0;sound('g',e.x,e.y);roar(e)}
+ // the record and the set parts wait for the win that the leader confirms: a guest can see the machine fall too early
+ let paid=false;function win(){if(paid)return;paid=true;apply(v=>{v.bossw=(v.bossw||0)+1;const k=HORDE.coop?HORDE.diff:save.diff,b=v.bossr||{},s=Math.round(sec);v.bossr={...b,[k]:b[k]?Math.min(b[k],s):s}});if(TITAN)TITAN.won()}
  function ruin(dt){const w=wreck;w.t+=dt;const k=Math.min(1,w.t/2.2),J=w.v.J;J.hip.position.y=88-58*k*k;J.torso.rotation.z=-.75*k*k;J.torso.rotation.x=.22*k;J.armL.rotation.z=.5*k;J.armR.rotation.z=.3*k;J.legL.rotation.z=.9*k;J.legR.rotation.z=.7*k;J.shinL.rotation.z=-1.6*k;J.shinR.rotation.z=-1.3*k;w.v.core.color.setRGB(3.2*(1-k)+.1,.9*(1-k)+.03,.05);
   if(w.t>w.n*.17&&w.n<16){w.n++;const x=w.x+rs(130),y=w.y+rs(130),z=30+rnd(170);glow.put(x,z,y,0,0,0,130,20,.35,0xffa04a,.95);smoke.put(x,z,y,rs(40),60,rs(40),40,150,1.6,0x2a2422,.75,0,2);for(let i=0;i<5;i++)chips.put(x,z,y,rs(420),rnd(300),rs(420),5,1,1.1,i%2?0xff9a4a:0x4a515c,1,420);if(w.n%2)sound('g',w.x,w.y);shake(.35)}}
  function clear(){for(const s of shocks){drop_(s.m);drop_(s.w)}for(const b of beams)if(b.g)scene.remove(b.g);shocks=[];beams=[];hot=null;if(crack)crack.visible=false}
- function start(){raged=false;clear();wreck=null;landed=false;lastHp=xp=sec=titleT=0;title.hidden=true;document.body.classList.add('raid')}
+ function start(){raged=paid=false;clear();wreck=null;landed=false;lastHp=xp=sec=titleT=0;title.hidden=true;document.body.classList.add('raid')}
  function stop(){clear();wreck=null;title.hidden=true;document.body.classList.remove('raid','raidsh')}
  /* ---------- the machine ---------- */
  let PARTS=null;
@@ -212,5 +214,5 @@ body.raidsh #boss i{background:linear-gradient(90deg,#2a7ad8,#8fe0ff)!important}
   x.fillStyle='#35f0c028';for(const[a,b,w,h]of[[475,-145,120,290],[-595,-145,120,290],[-145,475,290,120],[-145,-595,290,120]])x.fillRect(C+a-10,C+b-10,w+20,h+20)}
  const hp=(df,size)=>Math.round(HP.titan*(DFH[df]||1)*(1+.7*(size-1)));
  const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
- return{NAME,ACT,hit:()=>of(HIT),rest:()=>of(REST),make,hp,brain,step,gens,mark,mul,core,tick,announce,broke,dead,start,stop,view,pose,scenery,floor,clock,guard(e){if(e.zb=='titan'&&(shield()||e.age_<ENT)&&e.lhp>e.hp)e.hp=e.lhp},get sec(){return sec},get done(){return !wreck||wreck.t>3},dbg:{attack:(k,w=1)=>{const e=boss();e.cast=0;attack(e,k,me,[me],w)},boss,G,get hot(){return hot},get beams(){return beams},get shocks(){return shocks},get wreck(){return wreck}}}})();
+ return{NAME,ACT,hit:()=>of(HIT),rest:()=>of(REST),make,hp,brain,step,gens,mark,mul,core,tick,announce,broke,dead,win,start,stop,view,pose,scenery,floor,clock,guard(e){if(e.zb=='titan'&&(shield()||e.age_<ENT)&&e.lhp>e.hp)e.hp=e.lhp},get sec(){return sec},get done(){return !wreck||wreck.t>3},dbg:{attack:(k,w=1)=>{const e=boss();e.cast=0;attack(e,k,me,[me],w)},boss,G,get hot(){return hot},get beams(){return beams},get shocks(){return shocks},get wreck(){return wreck}}}})();
 if(RAID)modeUI();

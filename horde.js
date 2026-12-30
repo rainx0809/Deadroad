@@ -118,7 +118,7 @@ HORDE=(()=>{
    // everybody down: over. Otherwise watch a friend until the wave is held
    if(!PL.length&&st!='won'){if((lostT+=dt)>1.5){end('탈락','');return}}else{lostT=0;if(S.raid&&u_()&&(downT+=dt)>18){rise();me.hp=me.hq=70}const u=PL[0];if(u){const x=u.x-Math.cos(me.a)*95,y=u.y-Math.sin(me.a)*95,k=Math.min(1,dt*7);me.x+=(x-me.x)*k;me.y+=(y-me.y)*k;me.z+=(Math.max(u.z||0,ground(Math.max(1,Math.min(M-1,x)),Math.max(1,Math.min(M-1,y))))+34-me.z)*k;me.vz=0}}}
   if((moan-=dt)<0){moan=1.4+rnd(2.4);const l=zs().filter(e=>D(e.x-me.x,e.y-me.y)<520),e=l[l.length*Math.random()|0];if(e&&SND&&SND.ok)SND.play(e.sx=='f'?'ow_F':'ow_M',{x:e.x,y:e.y,z:e.z||0,r:560,v:.5,rate:.42+rnd(.16)})}
-  if(st=='won'){if(S.raid&&!RAID.done){hud();return}if(FUN.win(dt))end('우승','');return}
+  if(st=='won'){if(S.raid&&!RAID.done){hud();return}if(FUN.win(dt)){if(S.raid&&RAID.win)RAID.win();end('우승','')}return}
   if(!hosting){if(st=='rest')t-=dt;hud();return}
   if(S.raid&&st=='fight'){if(!boss){for(const e of all)if(e.zb)e.hp=0,e.last=null;all=all.filter(e=>!e.zb);relief(S.LAST)}else if(RAID.step(boss,S.wave)){S.wave++;clearTele();boss.cast=boss.dash=boss.stun=0;boss.go=boss.sweep=false;boss.next=2.2;boss.seq=0;S.rt=0;RAID.gens(size,S.coop?S.diff:save.diff,S.wave,()=>++id);announce(S.wave);for(let i=0;i<Math.min(6,({easy:1,norm:2,hard:3}[S.coop?S.diff:save.diff]||1)+size);i++)add_(i%3==2?'boom':'run')}else if(S.wave>1&&(S.rt=(S.rt||0)+dt)>({norm:24,hard:17}[S.coop?S.diff:save.diff]||34)){// reinforcements
    S.rt=0;if(zs().filter(e=>e.zb!='gen'&&e.zb!='titan').length<3+size)for(let i=0;i<1+size;i++)add_(i%3==1?'boom':'run')}hud();return}

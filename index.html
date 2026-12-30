@@ -833,7 +833,7 @@ function preview(){
 const shT={};function shopThumb(c,id){if(!T)return'';if(c=='kfx')return KILLFX?KILLFX.thumb(id):'';if(c=='skin')return thumb(id);if(c=='bali')return MELEE?MELEE.thumb(id):'';const sx=save.sex||'m',f=c=='fit'?id:save.fit||'basic',h=c=='hat'?id:save.hat,ok=RIG.ready(f,sx),key=[c,f,h,sx,save.hair,c=='acc'?id:save.acc,ok].join();if(shT[key]!==undefined)return shT[key];
  try{thumbChar.on||(thumbChar.on=1);if(!cr_){cr_=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});cr_.setSize(240,264,false)}const sc=new T.Scene(),cm=new T.PerspectiveCamera(30,240/264,1,200);if(c=='hat'){cm.position.set(0,5.4,14.5);cm.lookAt(0,5.1,0)}else if(c=='acc'){cm.position.set(0,1,19.500);cm.lookAt(0,-.6,0)}else{cm.position.set(0,2.4,21);cm.lookAt(0,1.9,0)}
   sc.add(new T.HemisphereLight(0xffffff,0x555570,1));const dl=new T.DirectionalLight(0xffffff,.45);dl.position.set(1,2,2);sc.add(dl);const g=charModel(f,h,undefined,sx,save.hair,c=='acc'?id:save.acc);g.rotation.y=c=='acc'&&pick_(ACCS,id)[5]?2.6:.32;sc.add(g);lit_(sc,cr_);cr_.render(sc,cm);freeBaked(g);return shT[key]=cr_.domElement.toDataURL()}catch(_){return shT[key]=''}}
-let TRAIN=null,CINE=null,MENU=null,GETFX=null,MELEE=null,GUIDE=null,KILLFX=null,AIM=null,MPW=null,BOARD=null,PROPS=null,CHAT=null,VOICE=null,SET=null,SND=null;const uiSound=(n,o)=>!!(SND&&SND.ui(n,o));
+let TRAIN=null,CINE=null,MENU=null,GETFX=null,TITAN=null,DM=null,MELEE=null,GUIDE=null,KILLFX=null,AIM=null,MPW=null,BOARD=null,PROPS=null,CHAT=null,VOICE=null,SET=null,SND=null;const uiSound=(n,o)=>!!(SND&&SND.ui(n,o));
 let save={coin:0,own:['base'],use:'base'};
 try{const v=JSON.parse(localStorage.getItem('deadroad'));if(v&&Number.isFinite(v.coin)&&Array.isArray(v.own))save=v}catch(_){}
 let cloud=null,ready=false,pending=[],writing=false,again=false,myName='',headshots=0;
@@ -945,7 +945,7 @@ function viewFriend(c){const d=directory(),v=d.out[c]||(BOARD&&BOARD.card(c))||(
  const name=v.nick||'생존자-'+c.slice(0,4),grid=el('div',undefined,'stats'),out=[card(v,name),el('p',`${d.online.has(c)?'🟢 접속 중':'⚪ 오프라인 (마지막으로 본 기록)'} · 코드 ${c}`)];
  if(T)try{const u=thumbChar(v);if(u){const m=el('img',undefined,'fchar');m.src=u;m.alt='';out.push(m)}}catch(_){}
  for(const[k,x]of[['랭크',RANKS[rankOf(v.lv)][0]],['판 수',v.games],['우승',v.wins],['승률',v.games?Math.round(v.wins/v.games*100)+'%':'-'],['최고 순위',v.best?v.best+'등':'-'],['처치',v.kills],['헤드샷',v.hs],['총 스킨',skin(v.use).n],['옷',pick_(FITS,v.fit)[1]]]){const e=el('div');e.append(el('b',x),k);grid.append(e)}
- out.push(grid);$('fpbody').replaceChildren(...out);$('fpdel').hidden=!save.friends.includes(c);$('fpdel').onclick=()=>removeFriend(c);$('fp').hidden=false}
+ out.push(grid);$('fpbody').replaceChildren(...out);$('fpdel').hidden=!save.friends.includes(c);$('fpdel').onclick=()=>removeFriend(c);if(DM&&!$('fp').querySelector('.msg'))$('fpdel').before(Object.assign(el('button','메시지','msg'),{type:'button'}));if(DM)$('fp').querySelector('.msg').onclick=()=>DM.open(c);$('fp').hidden=false}
 let cr_=null;
 let pcr_=null;
 function thumbChar(v){if(!pcr_){pcr_=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});pcr_.setSize(400,560,false)}
@@ -963,9 +963,9 @@ function profile(){const lv=level(save),xp=save.games*20+save.wins*100+save.hs*5
   const row=el('div',undefined,'lvrow');row.append(el('b','Lv.'+lv),bar,el('small',`다음 레벨까지 ${200-xp%200} XP`));out.push(row,grid)}
  if(tab=='hist'&&HIST)out.push(...HIST.view());
  if(tab=='deco')out.push(choices('칭호',TITLES,'title',(b,t,ok)=>{if(ok)b.append(el('span',t[0],'title t'+TITLES.indexOf(t)));else b.textContent=`🔒 ${t[0]} (${t[1]})`},t=>t[2](save)),
-  choices('엠블럼',EMBLEMS,'emblem',(b,e,ok)=>{{const i=paint_(el('span',undefined,'pick'),e[0]);b.append(i);if(!ok)b.append(el('small',inPass('emb:'+e[0])?'🔒 패스':e[2]?'🔒 상점':`🔒 Lv.${e[1]}`))}},e=>owns('emb',e,lv)),
+  choices('엠블럼',EMBLEMS,'emblem',(b,e,ok)=>{{const i=paint_(el('span',undefined,'pick'),e[0]);b.append(i);if(!ok)b.append(el('small',BOSSKEYS.has('emb:'+e[0])?'🔒 보스전':inPass('emb:'+e[0])?'🔒 패스':e[2]?'🔒 상점':`🔒 Lv.${e[1]}`))}},e=>owns('emb',e,lv)),
   choices('테두리',FRAMES,'frame',(b,f,ok)=>{b.textContent=ok?'●':f[2]?'🔒 상점':`🔒 Lv.${f[1]}`;if(ok)b.style.color=f[0]},f=>owns('frm',f,lv)),
-  choices('배너',BANNERS,'banner',(b,n,ok)=>{b.textContent=ok?'　　':inPass('ban:'+n[4])?'🔒 패스':n[2]?'🔒 상점':`🔒 Lv.${n[1]}`;if(ok)b.style.background=n[0]},n=>owns('ban',n,lv)));
+  choices('배너',BANNERS,'banner',(b,n,ok)=>{b.textContent=ok?'　　':BOSSKEYS.has('ban:'+n[4])?'🔒 보스전':inPass('ban:'+n[4])?'🔒 패스':n[2]?'🔒 상점':`🔒 Lv.${n[1]}`;if(ok)b.style.background=n[0]},n=>owns('ban',n,lv)));
  if(tab=='friends'){
   const d=directory(),me_c=myCode(),q=$('fq').value.trim().toLowerCase();$('fcode').textContent=me_c;
   $('fcopy').onclick=()=>{const ok=()=>{$('fcopy').textContent='복사했어요';setTimeout(()=>$('fcopy').textContent='복사',1500)},no=()=>$('fmsg').textContent='코드를 직접 적어 주세요.';navigator.clipboard?navigator.clipboard.writeText(me_c).then(ok,no):no()};
@@ -975,7 +975,7 @@ function profile(){const lv=level(save),xp=save.games*20+save.wins*100+save.hs*5
   const row=c=>{const v=d.out[c]||(save.fcards[c]&&clean(save.fcards[c])),w=el('div',undefined,'friend'),has=save.friends.includes(c),live=d.online.has(c),ft=el('footer'),b=el('button',has?'프로필':'친구 추가',has?'':'add');
    if(v)w.append(card(v,v.nick||'생존자-'+c.slice(0,4)));else{const u=el('div',undefined,'unk'),t=el('div');t.append(el('b','코드 '+c),el('small','접속하면 프로필이 보여요'));u.append(el('span','?','ava'),t);w.append(u)}
    ft.append(el('span',live?'🟢 접속 중':'⚪ 오프라인',live?'live':''));b.onclick=()=>has?viewFriend(c):addFriend(c);
-   if(has&&!v){b.textContent='삭제';b.onclick=()=>removeFriend(c)}if(has&&live&&INV)ft.append(INV.btn(c));ft.append(b);w.append(ft);return w};
+   if(has&&!v){b.textContent='삭제';b.onclick=()=>removeFriend(c)}if(has&&live&&INV)ft.append(INV.btn(c));if(has&&DM)ft.append(DM.btn(c));ft.append(b);w.append(ft);return w};
   const mine=save.friends.filter(okCode).sort((a,b)=>d.online.has(b)-d.online.has(a)),on_=mine.filter(c=>d.online.has(c)).length;out.push(el('h2',`내 친구 ${mine.length}명${on_?` · ${on_}명 접속 중`:''}`),mine.length?grid(mine.map(row)):none('아직 친구가 없어요','내 코드를 보내거나 친구의 코드를 입력해 보세요.'));
   const rest=Object.keys(d.out).filter(c=>!save.friends.includes(c)&&(!q||c==q||d.out[c].nick.toLowerCase().includes(q))).slice(0,10);
   out.push(el('h2','지금 만날 수 있는 플레이어'),rest.length?grid(rest.map(row)):none(base?'지금은 다른 접속자가 없어요':'온라인에 연결되지 않았어요',base?'누가 들어오면 여기에 나타나요.':'인터넷 연결을 확인해 주세요.'))}
@@ -1106,7 +1106,7 @@ function hair(K,L,hat,q){const c=shiny(L.hair,.5),c2=shiny(dim(L.hair,.86),.4),b
  if(cut=='twin')both(z=>{K.G('tor',lite(0xff3ea5),1.7,1.7,5,-2.5,45.6,z*8.800,.5*z);for(let i=0;i<3;i++)K.H(i==1?c:c2,[-2.5,45.8,z*8.600],[-4+i*1.2,45,z*(16+i)],[-5+i*2.2,22+i*3,z*(14.500+i*.8)],2.300,1.7,[0,40,0])});
  if(bare){for(const[x,y,z,X,Y,Z,w]of [[-2,49.2,1,-7,51.6,3.6,1.2],[-2,49.2,-1.5,-7.5,51,-4,1.2]])K.H(c,[x,y,z],[(x+X)/2+1,(y+Y)/2+1.500,(z+Z)/2],[X,Y,Z],w,.95,[0,38,0]);
   K.H(c,[1,49.4,.4],[2.500,53.5,1.4],[5.5,53,3.2],.55,.4,[0,41,0])}}
-function hero(p,id,hatId,o={}){const f=pick_(FITS,id),k={maid:'suit',mascot:'basic',clown:'vest',hanbok:'suit',lamb:'basic',ram:'knight',tin:'knight',nyang:'knight',droid:'cyber',mecha:'knight',minititan:'knight',mwolf:'knight',mronin:'knight',mdragon:'knight'}[f[0]]||f[0],q=o.fine?2:1,K=kit(p,q),{B,O,G,L,S,H}=K,main=k=='basic'&&o.team?o.team:f[3],ink=0x20232b,look=o.hair?{...LOOK[k],hair:parseInt(o.hair.slice(1),16)}:LOOK[k],apart=[],metal=k=='knight'||k=='gold';
+function hero(p,id,hatId,o={}){const f=pick_(FITS,id),k={maid:'suit',mascot:'basic',clown:'vest',hanbok:'suit',lamb:'basic',ram:'knight',tin:'knight',nyang:'knight',droid:'cyber',mecha:'knight',minititan:'knight',mwolf:'knight',mronin:'knight',mdragon:'knight',titan:'knight'}[f[0]]||f[0],q=o.fine?2:1,K=kit(p,q),{B,O,G,L,S,H}=K,main=k=='basic'&&o.team?o.team:f[3],ink=0x20232b,look=o.hair?{...LOOK[k],hair:parseInt(o.hair.slice(1),16)}:LOOK[k],apart=[],metal=k=='knight'||k=='gold';
  const C={basic:{top:0xf6f3ee,pant:0x39414f,boot:0x8a5a34,sole:0xf2ece0,glove:0xffc83d,sleeve:main},vest:{top:0x3d4656,pant:0x2f3644,boot:0xe8ebf0,sole:0xff8a2a,glove:0x262b34,sleeve:0x3d4656},army:{top:0x5d6b46,pant:0x4a5538,boot:0x5a4634,sole:0x2a241e,glove:0x2c3028,sleeve:0x5d6b46},
   suit:{top:0xfbfbfd,pant:0x20212b,boot:0x15151c,sole:0x4a1a20,glove:0xf4f4f8,sleeve:0x262733},ninja:{top:0x2b2d42,pant:0x23253a,boot:0x1a1b2a,sole:0xc7304a,glove:0x1f2032,sleeve:0x2b2d42},knight:{top:0x3b4c78,pant:0x34426a,boot:0xcfd8e6,sole:0x8d99ae,glove:0xcfd8e6,sleeve:0x3b4c78},
   hero:{top:0x2c4fae,pant:0x24386f,boot:0xd63a3f,sole:0xffd257,glove:0xd63a3f,sleeve:0x2c4fae},cyber:{top:0x1f1d33,pant:0x1a182b,boot:0xf0f2fa,sole:0x2ff3e0,glove:0x1f1d33,sleeve:0xeef0fa},gold:{top:0xfffaf0,pant:0xf3ead6,boot:0xf0c04a,sole:0xfffaf0,glove:0xfffaf0,sleeve:0xfffaf0}}[k],accent={basic:0xffc83d,vest:0xf1ff5c,army:0xc9b06a,suit:0xd8364a,ninja:0xe23a52,knight:0xf2c14e,hero:0xffd257,cyber:0x2ff3e0,gold:0xf0c04a}[k];
@@ -1247,8 +1247,8 @@ function claim(){if(claimed())return;const today=day();apply(v=>{if(v.att&&v.att
 const TIERS=[['일반','#cfd8e3',55,0],['희귀','#4db8ff',30,151],['영웅','#c46bff',12,351],['전설','#ffc21a',3,900]];
 const tierOf=p=>[...TIERS].reverse().find(t=>p>=t[3]);
 // items only the royal pass gives: hidden from the shop, the crates and bots, shown once owned
-const PASSKEYS=new Set(),inPass=k=>PASSKEYS.has(k),botPick=(l,p)=>l.filter(x=>!inPass(p+x[0]));
-for(const c in CATS){const f=CATS[c];if(c!='skin')CATS[c]=all=>{const l=f().map(i=>inPass(i.key)?{...i,pass:true,note:'로얄패스 전용. '+i.note}:i);return all?l:l.filter(i=>!i.pass||save.own.includes(i.key))}}
+const BOSSKEYS=new Set(),PASSKEYS=new Set(),inPass=k=>PASSKEYS.has(k),botPick=(l,p)=>l.filter(x=>!inPass(p+x[0]));
+for(const c in CATS){const f=CATS[c];if(c!='skin')CATS[c]=all=>{const l=f().map(i=>inPass(i.key)?{...i,pass:true,note:(BOSSKEYS.has(i.key)?'보스전 전용. ':'로얄패스 전용. ')+i.note}:i);return all?l:l.filter(i=>!i.pass||save.own.includes(i.key))}}
 const any_=(l,p)=>{const q=botPick(l,p);return q[Math.floor(Math.random()*q.length)]};
 const findItem=k=>Object.values(CATS).flatMap(f=>f(true)).find(i=>i.key===k);
 const pool=()=>Object.values(CATS).flatMap(f=>f()).filter(i=>i.price>0&&!i.pass);
@@ -1395,7 +1395,7 @@ function shop(){$('coin2').textContent=save.coin.toLocaleString();badges();
  const items=seasonFirst(CATS[cat]()),has=k=>k.price===0||save.own.includes(k.key),used=k=>(save[k.slot]||'basic')===k.val;
  const k=items.find(x=>x.id===sel)||items.find(used)||items[0];sel=k.id;
  for(const b of $('cats').children)b.className=b.dataset.c==cat?'on':'';
- const tr=x=>{const t=x.price?tierOf(x.price):TIERS[0],k=cat=='skin'?skin(x.id).r:t[0];return[x.pass?'시즌 한정':k,{'일반':'#aab6c6','희귀':'#4db8ff','영웅':'#c46bff','전설':'#ffc21a','신화':'#ff4d6d'}[k]||t[1]]},d3=cat=='skin'||cat=='hat'||cat=='fit'||cat=='acc'||cat=='bali'&&!!MELEE;
+ const tr=x=>{const t=x.price?tierOf(x.price):TIERS[0],k=cat=='skin'?skin(x.id).r:t[0];return[x.pass?BOSSKEYS.has(x.key)?'보스전 전용':'시즌 한정':k,{'일반':'#aab6c6','희귀':'#4db8ff','영웅':'#c46bff','전설':'#ffc21a','신화':'#ff4d6d'}[k]||t[1]]},d3=cat=='skin'||cat=='hat'||cat=='fit'||cat=='acc'||cat=='bali'&&!!MELEE;
  shopBar(items);const seen_=items.filter(x=>hit_(x)&&FILT[shopF](x));if(ORDERS[shopO][1])seen_.sort(ORDERS[shopO][1]);
  $('list').replaceChildren(...seen_.map(x=>{const b=el('button',undefined,(x===k?'on ':'')+(has(x)?'':x.nw===SEASON?'new seol ':(cat=='skin'?FRESH.test(x.id):x.nw)?'new ':'')+(used(x)?'use ':has(x)?'own ':'')),i=el('i');b.style.setProperty('--r',tr(x)[1]);const url=d3||cat=='kfx'?shopThumb(cat,x.id):'';
   if(url){const m=el('img');m.src=url;m.alt='';i.append(m)}else if(cat=='aim'&&AIM)i.append(AIM.el(x.id));else if(cat=='log')i.append(el('span','나 ▸ 적','kl kl-'+x.id));else if(cat=='prof'&&ART[x.sym]){const q=el('span',undefined,'pick');q.style.cssText='width:58px;height:58px';i.append(paint_(q,x.sym))}else{if(x.sw&&x.sym!='◯')i.style.background=x.sw;if(x.sym&&!(cat=='hat'||cat=='fit')){i.textContent=x.sym;i.style.color=cat=='kfx'?'#fff':x.color||'#fff'}}
@@ -1837,7 +1837,7 @@ shop();profile();applyAim();login();
 $('areset').onclick=resetPw;$('asee').onclick=()=>{const s=$('apw').type=='password';$('apw').type=s?'text':'password';$('asee').textContent=s?'비밀번호 숨기기':'비밀번호 보기'};$('aid').addEventListener('input',noReset);$('au').onclick=()=>{noReset();hidePw();$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='5.1.0';seasonTick();setInterval(seasonTick,15e3);
+const VERSION='5.2.0';seasonTick();setInterval(seasonTick,15e3);
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1887,5 +1887,7 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse'&&!uiSound('hover'))tone(sfx,'sine',520,ac.currentTime,.04,.06)});
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
-</script><script src="hats.js?v=3.13.0"></script><script src="skins.js?v=3.10.0"></script><script src="seol.js?v=4.0.0"></script><script src="robots.js?v=5.0.0"></script><script src="aims.js?v=4.9.0"></script><script src="killfx.js?v=4.11.0"></script><script src="char/rig.js?v=5.0.0"></script><script src="world.js?v=5.0.0"></script><script src="train.js?v=4.15.0"></script><script src="fun.js?v=5.0.0"></script><script src="horde.js?v=5.1.0"></script><script src="team.js?v=4.15.0"></script><script src="deco.js?v=5.0.0"></script><script src="season2.js?v=4.3.0"></script><script src="season3.js?v=4.11.0"></script><script src="history.js?v=5.0.0"></script><script src="gfx.js?v=5.0.0"></script><script src="pbr.js?v=5.0.0"></script><script src="props.js?v=4.5.0"></script><script src="sound.js?v=5.0.0"></script><script src="melee.js?v=4.14.0"></script><script src="stage.js?v=4.0.0"></script><script src="icons.js?v=5.0.0"></script><script src="chat.js?v=4.12.0"></script><script src="voice.js?v=4.12.0"></script><script src="settings.js?v=4.11.0"></script>
-<script src="backup.js?v=4.5.0"></script><script src="boss.js?v=5.1.0"></script><script src="lobby.js?v=5.0.0"></script><script src="intro.js?v=4.17.0"></script><script src="cine.js?v=4.15.0"></script><script src="guide.js?v=4.17.0"></script><script src="invite.js?v=4.17.0"></script><script src="board.js?v=3.1.0"></script><script src="mp.js?v=5.0.0"></script><script src="getfx.js?v=5.1.0"></script><script src="menu.js?v=5.1.0"></script></body></html>
+</script><script src="hats.js?v=3.13.0"></script><script src="skins.js?v=3.10.0"></script><script src="seol.js?v=4.0.0"></script><script src="robots.js?v=5.2.0"></script><script src="aims.js?v=4.9.0"></script><script src="killfx.js?v=5.2.0"></script><script src="char/rig.js?v=5.2.0"></script><script src="world.js?v=5.0.0"></script><script src="train.js?v=4.15.0"></script><script src="fun.js?v=5.0.0"></script><script src="horde.js?v=5.2.0"></script><script src="team.js?v=4.15.0"></script><script src="deco.js?v=5.0.0"></script><script src="season2.js?v=4.3.0"></script><script src="season3.js?v=4.11.0"></script>
+<script src="titan.js?v=5.2.0"></script><script src="history.js?v=5.0.0"></script><script src="gfx.js?v=5.2.0"></script><script src="pbr.js?v=5.0.0"></script><script src="props.js?v=4.5.0"></script><script src="sound.js?v=5.0.0"></script><script src="melee.js?v=5.2.0"></script><script src="stage.js?v=4.0.0"></script><script src="icons.js?v=5.0.0"></script><script src="chat.js?v=4.12.0"></script><script src="voice.js?v=4.12.0"></script><script src="settings.js?v=4.11.0"></script>
+<script src="backup.js?v=4.5.0"></script><script src="boss.js?v=5.2.0"></script><script src="lobby.js?v=5.0.0"></script><script src="intro.js?v=4.17.0"></script><script src="cine.js?v=4.15.0"></script><script src="guide.js?v=4.17.0"></script><script src="invite.js?v=4.17.0"></script>
+<script src="dm.js?v=5.2.0"></script><script src="board.js?v=3.1.0"></script><script src="mp.js?v=5.0.0"></script><script src="getfx.js?v=5.2.0"></script><script src="menu.js?v=5.1.0"></script></body></html>
