@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-4.14.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-4.14.1-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -305,7 +305,7 @@ docs/           README 이미지
 <div align="center">
 <br>
 
-<a href="https://rainx0809.github.io/Deadroad/"><img src="logo/logo.svg" alt="데드로드" width="360"></a>
+<a href="https://rainx0809.github.io/Deadroad/"><picture><source media="(prefers-color-scheme: dark)" srcset="logo/logo.svg"><img src="logo/logo-dark.svg" alt="데드로드" width="360"></picture></a>
 
 **[▶ 마지막 한 명이 되어 보세요](https://rainx0809.github.io/Deadroad/)**
 
