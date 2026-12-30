@@ -933,14 +933,14 @@ function useAccount(id,first){acct=id;const v=readJSON(slot(id));
  keep();$('sync').textContent=id?`아이디 ‘${id}’의 기록을 이 브라우저에 저장 중`:'손님 기록을 사용 중';authUI();shop();profile();applyAim();maps()}
 function authUI(){$('aun').textContent=acct||'로그인';$('au').setAttribute('aria-label',acct?`${acct} 계정`:'로그인 / 회원가입');$('aout').hidden=!acct;$('aform').hidden=!!acct;$('awho').textContent=acct?`‘${acct}’ 계정으로 저장하고 있어요.`:'로그인하지 않으면 손님 기록에 저장돼요.'}
 let authBusy=false;
-async function auth(join){if(authBusy)return;const id=$('aid').value.trim().toLowerCase(),pw=$('apw').value,msg=t=>$('amsg').textContent=t;
+async function auth(join){if(authBusy)return;const id=$('aid').value.normalize('NFC').replace(/[\s\u200b-\u200d\ufeff]/g,'').toLowerCase(),pw=$('apw').value,msg=t=>$('amsg').textContent=t;
  if(!/^[a-z0-9가-힣_]{2,16}$/.test(id))return msg('아이디는 2~16자의 한글, 영문, 숫자, _ 만 쓸 수 있어요.');
  if(pw.length<6)return msg('비밀번호는 6자 이상이어야 해요.');
  if(!window.crypto||!crypto.subtle)return msg('이 환경에서는 로그인을 쓸 수 없어요. https 주소로 접속해 주세요.');
  authBusy=true;try{const all_=accounts(),has=Object.prototype.hasOwnProperty.call(all_,id);
   if(join){if(has)return msg('이미 있는 아이디예요.');const salt=toHex(crypto.getRandomValues(new Uint8Array(16))),first=Object.keys(all_).length?blank():fill(JSON.parse(JSON.stringify(save)));
    all_[id]={salt,hash:await hashPw(pw,salt)};if(!first.nick)first.nick=id.slice(0,12);localStorage.setItem('deadroad-accounts',JSON.stringify(all_));useAccount(id,first);msg('가입했어요.')}
-  else{if(!has||await hashPw(pw,all_[id].salt)!==all_[id].hash)return msg('아이디 또는 비밀번호가 맞지 않아요.');useAccount(id);msg('로그인했어요.')}
+  else{if(!has)return msg(`이 브라우저에는 ‘${id}’ 계정이 없어요. 계정은 가입한 기기와 브라우저에만 저장돼요. 가입했던 브라우저로 접속하거나, 같은 아이디로 여기서 새로 가입해 주세요.`);const ok=async p=>await hashPw(p,all_[id].salt)===all_[id].hash;if(!await ok(pw)&&!(pw.trim()!==pw&&await ok(pw.trim())))return msg('비밀번호가 맞지 않아요. 대소문자와 한/영 상태를 확인해 주세요.');useAccount(id);msg('로그인했어요.')}
   $('apw').value=''}catch(_){msg('저장하지 못했어요. 브라우저의 저장 설정을 확인해 주세요.')}finally{authBusy=false}}
 async function login(){
  if(!window.claude)return;
@@ -1691,7 +1691,7 @@ shop();profile();applyAim();login();
 $('au').onclick=()=>{$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='3.11.0';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='3.11.1';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
