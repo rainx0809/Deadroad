@@ -18,7 +18,7 @@ HIST=(()=>{
 @media(min-width:560px) and (max-height:520px){.hrow>button{min-height:54px;grid-template-columns:70px 66px minmax(0,1fr) auto 14px;gap:9px}.hrow .mp{height:40px}.hrow>button>b{font-size:21px}.hsum div{padding:7px 10px}.hsum b{font-size:20px}.hbars{height:62px}}`;document.head.append(st);
  let ev=[],sec=0,filter='all',open=0,shown=10;
  const num_=(v,a=0,b=1e6)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):a,list=()=>Array.isArray(save.hist)?save.hist.filter(h=>h&&Number.isFinite(h.t)&&Array.isArray(h.e)):[];
- const clock=s=>{s=Math.round(num_(s));return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},MODE={perk:'능력 모드',classic:'일반 모드',team:'5:5 데스매치',cap:'5:5 점령전',duel:'1:1 대결',gun:'무기 레벨업',ride:'탈것전',zombie:'좀비 막기',boss:'보스전'},duo=h=>h.m=='team'||h.m=='cap'||h.m=='ride'||h.m=='duel',
+ const clock=s=>{s=Math.round(num_(s));return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},MODE={perk:'능력 모드',classic:'일반 모드',team:'5:5 데스매치',cap:'5:5 점령전',duel:'1:1 대결',gun:'무기 레벨업',ride:'탈것전',hide:'숨바꼭질',zombie:'좀비 막기',boss:'보스전'},duo=h=>h.m=='team'||h.m=='cap'||h.m=='ride'||h.m=='hide'||h.m=='duel',
  ago=t=>{const s=(Date.now()-t)/1000;if(s<60)return'방금 전';if(s<3600)return Math.floor(s/60)+'분 전';if(s<86400)return Math.floor(s/3600)+'시간 전';if(s<604800)return Math.floor(s/86400)+'일 전';const d=new Date(t);return`${d.getMonth()+1}월 ${d.getDate()}일`},
  gun_=w=>Object.prototype.hasOwnProperty.call(W,w)?W[w].n:'총',FIL={all:['전체',()=>true],solo:['개인전',h=>!duo(h)],team:['팀전',duo],win:['승리만',h=>h.w],multi:['친구와',h=>h.u]};
  function detail(h){const d=el('div',undefined,'hdet'),dl=el('dl');

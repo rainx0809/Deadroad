@@ -61,7 +61,7 @@ body.cine .hud,body.cine .act,body.cine #fun,body.cine #cbtn,body.cine #ebtn,bod
   if(me.hp<=0&&!body&&!CALM&&(TEAM.on||mode=='die'))die();
   if(body&&me.hp>0){clear();mode||(box.className='');if(TEAM.on){drop=.6;re(fl);pillar(me)}}
   if(body&&KCAM&&KCAM.on){if(KCAM.frame(dt,body.g))return;if(mode=='die')return done()}
-  if(body){t+=dt;if(kc&&t>(TEAM.gun?.6:1)){kc=false;if(KCAM.begin(TEAM.on?me.back-TEAM.t-.12:2.7))return}const c=body.c;c.t=Math.min(1.85,c.t+dt*(t<.5?.55:1));lie(c,dt);lively(body.m,now/1000);
+  if(body){t+=dt;if(kc&&t>(TEAM.gun?.6:1)){kc=false;if(!TEAM.hide&&KCAM.begin(TEAM.on?me.back-TEAM.t-.12:2.7))return}const c=body.c;c.t=Math.min(1.85,c.t+dt*(t<.5?.55:1));lie(c,dt);lively(body.m,now/1000);
    const e=sm(t/.7);A.set(...from);const B=c.v.position,a=body.c.d;P.set(B.x-a[0]*38-a[1]*46,B.y+58,B.z-a[1]*38+a[0]*46);clip(A,P);P.lerpVectors(A,P.clone(),e);Q.set(B.x,B.y+9,B.z);
    if(by&&by.hp>0&&Number.isFinite(by.x)){const k=sm((t-1.15)/.5);ax.set(by.x,(by.z||0)+34,by.y);const L=Math.min(260,Q.distanceTo(ax));ax.sub(P).normalize().multiplyScalar(Math.max(90,L)).add(P);Q.lerp(ax,k*.86)}
    cam.position.copy(P);cam.up.set(0,1,0);cam.lookAt(Q);for(const m of cam.children)m.visible=false;if(mode=='die'&&t>(by?2.7:1.7))done()}
@@ -71,7 +71,7 @@ body.cine .hud,body.cine .act,body.cine #fun,body.cine #cbtn,body.cine #ebtn,bod
   if(me.hp>0&&me.hp<30&&!mode){if((beat-=dt)<0){beat=.62+me.hp*.012;if(SND&&SND.ok&&!mute){SND.play('flesh',{v:.42,rate:.42,lp:240});SND.play('flesh',{v:.3,rate:.36,lp:220,d:.17})}}}else beat=0}
  let fovC_=false;
  /* ---------- turns of the match ---------- */
- function watch(now){if(TEAM.on){spawns();const s=TEAM.score;if(!TEAM.gun&&s&&TEAM.over===null&&s[0]!==s[1]&&s[0]+s[1]>=(TEAM.cap?30:5)){const l=s[0]>s[1]?0:1;if(lead_>=0&&lead_!==l){const o=l===me.team;say(o?'역전!':'역전당했습니다',`${s[0]} : ${s[1]}`,o?'#7df08c':'#ff6a5a');if(o)re(spd)}lead_=l}return}
+ function watch(now){if(TEAM.on){spawns();const s=TEAM.score;if(!TEAM.gun&&!TEAM.hide&&s&&TEAM.over===null&&s[0]!==s[1]&&s[0]+s[1]>=(TEAM.cap?30:5)){const l=s[0]>s[1]?0:1;if(lead_>=0&&lead_!==l){const o=l===me.team;say(o?'역전!':'역전당했습니다',`${s[0]} : ${s[1]}`,o?'#7df08c':'#ff6a5a');if(o)re(spd)}lead_=l}return}
   if(HORDE.on)return;const n=all.length;if(me.hp<=0)return;if(multi&&!met)return;
   if(n<left){const L=left;left=n;if(L<99){if(n==2){const o=all.find(e=>e!==me);say('마지막 대결',`${multi?myNick():'나'}  VS  ${o?who(o):'상대'}`,'#ff5a4a')}else if(n<=3&&L>3)say('최후의 3인','한 명만 더 넘으면 결승입니다','#ff8a3a');else if(n<=5&&L>5)say('최후의 5인','이제부터 한 발이 승부입니다');else if(n<=10&&L>10)say('최후의 10인','절반이 쓰러졌습니다')}}else if(n>left)left=n;
   if(FUN.on&&n==1&&me.hp>0){if(!winT){box.classList.add('wide');re(spd)}winT+=.016}}
