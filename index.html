@@ -591,7 +591,8 @@ function explode(n){sound(n.type,n.x,n.y);scene.remove(n.m);const frag=n.type=='
 function fly(n,h){n.t-=h;n.vz-=600*h;
  const nx=n.x+n.vx*h,ny=n.y+n.vy*h;if(blocked(nx,n.y,4,n.z-15,15))n.vx*=-.4;else n.x=nx;if(blocked(n.x,ny,4,n.z-15,15))n.vy*=-.4;else n.y=ny;
  const floor=floorAt(n.x,n.y,n.z,4,2);n.z+=n.vz*h;if(n.vz>0&&blocked(n.x,n.y,4,n.z-15,15)){n.z-=n.vz*h;n.vz*=-.4}
- if(n.z<=floor+4){if(SND&&n.vz<-90)SND.bounce(n);n.z=floor+4;n.vz=Math.abs(n.vz)>60?-n.vz*.4:0;n.vx*=.97;n.vy*=.97}}
+ if(n.z<=floor+4){if(SND&&n.vz<-90)SND.bounce(n);// a bounce takes most of the speed, and what is left rolls out within a step or two
+  n.z=floor+4;const hop_=Math.abs(n.vz)>60,k=hop_?.4:.92;n.vz=hop_?-n.vz*.3:0;n.vx*=k;n.vy*=k}}
 function stepNades(dt){nades=nades.filter(n=>{n.acc+=dt;const h=1/120;
  while(n.acc>=h){n.acc-=h;fly(n,h);if(n.t<=0){explode(n);return false}}
  n.m.position.set(n.x,n.z,n.y);if(PROPS)PROPS.tick(n,dt);return true})}
@@ -1796,7 +1797,7 @@ shop();profile();applyAim();login();
 $('areset').onclick=resetPw;$('asee').onclick=()=>{const s=$('apw').type=='password';$('apw').type=s?'text':'password';$('asee').textContent=s?'비밀번호 숨기기':'비밀번호 보기'};$('aid').addEventListener('input',noReset);$('au').onclick=()=>{noReset();hidePw();$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='4.8.2';seasonTick();setInterval(seasonTick,15e3);
+const VERSION='4.8.3';seasonTick();setInterval(seasonTick,15e3);
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
