@@ -134,6 +134,7 @@ h2{border-left:5px solid #c6292e;padding-left:8px}
 #gp.quake{animation:shake .12s 6}
 @media(prefers-reduced-motion:reduce){#flash,#confetti{display:none}#gp.quake,#cdn{animation:none!important}}
 #pbox{display:grid;gap:10px;width:min(400px,calc(100vw - 24px))}#ptabs{display:flex;gap:6px}#ptabs .on,#pbox .gold{background:linear-gradient(90deg,#ffc21a,#ff8a1a);color:#171b22}
+@media(max-width:559px){#passp h1{font-size:30px;white-space:nowrap}}#pbox .until{color:#ffd45c;font-weight:700}#pbox .snote{line-height:1.5;word-break:keep-all}
 #pbox .prem{background:linear-gradient(90deg,#8a5cff,#ff5ad0);border:0}
 .track{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;align-items:center}.track button{font-size:12px;padding:8px 4px;min-height:44px}.track .ok{border-color:var(--y);box-shadow:0 0 12px var(--y)}.track .got{border-color:#62d26f}
 .quest{display:flex;gap:10px;align-items:center;text-align:left;background:#ffffff0d;padding:10px}.quest>div{flex:1;display:grid;gap:5px}.quest .xp{height:8px}
@@ -1285,16 +1286,25 @@ const WEEKLY=[['games','게임 15판 하기',15],['kills','적 40명 처치',40]
 const week=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)};
 function qstate(v){const q=v.quest||{},d=day(),w=week(),same=q.d===d,sw=q.w===w;
  return{d,w,p:same?{...q.p}:{},got:same?[...q.got]:[],wp:sw?{...q.wp}:{},wgot:sw?[...q.wgot]:[]}}
-const pstate=v=>({xp:0,prem:false,...v.pass,got:[...((v.pass&&v.pass.got)||[])]});
+// pass seasons: season 1 runs through January 4 2027, Korean time, and every season after it lasts seven days
+const S1END=Date.UTC(2027,0,4,15),SLEN=7*864e5;
+const seasonNow=(t=Date.now())=>{const n=t<S1END?1:2+Math.floor((t-S1END)/SLEN);return{n,end:S1END+(n-1)*SLEN}};
+const seasonDay=e=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short'}).format(e-1);
+const seasonLeft=e=>{const m=Math.max(1,Math.ceil((e-Date.now())/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d}일 ${h}시간 남음`:h?`${h}시간 ${m%60}분 남음`:`${m}분 남음`};
+const stale=v=>!!v.pass&&(v.pass.s||1)<seasonNow().n;
+const pstate=v=>stale(v)||!v.pass?{s:seasonNow().n,xp:0,prem:false,got:[]}:{xp:0,prem:false,s:1,...v.pass,got:[...(v.pass.got||[])]};
+// a finished season pays out whatever was earned but not collected, then the pass starts again; bought and earned items stay
+function settle(v){if(!stale(v))return;const p={xp:0,prem:false,...v.pass,got:v.pass.got||[]};let left=0;for(let l=1;l<=plevel(p);l++)for(const k of p.prem?['f','p']:['f']){if(p.got.includes(k+l))continue;const r=(k=='f'?FREE:PREM)[l];left++;if(/^c\d/.test(r))v.coin+=+r.slice(1);else if(v.own.includes(r))v.coin+=80;else v.own=[...v.own,r]}v.pass={s:seasonNow().n,xp:0,prem:false,got:[],left}}
+let seasonSeen='';function seasonTick(){const s=seasonNow();if(stale(save)){apply(settle);profile()}const k=s.n+seasonLeft(s.end);if(k===seasonSeen)return;seasonSeen=k;$('ver').textContent='버전 '+VERSION+' · 시즌 '+s.n;if(!$('passp').hidden&&ptab=='pass')passUI()}
 const todays=()=>{const n=Math.floor(Date.UTC(...day().split('-').map((x,i)=>i==1?x-1:+x))/864e5);return[0,1,2].map(i=>DAILY[(n+i*2)%DAILY.length])};
-function progress(st,win){apply(v=>{const q=qstate(v),p=pstate(v);for(const k in st){q.p[k]=(q.p[k]||0)+st[k];q.wp[k]=(q.wp[k]||0)+st[k]}p.xp+=20+(win?50:0);v.quest=q;v.pass=p})}
+function progress(st,win){apply(v=>{settle(v);const q=qstate(v),p=pstate(v);for(const k in st){q.p[k]=(q.p[k]||0)+st[k];q.wp[k]=(q.wp[k]||0)+st[k]}p.xp+=20+(win?50:0);v.quest=q;v.pass=p})}
 const plevel=p=>Math.min(PMAX,Math.floor(p.xp/PSTEP));
 const open_=(p,id)=>{const r=(id[0]=='f'?FREE:PREM)[+id.slice(1)];return!p.got.includes(id)||(!/^c\d/.test(r)&&!save.own.includes(r))};
 const claimables=()=>{const p=pstate(save),q=qstate(save),out=[];for(let l=1;l<=plevel(p);l++){if(open_(p,'f'+l))out.push('f'+l);if(p.prem&&open_(p,'p'+l))out.push('p'+l)}
  return{pass:out,q:todays().filter(t=>(q.p[t[0]]||0)>=t[2]&&!q.got.includes(t[0])),w:WEEKLY.filter(t=>(q.wp[t[0]]||0)>=t[2]&&!q.wgot.includes(t[0]))}};
-function take(ids){apply(v=>{const p=pstate(v);for(const id of ids){const l=+id.slice(1),r=(id[0]=='f'?FREE:PREM)[l];if((p.got.includes(id)&&(/^c\d/.test(r)||v.own.includes(r)))||l>plevel(p)||(id[0]=='p'&&!p.prem))continue;if(!p.got.includes(id))p.got.push(id);
+function take(ids){apply(v=>{if(stale(v))return settle(v);const p=pstate(v);for(const id of ids){const l=+id.slice(1),r=(id[0]=='f'?FREE:PREM)[l];if((p.got.includes(id)&&(/^c\d/.test(r)||v.own.includes(r)))||l>plevel(p)||(id[0]=='p'&&!p.prem))continue;if(!p.got.includes(id))p.got.push(id);
   if(/^c\d/.test(r))v.coin+=+r.slice(1);else if(v.own.includes(r))v.coin+=80;else v.own=[...v.own,r]}v.pass=p});click(true);passUI();profile();shop()}
-function quest(t,weekly){apply(v=>{const q=qstate(v),p=pstate(v),got=weekly?q.wgot:q.got;if(got.includes(t[0])||((weekly?q.wp:q.p)[t[0]]||0)<t[2])return;got.push(t[0]);p.xp+=weekly?300:100;v.coin+=weekly?200:60;v.quest=q;v.pass=p});click(true);passUI();profile();shop()}
+function quest(t,weekly){apply(v=>{settle(v);const q=qstate(v),p=pstate(v),got=weekly?q.wgot:q.got;if(got.includes(t[0])||((weekly?q.wp:q.p)[t[0]]||0)<t[2])return;got.push(t[0]);p.xp+=weekly?300:100;v.coin+=weekly?200:60;v.quest=q;v.pass=p});click(true);passUI();profile();shop()}
 let ptab='pass';
 function rewardName(r){if(/^c\d/.test(r))return`${r.slice(1)} 코인`;const k=SKINS.find(k=>k.id===r);if(k)return k.n;const it=pool().find(i=>i.key===r);return it?it.n:r}
 const thumbs={};let tr_=null;
@@ -1304,18 +1314,18 @@ function thumb(id){if(thumbs[id]!==undefined)return thumbs[id];try{if(!tr_){tr_=
 function art(r){const i=el('i');if(/^c\d/.test(r)){i.textContent='🪙';return i}
  if(SKINS.some(k=>k.id===r)){const url=T?thumb(r):'';if(url){const m=el('img');m.src=url;m.alt='';return m}i.textContent='🔫';return i}
  const it=pool().find(x=>x.key===r)||{};if(it.sym&&ART[it.sym])paint_(i,it.sym);else if(r.startsWith('hat:'))i.textContent='🎩';else{i.textContent=it.sym||'★';if(it.color)i.style.color=it.color}return i}
-function passUI(){const p=pstate(save),q=qstate(save),lv=plevel(p),c=claimables(),body=$('pbox'),out=[];
+function passUI(){if(stale(save))apply(settle);const sn=seasonNow(),p=pstate(save),q=qstate(save),lv=plevel(p),c=claimables(),body=$('pbox'),out=[];
  for(const b of $('ptabs').children)b.className=b.dataset.p==ptab?'on':'';
  if(ptab=='pass'){const bar=el('div',undefined,'xp'),f=el('i');f.style.width=(lv==PMAX?100:p.xp%PSTEP)+'%';bar.append(f);
-  const hero=el('div',undefined,'hero'),info=el('div');info.append(el('span','SEASON 1','tier'),el('b','붉은 달의 생존자'),el('small',`패스 레벨 ${lv} / ${PMAX}${lv<PMAX?` · 다음까지 ${PSTEP-p.xp%PSTEP} XP`:' · 완료'}`),bar);hero.append(info,art('s1moon'));out.push(hero);
+  $('passp').querySelector('h1').textContent='로얄패스 · 시즌 '+sn.n;const hero=el('div',undefined,'hero'),info=el('div');info.append(el('span','SEASON '+sn.n,'tier'),el('b','붉은 달의 생존자'),el('small',`${seasonDay(sn.end)}까지 · ${seasonLeft(sn.end)}`,'until'),el('small',`패스 레벨 ${lv} / ${PMAX}${lv<PMAX?` · 다음까지 ${PSTEP-p.xp%PSTEP} XP`:' · 완료'}`),bar);hero.append(info,art('s1moon'));out.push(hero);
   const all_=el('button',c.pass.length?`🎁 보상 모두 받기 (${c.pass.length})`:'받을 보상이 없어요','gold');all_.disabled=!c.pass.length;all_.onclick=()=>take(claimables().pass);out.push(all_);
-  if(!p.prem){const b=el('button',`👑 프리미엄 패스 열기 · ${PRICE.toLocaleString()} 코인`,'prem');b.disabled=save.coin<PRICE;b.onclick=()=>{apply(v=>{const s_=pstate(v);if(s_.prem||v.coin<PRICE)return;v.coin-=PRICE;s_.prem=true;v.pass=s_});click(true);passUI();profile();shop()};out.push(b)}
+  if(!p.prem){const b=el('button',`👑 프리미엄 패스 열기 · ${PRICE.toLocaleString()} 코인`,'prem');b.disabled=save.coin<PRICE;b.onclick=()=>{apply(v=>{settle(v);const s_=pstate(v);if(s_.prem||v.coin<PRICE)return;v.coin-=PRICE;s_.prem=true;v.pass=s_});click(true);passUI();profile();shop()};out.push(b)}
   const track=el('div',undefined,'ptrack');let now;
   for(let l=1;l<=PMAX;l++){const col=el('div',undefined,l<=lv?'pcol on':'pcol');if(l==Math.max(1,lv))now=col;
    const tile_=(k,list)=>{const id=k+l,r=list[l],ok=c.pass.includes(id),got=p.got.includes(id)&&!ok,lock=k=='p'&&!p.prem,isGun=SKINS.some(x=>x.id===r),b=el('button',undefined,['rw',k=='p'?'pm':'',isGun?'gun':'',got?'got':'',ok?'ok':''].join(' '));
     b.append(art(r),el('small',rewardName(r)),el('em',got?'✔':lock?'🔒':ok?'받기':''));b.onclick=()=>{if(ok)take([id])};return b};
    col.append(tile_('p',PREM),el('b',l,'node'),tile_('f',FREE));track.append(col)}
-  out.push(el('small','위: 👑 프리미엄 · 아래: 무료 · 옆으로 밀어 보세요'),track);body.replaceChildren(...out);if(now&&now.offsetLeft)track.scrollLeft=now.offsetLeft-track.offsetLeft-80;return}
+  out.push(el('small','위: 👑 프리미엄 · 아래: 무료 · 옆으로 밀어 보세요'),track,el('small',(p.left?`지난 시즌에 안 받은 보상 ${p.left}개를 넣어 드렸어요. `:'')+'시즌은 7일마다 바뀌어요. 새 시즌이 되면 패스 레벨과 프리미엄이 처음으로 돌아가고, 안 받은 보상은 자동으로 들어와요. 받은 아이템은 계속 쓸 수 있어요.','snote'));body.replaceChildren(...out);if(now&&now.offsetLeft)track.scrollLeft=now.offsetLeft-track.offsetLeft-80;return}
  else for(const[title,list,prog,got,weekly]of[['일일 퀘스트 (매일 바뀜)',todays(),q.p,q.got,false],['주간 퀘스트 (월요일마다 초기화)',WEEKLY,q.wp,q.wgot,true]]){out.push(el('h2',title));
   for(const t of list){const n=Math.min(t[2],prog[t[0]]||0),row=el('div',undefined,'quest'),info=el('div'),bar=el('div',undefined,'xp'),f=el('i'),done=got.includes(t[0]);f.style.width=n/t[2]*100+'%';bar.append(f);
    info.append(el('b',t[1]),bar,el('small',`${n} / ${t[2]} · 보상 ${weekly?'300 XP + 200':'100 XP + 60'} 코인`));const b=el('button',done?'✔':'받기',!done&&n>=t[2]?'gold':'');b.disabled=done||n<t[2];b.onclick=()=>quest(t,weekly);row.append(info,b);out.push(row)}}
@@ -1753,7 +1763,7 @@ shop();profile();applyAim();login();
 $('areset').onclick=resetPw;$('asee').onclick=()=>{const s=$('apw').type=='password';$('apw').type=s?'text':'password';$('asee').textContent=s?'비밀번호 숨기기':'비밀번호 보기'};$('aid').addEventListener('input',noReset);$('au').onclick=()=>{noReset();hidePw();$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='4.1.2';$('ver').textContent='버전 '+VERSION+' · 시즌 2';
+const VERSION='4.2.0';seasonTick();setInterval(seasonTick,15e3);
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
