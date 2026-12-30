@@ -135,7 +135,7 @@ GI=(()=>{
  MOVES={quick:'👋 🏳️ 🎉',thumb:'👍',laugh:'😂 🤣 😜 🤡 😈',beat:'❤️ 😍 🧧 💔',sway:'😎 🤷 🐱 🍗 👑 6️⃣7️⃣ 😏 🫡',shake:'😭 😱 😡 🤬 🚨 😅 🐔',flick:'🔥',stamp:'💀 💯 🆘 🇱',float:'👻 😴 🤔',jump:'🐑 🐶 📍 🇼 🥱 💩 📺',bow:'🙇 🙏',nod:'👏 👎 🍲 🇫',crawl:'🐢',dizzy:'😵',spin:'🍀'},moveOf={};
  for(const k in MOVES)for(const e of MOVES[k].split(' '))moveOf[e]=k;
  const move=(k,t)=>{const m=MOTION[moveOf[k]||'jump'];return m[1](t/m[0]%1)};
- {const at_=':is(.bigemo,#ap,#epick,#clog .emo,#shop #list i,.gitem i)',big=':is(.bigemo,#ap)';let s='';
+ {const at_=':is(.bigemo,#ap,#epick,#msge,#msgb .mv,#clog .emo,#shop #list i,.gitem i)',big=':is(.bigemo,#ap,#msgb .mv)';let s='';
   for(const k in MOTION){const[d,f]=MOTION[k];s+=`@keyframes mv-${k}{`;for(let i=0;i<=20;i++){const v=f(i==20?.9999:i/20);s+=`${i*5}%{transform:translate(${(v[0]*100).toFixed(1)}%,${(v[1]*100).toFixed(1)}%) rotate(${v[2].toFixed(1)}deg) scale(${v[3].toFixed(3)},${v[4].toFixed(3)})}`}s+=`}${at_} .mv-${k}{animation:mv-${k} ${d}s linear infinite}`}
   const PARTS={wave:['.45s','50%{transform:rotate(16deg)}'],drip:['.7s','50%{transform:translateY(3px)}'],beat:['.6s','50%{transform:scale(1.28)}'],rise:['1.4s','0%{transform:translateY(3px);opacity:0}40%{opacity:1}100%{transform:translateY(-5px);opacity:0}'],blink:['.6s','50%{opacity:.1}'],blink2:['.6s','0%,100%{opacity:.1}50%{opacity:1}'],left:['.6s','50%{transform:translateX(-3px) rotate(-7deg)}'],right:['.6s','50%{transform:translateX(3px) rotate(7deg)}'],hop:['.6s','50%{transform:translateY(-3px)}'],press:['1s','40%,60%{transform:translateY(5px)}']};
   for(const k in PARTS)s+=`@keyframes p-${k}{${PARTS[k][1]}}${big} .p-${k}{transform-box:fill-box;transform-origin:center;animation:p-${k} ${PARTS[k][0]} ease-in-out infinite}`;
