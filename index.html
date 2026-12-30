@@ -178,6 +178,7 @@ canvas#c{position:fixed;inset:0}
 #passp .rw{position:relative;width:112px;height:128px;padding:6px;display:grid;justify-items:center;align-content:center;gap:4px;background:linear-gradient(#1d2430,#10131a);border:2px solid #ffffff25;font-size:11px}
 #passp .rw.pm{background:linear-gradient(#4a2a08,#1a0d04);border-color:#c99700}#passp .rw.gun{border-color:#ff2b4a;box-shadow:inset 0 0 22px #ff2b4a66}
 .rw i{width:52px;height:52px;border-radius:50%;overflow:hidden;font:normal 34px/52px system-ui}.rw img{width:100px;height:65px}.rw em{position:absolute;top:3px;right:6px;font-style:normal;font-weight:700;color:#ffc21a}
+#pbox .hero.s2{background:linear-gradient(110deg,#080d30,#1f3590 60%,#7f9cff66);border-color:#8fe9ff;box-shadow:0 0 30px -6px #5fa8ff}#pbox .hero.s2 img{filter:drop-shadow(0 0 14px #5fa8ff)}.rw img.hd{width:64px;height:70px}.rw i.lg{width:auto;border-radius:0;font:700 11px/1.4 system-ui;display:grid;place-items:center;overflow:visible}.rw i.lg .kl{padding:4px 8px;white-space:nowrap}.rw i.lg .kl-starsea{padding-right:30px}.rw i.bn{width:92px;height:46px;border-radius:4px}
 #passp .rw.ok{border-color:#fff;animation:beat 1s infinite}#passp .rw.got{opacity:.5}
 @media(prefers-reduced-motion:reduce){.hero img,#passp .rw.ok{animation:none}}
 #aform{display:grid;gap:8px;width:min(300px,80vw)}#aform[hidden],#aout[hidden]{display:none}#aform input{user-select:text}#ain{background:var(--y);color:#171b22}
@@ -759,7 +760,7 @@ function gunModel(sk,type){const g=new T.Group(),tip=new T.Group(),lit=[],spin=[
   P('gem',E,.9,.8,1.7,0,.2,-1.4,0,0,tip);for(let i=0;i<7;i++)P('cone4',L,.55,2.3-i*.18,1.5,0,2.5,4.6-i*1.5,-.7);halo(tip,2.6,0,.2,-1.6);halo(g,2.4,0,1.5,0)}
  // first person: the new skins' tall or wide parts shrink and move forward, parts by the eye go, so the view stays clear
  if(SKINFX&&SKINFX[id])SKINFX[id]({P,both,g,tip,spin,float,halo,B,L,E});
- if(type&&(FRESH.test(id)||/^(cat|panda|pixel|rose|pirate|clock|kraken|bone|sun|blackdragon)$/.test(id))){const l=g.children.slice(deco0),q=l.filter(c=>c.position.z<=3.4&&(c.position.y>1.8||Math.abs(c.position.x)>2.1));for(const c of l)if(c.position.z>3.4)c.visible=false;if(q.length){const z=q.reduce((a,c)=>a+c.position.z,0)/q.length,h=new T.Group();h.position.set(0,2.2,Math.min(z,0)-5.5);h.scale.setScalar(.68);g.add(h);for(const c of q){c.position.y-=1.7;c.position.z-=z;h.add(c);for(const f of float)if(f[0]===c)f[1]-=1.7}}}
+ if(type&&(FRESH.test(id)||/^(cat|panda|pixel|rose|pirate|clock|kraken|bone|sun|blackdragon|s2stag|s2whale)$/.test(id))){const l=g.children.slice(deco0),q=l.filter(c=>c.position.z<=3.4&&(c.position.y>1.8||Math.abs(c.position.x)>2.1));for(const c of l)if(c.position.z>3.4)c.visible=false;if(q.length){const z=q.reduce((a,c)=>a+c.position.z,0)/q.length,h=new T.Group();h.position.set(0,2.2,Math.min(z,0)-5.5);h.scale.setScalar(.68);g.add(h);for(const c of q){c.position.y-=1.7;c.position.z-=z;h.add(c);for(const f of float)if(f[0]===c)f[1]-=1.7}}}
  if(SKINFX&&SKINFX[id]){const busy=new Set([...spin,...float,...beat].map(q=>q[0])),keep=new Set(g.children.slice(0,deco0)),l=[tip];for(const c of g.children)if(c.isGroup&&!keep.has(c)&&c!==tip)l.push(c);tip.traverse(c=>{if(c.isGroup&&c!==tip)l.push(c)});for(const c of l.slice())c.traverse(q=>{if(q.isGroup&&!l.includes(q))l.push(q)});SKINFX.join(l,busy);const d=new T.Group();for(const c of g.children.slice(deco0))if(c.isMesh&&!busy.has(c)&&c.visible)d.add(c);g.add(d);SKINFX.join([d],busy)}
  if(id=='dragon'){P('box',B,2.8,2.2,4,0,.8,-1,.15,0,tip);P('box',B,2.4,.8,3.6,0,-1.2,-.6,-.3,0,tip);both(x=>{P('cone',L,.6,3.6,.6,x*1.1,3,1.6,1,-x*.4,tip);P('gem',E,.4,.4,.4,x*1.45,1.4,-2,0,0,tip);P('cone',L,.4,3,.4,x*1.6,.2,-3.4,-1.2,x*.5,tip)});for(let i=0;i<6;i++)P('cone',L,.5,2.8-i*.25,1.4,0,2.4,4-i*1.6,-.7);halo(tip,1.6,0,0,-2)}
  if(id=='reaper'){for(let i=0;i<9;i++){const a=i*.2;P('box',i%2?L:B,.4,1.7-i*.14,2,0,3.6+Math.sin(a)*3-a*1.5,-6+i*1.25,a-.7)}P('tube',D2,1,6,1,0,2.4,-3);P('gem',0xf4f0e6,1.3,1.5,1.3,0,2.2,3);both(x=>P('gem',E,.3,.3,.3,x*.8,2.4,4));for(let i=0;i<4;i++){const q=P('gem',E,.4,.8,.4,(i-1.5)*2,4+i%2,-i);float.push([q,q.position.y,0]);spin.push([q,'y',3])}}
@@ -928,9 +929,9 @@ function profile(){const lv=level(save),xp=save.games*20+save.wins*100+save.hs*5
   const row=el('div',undefined,'lvrow');row.append(el('b','Lv.'+lv),bar,el('small',`다음 레벨까지 ${200-xp%200} XP`));out.push(row,grid)}
  if(tab=='hist'&&HIST)out.push(...HIST.view());
  if(tab=='deco')out.push(choices('칭호',TITLES,'title',(b,t,ok)=>{if(ok)b.append(el('span',t[0],'title t'+TITLES.indexOf(t)));else b.textContent=`🔒 ${t[0]} (${t[1]})`},t=>t[2](save)),
-  choices('엠블럼',EMBLEMS,'emblem',(b,e,ok)=>{{const i=paint_(el('span',undefined,'pick'),e[0]);b.append(i);if(!ok)b.append(el('small',e[2]?'🔒 상점':`🔒 Lv.${e[1]}`))}},e=>owns('emb',e,lv)),
+  choices('엠블럼',EMBLEMS,'emblem',(b,e,ok)=>{{const i=paint_(el('span',undefined,'pick'),e[0]);b.append(i);if(!ok)b.append(el('small',inPass('emb:'+e[0])?'🔒 패스':e[2]?'🔒 상점':`🔒 Lv.${e[1]}`))}},e=>owns('emb',e,lv)),
   choices('테두리',FRAMES,'frame',(b,f,ok)=>{b.textContent=ok?'●':f[2]?'🔒 상점':`🔒 Lv.${f[1]}`;if(ok)b.style.color=f[0]},f=>owns('frm',f,lv)),
-  choices('배너',BANNERS,'banner',(b,n,ok)=>{b.textContent=ok?'　　':n[2]?'🔒 상점':`🔒 Lv.${n[1]}`;if(ok)b.style.background=n[0]},n=>owns('ban',n,lv)));
+  choices('배너',BANNERS,'banner',(b,n,ok)=>{b.textContent=ok?'　　':inPass('ban:'+n[4])?'🔒 패스':n[2]?'🔒 상점':`🔒 Lv.${n[1]}`;if(ok)b.style.background=n[0]},n=>owns('ban',n,lv)));
  if(tab=='friends'){
   const d=directory(),me_c=myCode(),q=$('fq').value.trim().toLowerCase();$('fcode').textContent=me_c;
   $('fcopy').onclick=()=>{const ok=()=>{$('fcopy').textContent='복사했어요';setTimeout(()=>$('fcopy').textContent='복사',1500)},no=()=>$('fmsg').textContent='코드를 직접 적어 주세요.';navigator.clipboard?navigator.clipboard.writeText(me_c).then(ok,no):no()};
@@ -1206,6 +1207,11 @@ function attend(){const n=save.att?save.att.n:0,done=claimed(),cur=done?(n-1)%7:
 function claim(){if(claimed())return;const today=day();apply(v=>{if(v.att&&v.att.d>=today)return;const n=v.att?v.att.n:0;v.coin+=REWARDS[n%7];v.att={d:today,n:n+1}});click(true);attend();profile();shop()}
 const TIERS=[['일반','#cfd8e3',55,0],['희귀','#4db8ff',30,151],['영웅','#c46bff',12,351],['전설','#ffc21a',3,900]];
 const tierOf=p=>[...TIERS].reverse().find(t=>p>=t[3]);
+// items only the royal pass gives: hidden from the shop, the crates and bots, shown once owned
+const PASSKEYS=new Set(),inPass=k=>PASSKEYS.has(k),botPick=(l,p)=>l.filter(x=>!inPass(p+x[0]));
+for(const c in CATS){const f=CATS[c];if(c!='skin')CATS[c]=all=>{const l=f().map(i=>inPass(i.key)?{...i,pass:true,note:'로얄패스 전용. '+i.note}:i);return all?l:l.filter(i=>!i.pass||save.own.includes(i.key))}}
+const any_=(l,p)=>{const q=botPick(l,p);return q[Math.floor(Math.random()*q.length)]};
+const findItem=k=>Object.values(CATS).flatMap(f=>f(true)).find(i=>i.key===k);
 const pool=()=>Object.values(CATS).flatMap(f=>f()).filter(i=>i.price>0&&!i.pass);
 const gpool=()=>banner=='skin'?CATS.skin().filter(i=>i.price>0&&!i.pass):pool();
 let rolling=false,skip=false;
@@ -1279,8 +1285,12 @@ const crate={mode:'idle',t:0,rank:0,go(m,r){this.mode=m;this.t=performance.now()
  show(){this.init();if(!rolling)this.go('idle');if(!this.on){this.on=true;requestAnimationFrame(this.frame)}}};
 // royal pass and quests
 const PMAX=20,PSTEP=100,PRICE=10000;
-const FREE=['','c50','c50','hat:cat','c60','site','c70','c70','c80','c80','aim:star','c90','camo','c100','c100','kfx:party','c100','c120','c120','c150','emb:👻'];
-const PREM=['','hat:red','c100','aim:skull','c150','neon','c150','hat:horn','toxic','kfx:fire','lava','c200','hat:halo','c200','emb:🐉','s1wolf','c250','hat:crown','phoenix','void','s1moon'];
+// every season has a name, the gun shown on top, and 20 free and 20 premium rewards. A season without a row repeats the last one
+const SEASONS={1:{n:'붉은 달의 생존자',gun:'s1moon',free:['','c50','c50','hat:cat','c60','site','c70','c70','c80','c80','aim:star','c90','camo','c100','c100','kfx:party','c100','c120','c120','c150','emb:👻'],
+  prem:['','hat:red','c100','aim:skull','c150','neon','c150','hat:horn','toxic','kfx:fire','lava','c200','hat:halo','c200','emb:🐉','s1wolf','c250','hat:crown','phoenix','void','s1moon']},
+ 2:{n:'별바다의 수호자',gun:'s2whale',free:['','c50','aim:dot','c50','hat:sprout','bee','c70','c70','kfx:ghost','c80','c80','aim:ring','frog','c100','c100','hat:beanie','c100','c120','c120','c150','emb:🌌'],
+  prem:['','hat:bunny','c100','kfx:stardust','c150','arcade','c150','log:starsea','c200','acc:babywhale','rock','c200','emb:🐋','c200','hat:starcrown','s2stag','c250','ban:starwhale','express','spider','s2whale']}};
+const setOf=n=>SEASONS[n]||SEASONS[Math.max(...Object.keys(SEASONS))],prize=(p,id)=>setOf(p.s||1)[id[0]=='f'?'free':'prem'][+id.slice(1)];
 const DAILY=[['games','게임 3판 하기',3],['kills','적 5명 처치',5],['hs','헤드샷 3번',3],['hits','총알 30발 맞히기',30],['top5','5등 안에 2번 들기',2],['nades','수류탄·섬광탄 3번 던지기',3]];
 const WEEKLY=[['games','게임 15판 하기',15],['kills','적 40명 처치',40],['wins','3번 우승하기',3]];
 const week=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)};
@@ -1294,37 +1304,37 @@ const seasonLeft=e=>{const m=Math.max(1,Math.ceil((e-Date.now())/6e4)),d=Math.fl
 const stale=v=>!!v.pass&&(v.pass.s||1)<seasonNow().n;
 const pstate=v=>stale(v)||!v.pass?{s:seasonNow().n,xp:0,prem:false,got:[]}:{xp:0,prem:false,s:1,...v.pass,got:[...(v.pass.got||[])]};
 // a finished season pays out whatever was earned but not collected, then the pass starts again; bought and earned items stay
-function settle(v){if(!stale(v))return;const p={xp:0,prem:false,...v.pass,got:v.pass.got||[]};let left=0;for(let l=1;l<=plevel(p);l++)for(const k of p.prem?['f','p']:['f']){if(p.got.includes(k+l))continue;const r=(k=='f'?FREE:PREM)[l];left++;if(/^c\d/.test(r))v.coin+=+r.slice(1);else if(v.own.includes(r))v.coin+=80;else v.own=[...v.own,r]}v.pass={s:seasonNow().n,xp:0,prem:false,got:[],left}}
+function settle(v){if(!stale(v))return;const p={xp:0,prem:false,...v.pass,got:v.pass.got||[]};let left=0;for(let l=1;l<=plevel(p);l++)for(const k of p.prem?['f','p']:['f']){if(p.got.includes(k+l))continue;const r=prize(p,k+l);left++;if(/^c\d/.test(r))v.coin+=+r.slice(1);else if(v.own.includes(r))v.coin+=80;else v.own=[...v.own,r]}v.pass={s:seasonNow().n,xp:0,prem:false,got:[],left}}
 let seasonSeen='';function seasonTick(){const s=seasonNow();if(stale(save)){apply(settle);profile()}const k=s.n+seasonLeft(s.end);if(k===seasonSeen)return;seasonSeen=k;$('ver').textContent='버전 '+VERSION+' · 시즌 '+s.n;if(!$('passp').hidden&&ptab=='pass')passUI()}
 const todays=()=>{const n=Math.floor(Date.UTC(...day().split('-').map((x,i)=>i==1?x-1:+x))/864e5);return[0,1,2].map(i=>DAILY[(n+i*2)%DAILY.length])};
 function progress(st,win){apply(v=>{settle(v);const q=qstate(v),p=pstate(v);for(const k in st){q.p[k]=(q.p[k]||0)+st[k];q.wp[k]=(q.wp[k]||0)+st[k]}p.xp+=20+(win?50:0);v.quest=q;v.pass=p})}
 const plevel=p=>Math.min(PMAX,Math.floor(p.xp/PSTEP));
-const open_=(p,id)=>{const r=(id[0]=='f'?FREE:PREM)[+id.slice(1)];return!p.got.includes(id)||(!/^c\d/.test(r)&&!save.own.includes(r))};
+const open_=(p,id)=>{const r=prize(p,id);return!p.got.includes(id)||(!/^c\d/.test(r)&&!save.own.includes(r))};
 const claimables=()=>{const p=pstate(save),q=qstate(save),out=[];for(let l=1;l<=plevel(p);l++){if(open_(p,'f'+l))out.push('f'+l);if(p.prem&&open_(p,'p'+l))out.push('p'+l)}
  return{pass:out,q:todays().filter(t=>(q.p[t[0]]||0)>=t[2]&&!q.got.includes(t[0])),w:WEEKLY.filter(t=>(q.wp[t[0]]||0)>=t[2]&&!q.wgot.includes(t[0]))}};
-function take(ids){apply(v=>{if(stale(v))return settle(v);const p=pstate(v);for(const id of ids){const l=+id.slice(1),r=(id[0]=='f'?FREE:PREM)[l];if((p.got.includes(id)&&(/^c\d/.test(r)||v.own.includes(r)))||l>plevel(p)||(id[0]=='p'&&!p.prem))continue;if(!p.got.includes(id))p.got.push(id);
+function take(ids){apply(v=>{if(stale(v))return settle(v);const p=pstate(v);for(const id of ids){const l=+id.slice(1),r=prize(p,id);if((p.got.includes(id)&&(/^c\d/.test(r)||v.own.includes(r)))||l>plevel(p)||(id[0]=='p'&&!p.prem))continue;if(!p.got.includes(id))p.got.push(id);
   if(/^c\d/.test(r))v.coin+=+r.slice(1);else if(v.own.includes(r))v.coin+=80;else v.own=[...v.own,r]}v.pass=p});click(true);passUI();profile();shop()}
 function quest(t,weekly){apply(v=>{settle(v);const q=qstate(v),p=pstate(v),got=weekly?q.wgot:q.got;if(got.includes(t[0])||((weekly?q.wp:q.p)[t[0]]||0)<t[2])return;got.push(t[0]);p.xp+=weekly?300:100;v.coin+=weekly?200:60;v.quest=q;v.pass=p});click(true);passUI();profile();shop()}
 let ptab='pass';
-function rewardName(r){if(/^c\d/.test(r))return`${r.slice(1)} 코인`;const k=SKINS.find(k=>k.id===r);if(k)return k.n;const it=pool().find(i=>i.key===r);return it?it.n:r}
+function rewardName(r){if(/^c\d/.test(r))return`${r.slice(1)} 코인`;const k=SKINS.find(k=>k.id===r);if(k)return k.n;const it=findItem(r);return it?it.n:r}
 const thumbs={};let tr_=null;
 function thumb(id){if(thumbs[id]!==undefined)return thumbs[id];try{if(!tr_){tr_=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});tr_.setSize(200,130,false)}
  const sc=new T.Scene(),cm=new T.PerspectiveCamera(36,200/130,1,200);cm.position.set(0,4,37);cm.lookAt(0,.4,0);sc.add(new T.HemisphereLight(0xffffff,0x333344,1));const dl=new T.DirectionalLight(0xffffff,.7);dl.position.set(1,2,2);sc.add(dl);
  const u=gunModel(skin(id));u.flash.visible=false;for(const x of u.hand)x.visible=false;u.g.rotation.y=Math.PI/2-.35;u.g.position.x=-1;sc.add(u.g);lit_(sc,tr_);tr_.render(sc,cm);freeBaked(u.g);return thumbs[id]=tr_.domElement.toDataURL()}catch(_){return thumbs[id]=''}}
 function art(r){const i=el('i');if(/^c\d/.test(r)){i.textContent='🪙';return i}
  if(SKINS.some(k=>k.id===r)){const url=T?thumb(r):'';if(url){const m=el('img');m.src=url;m.alt='';return m}i.textContent='🔫';return i}
- const it=pool().find(x=>x.key===r)||{};if(it.sym&&ART[it.sym])paint_(i,it.sym);else if(r.startsWith('hat:'))i.textContent='🎩';else{i.textContent=it.sym||'★';if(it.color)i.style.color=it.color}return i}
-function passUI(){if(stale(save))apply(settle);const sn=seasonNow(),p=pstate(save),q=qstate(save),lv=plevel(p),c=claimables(),body=$('pbox'),out=[];
+ const it=findItem(r)||{},c_=r.split(':')[0];if(T&&(c_=='hat'||c_=='acc')){const url=shopThumb(c_,r.slice(4));if(url){const m=el('img');m.src=url;m.alt='';m.className='hd';return m}}if(c_=='log'){i.className='lg';i.append(el('span','나 ▸ 적','kl kl-'+it.id));return i}if(c_=='ban'){i.className='bn';i.style.background=it.sw;return i}if(it.sym&&ART[it.sym])paint_(i,it.sym);else if(r.startsWith('hat:'))i.textContent='🎩';else{i.textContent=it.sym||'★';if(it.color)i.style.color=it.color}return i}
+function passUI(){if(stale(save))apply(settle);const sn=seasonNow(),set_=setOf(sn.n),p=pstate(save),q=qstate(save),lv=plevel(p),c=claimables(),body=$('pbox'),out=[];
  for(const b of $('ptabs').children)b.className=b.dataset.p==ptab?'on':'';
  if(ptab=='pass'){const bar=el('div',undefined,'xp'),f=el('i');f.style.width=(lv==PMAX?100:p.xp%PSTEP)+'%';bar.append(f);
-  $('passp').querySelector('h1').textContent='로얄패스 · 시즌 '+sn.n;const hero=el('div',undefined,'hero'),info=el('div');info.append(el('span','SEASON '+sn.n,'tier'),el('b','붉은 달의 생존자'),el('small',`${seasonDay(sn.end)}까지 · ${seasonLeft(sn.end)}`,'until'),el('small',`패스 레벨 ${lv} / ${PMAX}${lv<PMAX?` · 다음까지 ${PSTEP-p.xp%PSTEP} XP`:' · 완료'}`),bar);hero.append(info,art('s1moon'));out.push(hero);
+  $('passp').querySelector('h1').textContent='로얄패스 · 시즌 '+sn.n;const hero=el('div',undefined,'hero'),info=el('div');info.append(el('span','SEASON '+sn.n,'tier'),el('b',set_.n),el('small',`${seasonDay(sn.end)}까지 · ${seasonLeft(sn.end)}`,'until'),el('small',`패스 레벨 ${lv} / ${PMAX}${lv<PMAX?` · 다음까지 ${PSTEP-p.xp%PSTEP} XP`:' · 완료'}`),bar);hero.append(info,art(set_.gun));hero.classList.toggle('s2',set_===SEASONS[2]);out.push(hero);
   const all_=el('button',c.pass.length?`🎁 보상 모두 받기 (${c.pass.length})`:'받을 보상이 없어요','gold');all_.disabled=!c.pass.length;all_.onclick=()=>take(claimables().pass);out.push(all_);
   if(!p.prem){const b=el('button',`👑 프리미엄 패스 열기 · ${PRICE.toLocaleString()} 코인`,'prem');b.disabled=save.coin<PRICE;b.onclick=()=>{apply(v=>{settle(v);const s_=pstate(v);if(s_.prem||v.coin<PRICE)return;v.coin-=PRICE;s_.prem=true;v.pass=s_});click(true);passUI();profile();shop()};out.push(b)}
   const track=el('div',undefined,'ptrack');let now;
   for(let l=1;l<=PMAX;l++){const col=el('div',undefined,l<=lv?'pcol on':'pcol');if(l==Math.max(1,lv))now=col;
-   const tile_=(k,list)=>{const id=k+l,r=list[l],ok=c.pass.includes(id),got=p.got.includes(id)&&!ok,lock=k=='p'&&!p.prem,isGun=SKINS.some(x=>x.id===r),b=el('button',undefined,['rw',k=='p'?'pm':'',isGun?'gun':'',got?'got':'',ok?'ok':''].join(' '));
+   const tile_=k=>{const id=k+l,r=prize(p,id),ok=c.pass.includes(id),got=p.got.includes(id)&&!ok,lock=k=='p'&&!p.prem,isGun=SKINS.some(x=>x.id===r),b=el('button',undefined,['rw',k=='p'?'pm':'',isGun?'gun':'',got?'got':'',ok?'ok':''].join(' '));
     b.append(art(r),el('small',rewardName(r)),el('em',got?'✔':lock?'🔒':ok?'받기':''));b.onclick=()=>{if(ok)take([id])};return b};
-   col.append(tile_('p',PREM),el('b',l,'node'),tile_('f',FREE));track.append(col)}
+   col.append(tile_('p'),el('b',l,'node'),tile_('f'));track.append(col)}
   out.push(el('small','위: 👑 프리미엄 · 아래: 무료 · 옆으로 밀어 보세요'),track,el('small',(p.left?`지난 시즌에 안 받은 보상 ${p.left}개를 넣어 드렸어요. `:'')+'시즌은 7일마다 바뀌어요. 새 시즌이 되면 패스 레벨과 프리미엄이 처음으로 돌아가고, 안 받은 보상은 자동으로 들어와요. 받은 아이템은 계속 쓸 수 있어요.','snote'));body.replaceChildren(...out);if(now&&now.offsetLeft)track.scrollLeft=now.offsetLeft-track.offsetLeft-80;return}
  else for(const[title,list,prog,got,weekly]of[['일일 퀘스트 (매일 바뀜)',todays(),q.p,q.got,false],['주간 퀘스트 (월요일마다 초기화)',WEEKLY,q.wp,q.wgot,true]]){out.push(el('h2',title));
   for(const t of list){const n=Math.min(t[2],prog[t[0]]||0),row=el('div',undefined,'quest'),info=el('div'),bar=el('div',undefined,'xp'),f=el('i'),done=got.includes(t[0]);f.style.width=n/t[2]*100+'%';bar.append(f);
@@ -1763,7 +1773,7 @@ shop();profile();applyAim();login();
 $('areset').onclick=resetPw;$('asee').onclick=()=>{const s=$('apw').type=='password';$('apw').type=s?'text':'password';$('asee').textContent=s?'비밀번호 숨기기':'비밀번호 보기'};$('aid').addEventListener('input',noReset);$('au').onclick=()=>{noReset();hidePw();$('amsg').textContent='';authUI();$('authp').hidden=false};$('ax').onclick=()=>$('authp').hidden=true;
 $('ain').onclick=()=>auth(false);$('ajoin').onclick=()=>auth(true);$('apw').onkeydown=e=>{if(e.key=='Enter')auth(false)};$('aout').onclick=()=>{useAccount('');$('amsg').textContent='로그아웃했어요.'};
 // bump VERSION on every release: an open page that is older than the site reloads itself
-const VERSION='4.2.0';seasonTick();setInterval(seasonTick,15e3);
+const VERSION='4.3.0';seasonTick();setInterval(seasonTick,15e3);
 async function freshen(){if(!location.protocol.startsWith('http'))return;try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=(t.match(/const VERSION='([\d.]+)'/)||[])[1],q=new URLSearchParams(location.search);
  if(v&&v!==VERSION&&q.get('v')!==v&&!on&&!lobby){q.set('v',v);location.replace(location.pathname+'?'+q+location.hash)}}catch(_){}}
 freshen();document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
@@ -1813,4 +1823,4 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,
 addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('#menu button');if(b&&!b.disabled&&!b.contains(e.relatedTarget)&&ac&&!mute&&!on&&e.pointerType=='mouse'&&!uiSound('hover'))tone(sfx,'sine',520,ac.currentTime,.04,.06)});
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('deadroad-mute',mute?'1':'0')}catch(_){}label();if(!mute)click()};
 label();setInterval(music,100);
-</script><script src="hats.js?v=3.13.0"></script><script src="skins.js?v=3.10.0"></script><script src="seol.js?v=4.0.0"></script><script src="char/rig.js?v=4.1.1"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=4.1.1"></script><script src="team.js?v=4.0.0"></script><script src="deco.js?v=4.0.0"></script><script src="history.js?v=3.12.0"></script><script src="gfx.js?v=3.9.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=3.9.0"></script><script src="sound.js?v=3.9.0"></script><script src="stage.js?v=4.0.0"></script><script src="icons.js?v=4.1.0"></script><script src="chat.js?v=4.1.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script><script src="lobby.js?v=4.0.0"></script><script src="intro.js?v=3.9.1"></script><script src="invite.js?v=3.9.0"></script><script src="board.js?v=3.1.0"></script></body></html>
+</script><script src="hats.js?v=3.13.0"></script><script src="skins.js?v=3.10.0"></script><script src="seol.js?v=4.0.0"></script><script src="char/rig.js?v=4.1.1"></script><script src="world.js?v=3.8.0"></script><script src="fun.js?v=4.3.0"></script><script src="team.js?v=4.3.0"></script><script src="deco.js?v=4.0.0"></script><script src="season2.js?v=4.3.0"></script><script src="history.js?v=3.12.0"></script><script src="gfx.js?v=3.9.0"></script><script src="pbr.js?v=3.8.0"></script><script src="props.js?v=3.9.0"></script><script src="sound.js?v=3.9.0"></script><script src="stage.js?v=4.0.0"></script><script src="icons.js?v=4.1.0"></script><script src="chat.js?v=4.1.0"></script><script src="voice.js?v=3.5.0"></script><script src="settings.js?v=3.9.0"></script><script src="lobby.js?v=4.0.0"></script><script src="intro.js?v=3.9.1"></script><script src="invite.js?v=3.9.0"></script><script src="board.js?v=3.1.0"></script></body></html>
