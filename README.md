@@ -6,7 +6,7 @@
 
 [![지금 플레이](https://img.shields.io/badge/▶_지금_플레이-FFC21A?style=for-the-badge&labelColor=171B22)](https://rainx0809.github.io/Deadroad/)
 
-![버전](https://img.shields.io/badge/버전-4.9.0-D42F2F?style=flat-square)
+![버전](https://img.shields.io/badge/버전-4.10.0-D42F2F?style=flat-square)
 ![Three.js](https://img.shields.io/badge/Three.js-r128-171B22?style=flat-square&logo=threedotjs)
 ![JavaScript](https://img.shields.io/badge/JavaScript-빌드_없음-F7DF1E?style=flat-square&logo=javascript&logoColor=000)
 ![플랫폼](https://img.shields.io/badge/PC_·_모바일-브라우저-2F6F8F?style=flat-square)
@@ -228,6 +228,7 @@ lobby.js        메뉴 배경과 캐릭터 무대
 intro.js        경기 시작 인트로
 team.js         5대5 팀전과 점령전: 진영, 부활, 점수, 거점, 방에서 봇 동기화
 horde.js        좀비 막기: 웨이브, 좀비 5종, 보스 3종, 친구와 협동
+killfx.js       처치 효과 그림과 움직임
 aims.js         조준점 17종 그림과 움직임
 mp.js           멀티플레이 창: 매칭, 방, 참가자 캐릭터
 backup.js       기록 백업: 코드나 파일로 내보내고 불러오기
