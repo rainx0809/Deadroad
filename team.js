@@ -1,58 +1,75 @@
 /* 5 v 5 team deathmatch: respawn at the team base, first team to 20 kills wins. Shares globals with index.html.
    Everybody decides their own death. One device (the first of the match order still present) runs the bots and
-   sends them to the others; if it leaves, the next one takes over. */
+   sends them to the others; if it leaves, the next one takes over.
+   The gun game (S.gun) runs on the same rules with ten teams of one: three kills with a gun give the next one, and whoever is
+   through all five first wins. Nobody has a base, so players come back far away from everybody else. */
 TEAM=(()=>{
  const KILLS=20,CAPGOAL=200,CR=112,SIZE=5,BACK=3,SAFE=2.2,AREA=930,BASE=[[520,1200],[1880,1200]],HEX=[0x3fa9ff,0xe4574c],CSS=['#4db4ff','#ff6054'],NM=['파랑팀','빨강팀'],E=id=>document.getElementById(id);
- const S={on:false,cap:false,GOAL:KILLS,CAPGOAL,NM,CSS};
+ const LADDER=['m','r','s','n','p'],PER=3,GUNS=10;
+ const S={on:false,cap:false,gun:false,GOAL:KILLS,CAPGOAL,NM,CSS};
  const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
- const bar=mk('div','hud');bar.id='tscore';bar.innerHTML='<div class="t0"><b class="num">0</b><i></i></div><span></span><div class="t1"><i></i><b class="num">0</b></div>';
+ const bar=mk('div','hud');bar.id='tscore';bar.innerHTML='<div class="t0"><b class="num">0</b><small></small><i></i></div><span></span><div class="t1"><small></small><i></i><b class="num">0</b></div>';
  const dead=mk('div','hud');dead.id='tdead';dead.hidden=true;dead.innerHTML='<small></small><b class="num"></b><span>우리 진영에서 부활합니다</span>';document.body.append(bar,dead);const pbar=mk('div','hud');pbar.id='cpts';pbar.hidden=true;for(const n of'ABC'){const e=mk('i');e.append(mk('b','',n));pbar.append(e)}document.body.append(pbar);
- let pts=[],cs=[0,0];
+ const lad=mk('div','hud');lad.id='glad';lad.hidden=true;for(const w of LADDER){const e=mk('div');e.append(mk('b','',W[w].n),mk('span'));for(let i=0;i<PER;i++)e.lastChild.append(mk('i'));lad.append(e)}document.body.append(lad);
+ const css=mk('style');css.textContent=`#glad{left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:5px;pointer-events:none}#glad[hidden]{display:none}#glad>div{display:grid;justify-items:center;gap:5px;padding:8px 11px 7px;border-radius:6px;background:#0b0e14d9;color:#c3ccd9;font:700 14px/1 system-ui;white-space:nowrap}#glad span{display:flex;gap:4px}#glad i{width:14px;height:5px;border-radius:2px;background:#ffffff38}#glad i.y{background:#62d26f}#glad .done{color:#7df08c}#glad .on{background:linear-gradient(#ffd34d,#f0a800);color:#171b22}#glad .on i{background:#171b2240}#glad .on i.y{background:#171b22}#glad .up{animation:gup .5s cubic-bezier(.2,1.6,.4,1)}@keyframes gup{from{transform:translateY(-16px) scale(1.35)}}
+body.gunm :is(#guns,#ng,#nf){display:none!important}#tscore small{display:none}body.gunm #tscore small{display:block;z-index:1;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12px system-ui;color:#dfe5ee}body.gunm #tscore .t1 small{text-align:right}@media(orientation:portrait){body.gunm #tscore small{display:none}}
+body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body.touch #glad>div{padding:7px 7px 6px;font-size:12px}@media(orientation:portrait){body.touch #glad>div{padding:6px 5px;font-size:11px}#glad i{width:11px}}@media(prefers-reduced-motion:reduce){#glad .up{animation:none}}`;document.head.append(css);
+ let pts=[],cs=[0,0],top_=null,topT=0,crown=null;
+ const lvl=tag=>Math.min(LADDER.length-1,Math.floor((stat[tag]?stat[tag].k:0)/PER)),gunOf=e=>LADDER[lvl(e===me?myTag:e.tag)],side=p=>S.gun?(Number.isInteger(tm[p])&&tm[p]>=0&&tm[p]<GUNS?tm[p]:0):tm[p]===1?1:0;
  let bots,src,stat,down,order,tm,mine,hosting,sent,shown,fin,winAt,bd,looseT,leadT;
  const peerId=()=>{const p=room&&room.peers().find(p=>p.sameTab);return p&&p.peer};
  const human=t=>stat[t]||(stat[t]={k:0,d:0,c:0});
  /* called after walls and players were placed and before the scene is built */
- function start(info){S.on=!!info;bar.hidden=!S.on;dead.hidden=true;document.body.classList.toggle('team',S.on);S.cap=S.on&&!!info.cap;pbar.hidden=!S.cap;pts=[];cs=[0,0];if(!S.on)return;S.GOAL=S.cap?CAPGOAL:KILLS;bar.querySelector('span').textContent=S.GOAL+(S.cap?'점':'킬');if(S.cap)points();
+ function start(info){S.on=!!info;bar.hidden=!S.on;dead.hidden=true;document.body.classList.toggle('team',S.on);S.gun=S.on&&!!info.gun;S.cap=S.on&&!S.gun&&!!info.cap;lad.hidden=!S.gun;document.body.classList.toggle('gunm',S.gun);top_=null;topT=0;S.lv=0;dead.querySelector('span').textContent=S.gun?'잠시 뒤 다시 들어갑니다':'우리 진영에서 부활합니다';pbar.hidden=!S.cap;pts=[];cs=[0,0];if(!S.on)return;S.GOAL=S.gun?LADDER.length*PER:S.cap?CAPGOAL:KILLS;bar.querySelector('span').textContent=S.GOAL+(S.cap?'점':'킬');if(S.cap)points();
   S.t=0;S.over=null;bots=[];src={};stat={};down=[];sent=0;shown='';fin=0;winAt=0;looseT=0;leadT=0;bd=[0,0];zone={x:M/2,y:M/2,r:AREA};items=[];
   // keep both bases clear; the pieces move outside the arena so that every wall keeps its model
-  if(!WORLD)walls.forEach((w,i)=>{if(BASE.some(b=>near(w,b[0],b[1],165))){w.x=120+(i*151)%2100;w.y=i%2?25:M-25-w.h}});
-  const solo=!info.tm;tm=solo?{}:info.tm;order=solo?[]:info.gp;mine=solo?'me':peerId();me.team=solo?0:tm[mine]===1?1:0;me.name=who(me);
-  const names=[...(FUN.NAMES||[])].map(n=>[R(),n]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),fits=[['basic','cyber','army','suit'],['basic','ninja','knight','hero']],n=[0,0];if(solo)n[0]=1;else for(const p of order)n[tm[p]===1?1:0]++;
+  if(!WORLD&&!S.gun)walls.forEach((w,i)=>{if(BASE.some(b=>near(w,b[0],b[1],165))){w.x=120+(i*151)%2100;w.y=i%2?25:M-25-w.h}});
+  const solo=!info.tm;tm=solo?{}:info.tm;order=solo?[]:info.gp;mine=solo?'me':peerId();me.team=solo?0:side(mine);me.name=who(me);
+  const names=[...(FUN.NAMES||[])].map(n=>[R(),n]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),fits=[['basic','cyber','army','suit'],['basic','ninja','knight','hero']],n=Array(S.gun?GUNS:2).fill(0),each=S.gun?1:SIZE;if(solo)n[0]=1;else for(const p of order)n[side(p)]++;
   // one spare per player: it takes the seat when that player leaves
-  const seats=[];for(const t of[0,1])for(let i=n[t];i<SIZE;i++)seats.push([t]);for(const p of order)seats.push([tm[p]===1?1:0,p]);
-  for(const[t,res]of seats){const id=bots.length,w=['r','m','s','p'][id%4];bots.push({ai:true,bot:true,bi:id,tag:'b'+id,team:t,name:names[id]||'봇 '+(id+1),fit:fits[t][Math.floor(R()*4)],hat:(l=>l[Math.floor(R()*l.length)])(botPick(HATS,'hat:'))[0],acc:id%3?'none':(l=>l[(id*5+3)%l.length])(botPick(ACCS,'acc:'))[0],sx:R()<.5?'f':'m',w,ammo:MAG[w],rl:0,cd:1+R(),t:0,z:0,vz:0,a:0,hp:100,res});if(res)Object.assign(bots[id],{hp:0,dead:true,away:0,x:-900,y:-900})}
+  const seats=[];for(const t of n.keys())for(let i=n[t];i<each;i++)seats.push([t]);for(const p of order)seats.push([side(p),p]);
+  for(const[t,res]of seats){const id=bots.length,w=['r','m','s','p'][id%4];bots.push({ai:true,bot:true,bi:id,tag:'b'+id,team:t,name:names[id]||'봇 '+(id+1),fit:fits[t%2][Math.floor(R()*4)],hat:(l=>l[Math.floor(R()*l.length)])(botPick(HATS,'hat:'))[0],acc:id%3?'none':(l=>l[(id*5+3)%l.length])(botPick(ACCS,'acc:'))[0],sx:R()<.5?'f':'m',w,ammo:MAG[w],rl:0,cd:1+R(),t:0,z:0,vz:0,a:0,hp:100,res,seat:res});if(res)Object.assign(bots[id],{hp:0,dead:true,away:0,x:-900,y:-900})}
   hosting=solo||order[0]===mine;for(const b of bots){b.remote=!hosting;if(!b.res)place(b)}
-  all=[me,...bots.filter(b=>!b.res)];place(me);S.team=me.team;S.solo=solo;bar.className='hud mine'+me.team;hud()}
- function place(e){const b=BASE[e.team];let x=b[0],y=b[1];for(let i=0;i<30;i++){const a=Math.random()*6.283,r=Math.random()*105,p=b[0]+Math.cos(a)*r,q=b[1]+Math.sin(a)*r;if(!blocked(p,q,18)&&!(all||[]).some(o=>o!==e&&o.hp>0&&D(o.x-p,o.y-q)<32)){x=p;y=q;break}}
-  Object.assign(e,{x,y,z:ground(x,y),vz:0,hp:100,a:e.team?Math.PI:0,p:0,rl:0,cd:.4,last:null,blind:0,safe:S.t+SAFE,goal:null,t:0,hunt:false,sees:0,los:0,dead:false,mx:0,my:0});
-  if(e===me){e.w=me.w=='b'?'r':S.t?me.w:'r';e.mags={};e.ammo=MAG[e.w];e.nade={g:1,f:1};nadeHud();e.hq=100;if(S.t)FUN.respawn()}else e.ammo=MAG[e.w]}
+  all=[me,...bots.filter(b=>!b.res)];place(me);S.team=me.team;S.solo=solo;bar.className='hud mine'+(S.gun?0:me.team);if(S.gun)ladder();hud()}
+ /* gun game: the free place farthest from everybody, preferably out of sight */
+ function apart(e){const L=[me,...bots].filter(o=>o!==e&&o.hp>0&&Number.isFinite(o.x)).concat([...others.values()].filter(o=>o.hp>0));let b=null,q=-1e9;for(let i=0;i<160&&(i<26||!b);i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*AREA*.84,x=M/2+Math.cos(a)*r,y=M/2+Math.sin(a)*r;if(blocked(x,y,20)||pocket(x,y,ground(x,y)))continue;const z=ground(x,y);let d=620;for(const o of L)d=Math.min(d,D(o.x-x,o.y-y));if(d<420&&L.some(o=>D(o.x-x,o.y-y)<420&&seen({x:o.x,y:o.y,z:(o.z||0)+30},{x,y,z,c:false})))d-=260;if(d>q){q=d;b={x,y}}}return b||{x:M/2,y:M/2}}
+ function place(e){const b=S.gun?null:BASE[e.team];let x,y;if(!b)({x,y}=apart(e));else{x=b[0];y=b[1];for(let i=0;i<30;i++){const a=Math.random()*6.283,r=Math.random()*105,p=b[0]+Math.cos(a)*r,q=b[1]+Math.sin(a)*r;if(!blocked(p,q,18)&&!(all||[]).some(o=>o!==e&&o.hp>0&&D(o.x-p,o.y-q)<32)){x=p;y=q;break}}}
+  Object.assign(e,{x,y,z:ground(x,y),vz:0,hp:100,a:b?e.team?Math.PI:0:Math.atan2(M/2-y,M/2-x),p:0,rl:0,cd:.4,last:null,blind:0,safe:S.t+SAFE,goal:null,t:0,hunt:false,sees:0,los:0,dead:false,mx:0,my:0});
+  if(e===me){e.w=S.gun?gunOf(e):me.w=='b'?'r':S.t?me.w:'r';e.mags={};e.ammo=MAG[e.w];e.nade=S.gun?{g:0,f:0}:{g:1,f:1};nadeHud();e.hq=100;if(S.t)FUN.respawn()}else{if(S.gun)e.w=gunOf(e);e.ammo=MAG[e.w]}}
  /* true when a hit from b must pass a */
  const skip=(a,b)=>S.on&&(a.hp<=0||a.safe>S.t||!!b&&a!==b&&b.team!==undefined&&a.team===b.team);
- const fair=(h,by)=>!by?1:by.ai?(h.ai?.8:S.solo?diff().dmg+.15:.55):by===me&&h.ai&&S.solo?diff().own:1;
+ const fair=(h,by)=>!by?1:by.ai?(h.ai?S.gun?1.15:.8:S.solo?diff().dmg+.15:.55):by===me&&h.ai&&S.solo?diff().own:1;
  const enemyBase=t=>BASE[1-t];
  /* where a bot walks without a target: at the nearest enemy, a little spread out, or along a lane */
  function goal(e){if(S.cap)return capGoal(e);let n=null,b=1e9;for(const o of all)if(o.team!==e.team&&!skip(o,e)){const d=D(o.x-e.x,o.y-e.y);if(d<b){b=d;n=o}}
+  if(S.gun){if(n&&Math.random()<.7)return{x:n.x+rs(80),y:n.y+rs(80),z:n.z};const a=Math.random()*6.283,r=Math.random()*AREA*.7;return{x:M/2+Math.cos(a)*r,y:M/2+Math.sin(a)*r}}
   const lane=((e.bi*37)%5-2)*190;if(n&&Math.random()<.65)return WORLD?{x:n.x+rs(60),y:n.y+rs(60),z:n.z}:{x:n.x+rs(180),y:n.y+rs(180)};const f=Math.random();return{x:M/2+(e.team?-1:1)*(f*330-120),y:M/2+lane+rs(90)}}
  function los(e,f,dt){if(!f){e.los=0;return}e.lt=(e.lt||0)-dt;if(e.lt<=0||e.lf!==f){if(e.lf!==f)e.los=0;e.lf=f;e.lt=.15;e.see=seen({x:e.x,y:e.y,z:(e.z||0)+25},f)}e.los=e.see?(e.los||0)+dt:0}
  function shot(e,a,p,z){e.ft=S.t;if(!S.solo&&hosting)e.fe=[(e.fe?e.fe[0]:0)+1,Math.round(e.x),Math.round(e.y),+a.toFixed(3),e.w,+p.toFixed(3),Math.round(z)]}
  const killer=k=>k&&k.by?(k.by===me?myTag:k.by.tag):undefined,vtag=e=>e===me?myTag:e.tag;
- function note(v,by){human(v).d++;if(by!==undefined&&by!==v)human(by).k++}
+ function note(v,by){human(v).d++;if(by===undefined||by===v||S.gun&&!hosting)return;human(by).k++;if(S.gun)climb(by)}
+ /* gun game: hand out the next gun. Kills are counted by the device that runs the bots only; the others read its list */
+ function climb(tag){const k=stat[tag].k;if(tag!==myTag){const b=bots.find(b=>b.tag===tag);if(b&&!b.remote){const w=gunOf(b);if(w!==b.w){b.w=w;b.ammo=MAG[w];b.rl=0;b.cd=Math.max(b.cd,.6)}}return}
+  const l=lvl(tag),up=l!==S.lv&&k<S.GOAL;S.lv=l;ladder(up);if(!up){if(k<S.GOAL)uiSound('tick');return}
+  toast(l==LADDER.length-1?`마지막 총! ${W[LADDER[l]].n}`:`다음 총: ${W[LADDER[l]].n}`,0);uiSound('up')||beep(880,0,.12,.3);if(me.hp>0){setScope(false);me.w=LADDER[l];me.mags={};me.ammo=FUN.mag(me);me.rl=0;me.cd=.35;gun();if(SND)SND.draw(me.w)}}
+ function ladder(up){const k=human(myTag).k;[...lad.children].forEach((e,i)=>{const n=Math.max(0,Math.min(PER,k-i*PER)),cur=i===lvl(myTag)&&k<S.GOAL;e.className=(n>=PER?'done':cur?'on':'')+(cur&&up?' up':'');[...e.lastChild.children].forEach((c,j)=>c.className=j<n?'y':'')})}
  /* a player this device is responsible for went down */
- function died(e){const k=e.last,by=k&&k.by,real=!!by&&by.team!==undefined&&by.team!==e.team;note(vtag(e),real?killer(k):undefined);down.push(e);e.back=S.t+BACK;
-  if(e.ai){if(real)bd[e.team]++;src.bots0={t:0,n:bd[0]};src.bots1={t:1,n:bd[1]};e.kd=[(e.kd?e.kd[0]:0)+1,by?who(by):'',k?k.w:'',k&&k.head?1:0,killer(k)||'',by?(by===me?save.klog:by.klog)||'':''];return}
+ function died(e){const k=e.last,by=k&&k.by,real=!!by&&by.team!==undefined&&by.team!==e.team;note(vtag(e),real?killer(k):undefined);down.push(e);e.back=S.t+(S.gun?2:BACK);
+  if(e.ai){if(real&&!S.gun)bd[e.team]++;src.bots0={t:0,n:bd[0]};src.bots1={t:1,n:bd[1]};e.kd=[(e.kd?e.kd[0]:0)+1,by?who(by):'',k?k.w:'',k&&k.head?1:0,killer(k)||'',by?(by===me?save.klog:by.klog)||'':''];return}
   const q=src[mine]||(src[mine]={t:me.team,n:0});if(real)q.n++;if(multi)room.presence({dk:q.n});
   setScope(false);aim=null;mouse.down=false;fireT=null;duck=false;dead.querySelector('small').textContent=by&&by!==me?`${who(by)}에게 당했습니다`:'쓰러졌습니다';dead.hidden=false}
  /* state of another human: score, bots if that device runs them, winner */
- function peer(id,q,o){if(o.team===undefined)o.team=tm[id]===1?1:0;o.safe=q.pt?1e9:0;if(Number.isFinite(q.dk)){const s=src[id]||(src[id]={t:o.team,n:0});s.n=Math.max(s.n,q.dk)}
-  if(!hosting&&id===lead()){if(S.cap)capRead(q);if(Array.isArray(q.bd)&&q.bd.every(Number.isFinite)){bd=[0,1].map(t=>Math.max(bd[t],q.bd[t]));src.bots0={t:0,n:bd[0]};src.bots1={t:1,n:bd[1]}}if(Array.isArray(q.bs))q.bs.forEach(apply_);if(q.wt===0||q.wt===1)finish(q.wt,q.mv)}}
+ function peer(id,q,o){if(o.team===undefined)o.team=side(id);o.safe=q.pt?1e9:0;if(Number.isFinite(q.dk)){const s=src[id]||(src[id]={t:o.team,n:0});s.n=Math.max(s.n,q.dk)}
+  if(!hosting&&id===lead()){if(S.cap)capRead(q);if(S.gun&&Array.isArray(q.gs))for(const a of q.gs.slice(0,24))if(Array.isArray(a)&&typeof a[0]=='string'&&Number.isFinite(a[1])){const h=human(a[0]),k=Math.min(S.GOAL,a[1]);if(k>h.k){h.k=k;climb(a[0])}}if(Array.isArray(q.bd)&&q.bd.every(Number.isFinite)){bd=[0,1].map(t=>Math.max(bd[t],q.bd[t]));src.bots0={t:0,n:bd[0]};src.bots1={t:1,n:bd[1]}}if(Array.isArray(q.bs))q.bs.forEach(apply_);if(q.wt===0||q.wt===1)finish(q.wt,q.mv)}}
  function apply_(a){if(!Array.isArray(a)||!a.slice(1,7).every(Number.isFinite))return;const b=bots[a[0]],[,x,y,an,z,c,hp,safe,f,k]=a;if(!b||!b.remote)return;
   const far=D(x-b.x,y-b.y)>220;b.x+=(x-b.x)*(far?1:.35);b.y+=(y-b.y)*(far?1:.35);b.a=an;b.z=z;b.c=!!c;b.safe=safe?1e9:0;
   if(hp<=0&&!b.dead){b.dead=true;b.hp=0;all=all.filter(e=>e!==b);if(Array.isArray(k)){const own=k[4]===myTag;if(FUN.pvp)FUN.kill(b,own?{by:me}:null);if(own){tally.kills++;boom(b)}else boomOf(byTag(k[4]),b);feed(k[1]&&String(k[1]).slice(0,14),k[2],k[3],b.name,own,k[5]);note(b.tag,k[4]||undefined)}}
   else if(hp>0){b.res=null;b.hp=hp;if(b.dead||!all.includes(b)){b.dead=false;b.x=x;b.y=y;all.push(b)}}
   if(Array.isArray(f)&&f[0]!==b.fn){if(b.fn!==undefined&&W.hasOwnProperty(f[4])&&[f[1],f[2],f[3],f[5],f[6]].every(Number.isFinite)){b.ft=S.t;b.w=f[4];if(b.hp>0)fire({x:f[1],y:f[2],a:f[3],p:f[5],z0:f[6],w:f[4],cd:0,ammo:9,bot:false,remoteShot:b})}b.fn=f[0]}}
+ const kills_=()=>Object.entries(stat).filter(a=>a[1].k).map(a=>[a[0],a[1].k]);
  /* the device that runs the bots: first one in match order that is still playing */
  function lead(){const ps=room.peers();return order.find(id=>id===mine||ps.some(p=>p.peer===id&&p.presence.m===match&&!p.presence.ready))}
- function tick(dt){S.t+=dt;if(fin>0){fin-=dt;if(fin<=0){const w=S.over;end(w===me.team?'팀 승리':'팀 패배','')}return}
+ function tick(dt){S.t+=dt;if(fin>0){fin-=dt;if(fin<=0){const w=S.over;end(S.gun?S.mv===myTag?'우승':'탈락':w===me.team?'팀 승리':'팀 패배','')}return}
   // exactly one device runs the bots: while a link is being rebuilt two may believe it is them, so the later one steps back
   const chief=S.solo||lead()===mine;leadT=chief===hosting?0:leadT+dt;
   if(hosting&&!chief&&leadT>.3){hosting=false;leadT=0;down=down.filter(e=>!e.ai);for(const b of bots){b.remote=true;b.fn=undefined;b.dead=b.hp<=0;b.last=null}}
@@ -61,15 +78,17 @@ TEAM=(()=>{
   if(down.length){for(const e of down)if(S.t>=e.back){place(e);all.push(e);if(e===me){dead.hidden=true;lastHp=100;gun();sound('go')}}down=down.filter(e=>e.hp<=0)}
   if(me.hp<=0)dead.querySelector('b').textContent=Math.max(1,Math.ceil(me.back-S.t));
   if(!S.solo){const pt=me.safe>S.t?1:0;if(pt!==S.pt){S.pt=pt;room.presence({pt})}
-   if(hosting&&S.t-sent>.066){sent=S.t;room.presence({...(S.cap?{cp:pts.map(p=>[+p.v.toFixed(2),p.own]),cs:cs.map(Math.floor),cc:Object.entries(stat).filter(a=>a[1].c).map(a=>[a[0],a[1].c])}:{}),bd,bs:bots.map(b=>[b.bi,Math.round(b.x),Math.round(b.y),+b.a.toFixed(2),Math.round(b.z),b.c?1:0,Math.ceil(Math.max(0,b.hp)),b.safe>S.t?1:0,b.fe||0,b.kd||0])})}}
-  if(S.cap&&S.over===null)capTick(dt);hud();const w=score[0]>=S.GOAL?0:score[1]>=S.GOAL?1:null;if(w!==null){if(S.solo||hosting){if(!S.solo)room.presence({wt:w,mv:best(w)});finish(w)}else if((looseT+=dt)>3)finish(w)}}
+   if(hosting&&S.t-sent>.066){sent=S.t;room.presence({...(S.cap?{cp:pts.map(p=>[+p.v.toFixed(2),p.own]),cs:cs.map(Math.floor),cc:Object.entries(stat).filter(a=>a[1].c).map(a=>[a[0],a[1].c])}:{}),...(S.gun?{gs:kills_()}:{}),bd,bs:bots.map(b=>[b.bi,Math.round(b.x),Math.round(b.y),+b.a.toFixed(2),Math.round(b.z),b.c?1:0,Math.ceil(Math.max(0,b.hp)),b.safe>S.t?1:0,b.fe||0,b.kd||0])})}}
+  if(S.cap&&S.over===null)capTick(dt);hud();const w=score[0]>=S.GOAL?0:score[1]>=S.GOAL?1:null;if(w!==null){if(S.solo||hosting){if(!S.solo)room.presence({wt:w,mv:best(w),...(S.gun?{gs:kills_()}:{})});finish(w)}else if((looseT+=dt)>3)finish(w)}}
  /* MVP: most kills in the winning team, fewer deaths on a tie; in capture mode each point taken counts as two kills. The device that runs the bots decides, so everybody sees the same one */
- const pts_=r=>r.k+(S.cap?r.c*2:0),best=w=>(table().find(r=>r.team===w)||{}).tag;
- function mvp(){const L=table(),r=L.find(r=>r.tag===S.mv&&r.team===S.over)||L.find(r=>r.team===S.over);return r&&pts_(r)>0?r:null}
+ const pts_=r=>r.k+(S.cap?r.c*2:0),best=w=>(table().find(r=>S.gun||r.team===w)||{}).tag;
+ function mvp(){if(S.gun)return null;const L=table(),r=L.find(r=>r.tag===S.mv&&r.team===S.over)||L.find(r=>r.team===S.over);return r&&pts_(r)>0?r:null}
  function finish(w,mv){if(S.over!==null)return;S.over=w;if(S.cap)cs[w]=CAPGOAL;S.mv=typeof mv=='string'?mv:best(w);fin=.5;dead.hidden=true;hud()}
  let score=[0,0];
- function hud(){score=[0,0];for(const k in src)score[1-src[k].t]+=src[k].n;if(S.cap)score=cs.map(Math.floor);S.score=score;const s=score.join();if(s===shown)return;const [a,b]=bar.querySelectorAll('div');for(const[i,e]of[[0,a],[1,b]]){const n=e.querySelector('b'),v=String(Math.min(S.GOAL,score[i]));if(n.textContent!==v){n.textContent=v;n.classList.remove('hit');void n.offsetWidth;if(shown!==''&&!S.cap)n.classList.add('hit')}e.querySelector('i').style.setProperty('--v',Math.min(1,score[i]/S.GOAL))}
+ function hud(){if(S.gun)return ghud();score=[0,0];for(const k in src)score[1-src[k].t]+=src[k].n;if(S.cap)score=cs.map(Math.floor);S.score=score;const s=score.join();if(s===shown)return;const [a,b]=bar.querySelectorAll('div');for(const[i,e]of[[0,a],[1,b]]){const n=e.querySelector('b'),v=String(Math.min(S.GOAL,score[i]));if(n.textContent!==v){n.textContent=v;n.classList.remove('hit');void n.offsetWidth;if(shown!==''&&!S.cap)n.classList.add('hit')}e.querySelector('i').style.setProperty('--v',Math.min(1,score[i]/S.GOAL))}
   const near_e=S.GOAL-(S.cap?40:5);if(shown!==''&&!S.over)for(const i of[0,1])if(score[i]>=near_e&&+shown.split(',')[i]<near_e)toast(`${NM[i]} 승리까지 ${S.cap?'40점':'5킬'}!`,i);shown=s}
+ function ghud(){if(S.t<topT&&S.over===null)return;topT=S.t+.25;const L=table(),i=L.findIndex(r=>r.me),m=L[i],o=L.find(r=>!r.me)||{k:0,name:''},was=score;score=[m.k,o.k];S.score=score;top_=L[0].k>0?L[0]:null;const s=[score,i,o.name].join();if(s===shown)return;const first=shown==='';shown=s;const[a,b]=bar.querySelectorAll('div');for(const[j,e]of[[0,a],[1,b]]){const n=e.querySelector('b');if(n.textContent!==String(score[j])){n.textContent=score[j];n.classList.remove('hit');void n.offsetWidth;if(!first)n.classList.add('hit')}e.querySelector('i').style.setProperty('--v',score[j]/S.GOAL);e.querySelector('small').textContent=j?o.name:'나'}bar.querySelector('span').textContent=i+1+'위';
+  if(!first&&S.over===null&&o.k>=S.GOAL-PER&&was[1]<S.GOAL-PER)toast(`${o.name}, 마지막 총이에요!`,1)}
  let toastT;function toast(t,i){let e=E('ttoast');if(!e){e=mk('div','hud');e.id='ttoast';document.body.append(e)}e.textContent=t;e.style.setProperty('--c',CSS[i]);e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}
  const scale=dt=>S.on&&fin>0?dt*.3:dt;
  /* ---------- capture: three points; every second each one gives its owner a point. The device that runs the bots decides ---------- */
@@ -96,17 +115,19 @@ TEAM=(()=>{
    const dg=new T.CircleGeometry(CR,40,0),P=dg.attributes.position;for(let i=0;i<P.count;i++)P.setZ(i,flr(p.x+P.getX(i),p.y-P.getY(i))-p.z+2);const ds=new T.Mesh(dg,fl);ds.rotation.x=-Math.PI/2;ds.position.set(p.x,p.z,p.y);scene.add(tb,ds);
    add(scene,'tube',bm,22,700,22,p.x,p.z+350,p.y);add(scene,'tube',0xcfd6e2,2.6,92,2.6,p.x,p.z+46,p.y);const fg=new T.PlaneGeometry(38,24,8,1),F=fg.attributes.position;for(let i=0;i<F.count;i++)F.setZ(i,Math.sin((F.getX(i)+19)*.22)*2.4);const fm=new T.MeshLambertMaterial({color:PC[2],side:T.DoubleSide}),q=new T.Mesh(fg,fm);q.position.set(p.x+20,p.z+79,p.y);scene.add(q);
    const s=new T.Sprite(sp);s.position.set(p.x,p.z+128,p.y);scene.add(s);p.g={ring,fl,bm,sp,fm,s};for(const m of[tb,ds,q])m.userData.keep=m.userData.baked=true}}
- function draw_(){if(!S.cap)return;for(const p of pts)if(p.g){const c=PC[p.own<0?2:p.own],d=Math.max(120,D(p.x-me.x,p.y-me.y));for(const m of[p.g.ring,p.g.fl,p.g.bm,p.g.sp,p.g.fm])m.color.setHex(c);const k=Math.min(110,d*.085*(scope?.5:1));p.g.s.scale.set(k,k,1);p.g.s.position.y=p.z+104+k*.6;p.g.sp.opacity=p.me?.25:.92}}
+ function draw_(){if(S.gun){const e=top_&&!top_.me&&top_.e,y=!!e&&e.hp>0&&S.over===null;if(crown){crown.visible=y;if(y){const d=Math.max(120,D(e.x-me.x,e.y-me.y)),k=Math.min(90,d*.085*(scope?.5:1));crown.scale.set(k,k,1);crown.position.set(e.x,(e.z||0)+(e.c?48:66)+k*.55,e.y)}}return}if(!S.cap)return;for(const p of pts)if(p.g){const c=PC[p.own<0?2:p.own],d=Math.max(120,D(p.x-me.x,p.y-me.y));for(const m of[p.g.ring,p.g.fl,p.g.bm,p.g.sp,p.g.fm])m.color.setHex(c);const k=Math.min(110,d*.085*(scope?.5:1));p.g.s.scale.set(k,k,1);p.g.s.position.y=p.z+104+k*.6;p.g.sp.opacity=p.me?.25:.92}}
  /* visuals */
  let M_=null;const ms=()=>M_||(M_=HEX.map((h,i)=>{const c=[0x43b0ff,0xff5a4c][i];return{ring:new T.MeshBasicMaterial({color:c}),beam:new T.MeshBasicMaterial({color:c,transparent:true,opacity:.16,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}),floor:new T.MeshBasicMaterial({color:c,transparent:true,opacity:.22,depthWrite:false}),mark:new T.SpriteMaterial({map:arrow(c),depthTest:false,transparent:true,fog:false})}}));
  function arrow(c){const q=document.createElement('canvas');q.width=q.height=64;const x=q.getContext('2d');x.beginPath();x.moveTo(8,14);x.lineTo(56,14);x.lineTo(32,52);x.closePath();x.fillStyle='#'+c.toString(16).padStart(6,'0');x.strokeStyle='#0b0e14';x.lineWidth=7;x.lineJoin='round';x.stroke();x.fill();return new T.CanvasTexture(q)}
- const color=o=>HEX[o.team||0];
- function dress(o,v){const m=ms()[o.team||0],r=add(v,'tor',m.ring,15,15,5,0,1.4,0);r.rotation.x=Math.PI/2;r.receiveShadow=false;if(o.team===me.team){const s=new T.Sprite(m.mark);s.position.y=71;s.scale.set(9,9,1);v.add(s)}}
- function build(){if(!S.on)return;if(S.cap)capBuild();BASE.forEach(([x,y],t)=>{const m=ms()[t],f=new T.Mesh(new T.CircleGeometry(150,48),m.floor);f.rotation.x=-Math.PI/2;f.position.set(x,1.2,y);scene.add(f);const r=add(scene,'tor',m.ring,150,150,14,x,1.5,y);r.rotation.x=Math.PI/2;add(scene,'tube',m.beam,46,900,46,x+(t?120:-120),450,y);
+ const color=o=>HEX[S.gun?o===me?0:1:o.team||0];
+ function crown_(){const q=document.createElement('canvas');q.width=q.height=128;const x=q.getContext('2d');x.lineJoin='round';x.beginPath();x.moveTo(18,98);x.lineTo(10,38);x.lineTo(40,62);x.lineTo(64,20);x.lineTo(88,62);x.lineTo(118,38);x.lineTo(110,98);x.closePath();x.strokeStyle='#0b0e14';x.lineWidth=14;x.stroke();x.fillStyle='#ffc21a';x.fill();x.fillStyle='#fff3b8';x.fillRect(22,84,84,8);crown=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(q),depthTest:false,transparent:true,fog:false}));crown.visible=false;crown.renderOrder=5;scene.add(crown)}
+ function dress(o,v){const m=ms()[S.gun?1:o.team||0],r=add(v,'tor',m.ring,15,15,5,0,1.4,0);r.rotation.x=Math.PI/2;r.receiveShadow=false;if(o.team===me.team){const s=new T.Sprite(m.mark);s.position.y=71;s.scale.set(9,9,1);v.add(s)}}
+ function build(){crown=null;if(!S.on)return;if(S.gun)return crown_();if(S.cap)capBuild();BASE.forEach(([x,y],t)=>{const m=ms()[t],f=new T.Mesh(new T.CircleGeometry(150,48),m.floor);f.rotation.x=-Math.PI/2;f.position.set(x,1.2,y);scene.add(f);const r=add(scene,'tor',m.ring,150,150,14,x,1.5,y);r.rotation.x=Math.PI/2;add(scene,'tube',m.beam,46,900,46,x+(t?120:-120),450,y);
    for(const s of[-1,1]){const px=x+(t?95:-95),pz=y+s*105;add(scene,'tube',0xd7dde8,2.4,96,2.4,px,48,pz);const g=new T.PlaneGeometry(40,24,10,1),P=g.attributes.position;for(let i=0;i<P.count;i++)P.setZ(i,Math.sin((P.getX(i)+20)*.2)*2.4);const q=new T.Mesh(g,new T.MeshLambertMaterial({color:HEX[t],side:T.DoubleSide}));q.position.set(px+(t?-21:21),82,pz);scene.add(q)}})}
- function map(g,k){if(!S.on)return;BASE.forEach(([x,y],t)=>{g.fillStyle=CSS[t]+'66';g.beginPath();g.arc(x*k,y*k,15,0,7);g.fill()});for(const p of pts){g.fillStyle=p.own<0?'#e8ecf4':CSS[p.own];g.strokeStyle='#0b0e14';g.lineWidth=3;g.beginPath();g.arc(p.x*k,p.y*k,11,0,7);g.fill();g.stroke();g.fillStyle='#0b0e14';g.font='900 15px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(p.n,p.x*k,p.y*k+1)}for(const o of all){if(o===me||o.hp<=0)continue;if(o.team!==me.team&&!(S.t-(o.ft??-9)<1.4))continue;g.fillStyle=CSS[o.team];g.beginPath();g.arc(o.x*k,o.y*k,5,0,7);g.fill()}}
+ function map(g,k){if(!S.on)return;if(S.gun){for(const o of all){if(o===me||o.hp<=0)continue;const y=top_&&top_.e===o;if(!y&&!(S.t-(o.ft??-9)<1.4))continue;g.fillStyle=y?'#ffc21a':CSS[1];g.beginPath();g.arc(o.x*k,o.y*k,y?7:5,0,7);g.fill()}return}BASE.forEach(([x,y],t)=>{g.fillStyle=CSS[t]+'66';g.beginPath();g.arc(x*k,y*k,15,0,7);g.fill()});for(const p of pts){g.fillStyle=p.own<0?'#e8ecf4':CSS[p.own];g.strokeStyle='#0b0e14';g.lineWidth=3;g.beginPath();g.arc(p.x*k,p.y*k,11,0,7);g.fill();g.stroke();g.fillStyle='#0b0e14';g.font='900 15px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(p.n,p.x*k,p.y*k+1)}for(const o of all){if(o===me||o.hp<=0)continue;if(o.team!==me.team&&!(S.t-(o.ft??-9)<1.4))continue;g.fillStyle=CSS[o.team];g.beginPath();g.arc(o.x*k,o.y*k,5,0,7);g.fill()}}
  /* final table, best first inside each team */
- function table(){const L=[{tag:myTag,e:me,me:true},...bots.filter(b=>!b.res).map(e=>({tag:e.tag,e})),...[...others.values()].map(e=>({tag:e.tag,e}))];return L.map(({tag,e,me:m})=>({tag,name:m?who(me):e.name,team:e.team||0,me:!!m,k:(stat[tag]||{k:0}).k,d:(stat[tag]||{d:0}).d,c:(stat[tag]||{c:0}).c,e})).sort((a,b)=>pts_(b)-pts_(a)||a.d-b.d)}
+ function table(){const L=[{tag:myTag,e:me,me:true},...bots.filter(b=>!b.res).map(e=>({tag:e.tag,e})),...[...others].filter(([id])=>!S.gun||!bots.some(b=>b.seat===id&&!b.res)).map(([,e])=>({tag:e.tag,e}))];return L.map(({tag,e,me:m})=>({tag,name:m?who(me):e.name,team:e.team||0,me:!!m,k:(stat[tag]||{k:0}).k,d:(stat[tag]||{d:0}).d,c:(stat[tag]||{c:0}).c,e})).sort((a,b)=>pts_(b)-pts_(a)||a.d-b.d)}
  /* room: balanced teams; a player may ask for a side */
  function assign(q){const o={},n=[0,0],put=(p,t)=>{o[p.peer]=t;n[t]++};for(const p of q){const w=p.presence.tw;if((w===0||w===1)&&n[w]<SIZE)put(p,w)}for(const p of q)if(o[p.peer]===undefined)put(p,n[0]<=n[1]?0:1);return o}
- return Object.assign(S,{cast:()=>bots,draw:draw_,start,mvp,skip,fair,goal,los,shot,died,peer,note,tick,scale,color,dress,build,map,table,assign,finish,dbg:{get bots(){return bots},get hosting(){return hosting},get src(){return src},get stat(){return stat},get pts(){return pts},get cs(){return cs},BASE}})})();
+ const seats_=(gm,q)=>gm=='gun'?Object.fromEntries(q.map((p,i)=>[p.peer,i])):gm=='team'||gm=='cap'?assign(q):null;
+ return Object.assign(S,{seats:seats_,LADDER,cast:()=>bots,draw:draw_,start,mvp,skip,fair,goal,los,shot,died,peer,note,tick,scale,color,dress,build,map,table,assign,finish,dbg:{get bots(){return bots},get hosting(){return hosting},get src(){return src},get stat(){return stat},get pts(){return pts},get cs(){return cs},BASE}})})();

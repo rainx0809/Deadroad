@@ -30,7 +30,7 @@ body.touch.play #chat{top:calc(128px + env(safe-area-inset-top,0px));width:min(3
   const old=keyOf(k),o=Object.keys(DEF).find(x=>x!==k&&keyOf(x)===e.code);apply(v=>{v.kb={...Object.fromEntries(ALL.map(x=>[x,keyOf(x)])),...(o?{[o]:old}:{}),[k]:e.code}});wait=null;said=o?`${NAME[o]} 키와 서로 바꿨어요.`:`${NAME[k]} 키를 바꿨어요: ${label(e.code)}.`;click(true);keysUI()}
  E('hx').addEventListener('click',()=>{wait=null;said='';keysUI()});
  /* ---------- channels ---------- */
- let chan='all';const COL={lobby:'#b9c2d0',all:'#7ab8ff',team:'#5fe08a'},muted=new Set(),teamOK=()=>on&&multi&&TEAM.on,inGame=()=>on&&multi;
+ let chan='all';const COL={lobby:'#b9c2d0',all:'#7ab8ff',team:'#5fe08a'},muted=new Set(),teamOK=()=>on&&multi&&TEAM.on&&!TEAM.gun,inGame=()=>on&&multi;
  const cur=()=>teamOK()&&chan=='team'?'team':(room||base)&&(room!==base||inGame())?'all':'lobby';
  const cname=c=>c=='team'?'팀':c=='lobby'?'로비':inGame()?'전체':'방';
  function chanUI(){const c=cur();cb.style.setProperty('--ch',COL[c]);who.textContent=cname(c);who.disabled=!teamOK();who.title=teamOK()?'눌러서 전체/팀 바꾸기 (Tab)':'';
