@@ -22,17 +22,17 @@ body.cine .hud,body.cine .act,body.cine #fun,body.cine #cbtn,body.cine #ebtn,bod
  const mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},box=mk('div'),who_=mk('div','who'),small=mk('small'),big=mk('b'),line=mk('span'),ban=mk('div'),bt=mk('b'),bs=mk('span'),spd=mk('div','spd'),fl=mk('div','fl');
  box.id='cine';ban.id='cban';ban.setAttribute('role','status');who_.append(small,big,line);ban.append(bt,bs);box.append(spd,fl,mk('div','bar'),mk('div','bar'),who_,ban);document.body.append(box);
  const re=(e,c='go')=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
- let mode='',t=0,args=null,body=null,by=null,from=null,pass=false,left=99,q=[],freeAt=0,seenT=null,lead_=-1,drop=0,beat=0,slow=0,was=1,at=0,winT=0,cam0=null;
+ let kc=false,mode='',t=0,args=null,body=null,by=null,from=null,pass=false,left=99,q=[],freeAt=0,seenT=null,lead_=-1,drop=0,beat=0,slow=0,was=1,at=0,winT=0,cam0=null;
  const P=new T.Vector3(),Q=new T.Vector3(),A=new T.Vector3(),q1=new T.Quaternion(),ax=new T.Vector3(),sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  /* The player's own body is built when the match starts and waits under the map, drawn for the first few frames:
     building it at the moment of going down would make that frame stutter. */
  let mine=null,warm=0;
  function make(){const g=charModel(save.fit||'basic',save.hat,'p'),v=new T.Group();g.scale.setScalar(1/.34);g.position.y=11/.34;v.add(g);v.position.set(me.x,-900,me.y);scene.add(v);v.traverse(m=>{m.frustumCulled=false});mine={v,m:g,w:'p',u:g.userData.gun&&g.userData.gun.g};warm=6}
  function arm(w){const o=mine.u;if(!o||mine.w===w)return;mine.w=w;o.visible=w!=='k';if(w==='k')return;const u=gunModel(skin(w)),n=u.g;for(const x of u.hand||[])x.visible=false;if(u.flash)u.flash.visible=false;n.scale.copy(o.scale);n.rotation.copy(o.rotation);n.position.copy(o.position);o.parent.add(n);o.parent.remove(o);mine.u=n}
- function clear(){if(body){body.g.visible=false;body=null}}
+ function clear(){if(KCAM)KCAM.stop();kc=false;if(body){body.g.visible=false;body=null}}
  function free(){body=null;if(mine){if(mine.v.parent)mine.v.parent.remove(mine.v);freeBaked(mine.v);mine=null}}
  function start(){reset();if(!CALM&&!training)try{make()}catch(e){mine=null}}
- function reset(){free();mode='';t=0;args=null;by=null;left=99;q=[];freeAt=0;seenT=null;lead_=-1;drop=0;beat=0;slow=0;was=1;winT=0;box.className='';ban.className='';ban.id='cban';document.body.classList.remove('cine')}
+ function reset(){if(KCAM)KCAM.reset();kc=false;free();mode='';t=0;args=null;by=null;left=99;q=[];freeAt=0;seenT=null;lead_=-1;drop=0;beat=0;slow=0;was=1;winT=0;box.className='';ban.className='';ban.id='cban';document.body.classList.remove('cine')}
  const stop=reset;
  /* ---------- captions: one after another, and never over a caption of the abilities ---------- */
  function say(a,b,c='#ffc21a',snd='drum'){q.push([a,b,c,snd]);if(q.length>3)q.shift()}
@@ -47,7 +47,7 @@ body.cine .hud,body.cine .act,body.cine #fun,body.cine #cbtn,body.cine #ebtn,bod
  /* ---------- the player goes down ---------- */
  function die(){const k=me.last;by=k&&k.by&&k.by!==me?k.by:null;from=[me.x,me.y,me.z+36];cam0=null;t=0;at=performance.now();clear();
   if(!mine)make();arm(me.w||'p');warm=0;const v=mine.v,g=mine.m;v.visible=true;v.position.set(me.x,me.z,me.y);v.rotation.set(0,Math.PI/2-me.a,0);v.updateMatrixWorld(true);body={g:v,m:g,c:{v,t:0,y:me.z,s:1}};fall(body.c,me);
-  small.textContent=by?(k.head?'헤드샷':k.w==='k'?'발리송':(W[k.w]&&W[k.w].n||'처치')):'탈락';big.textContent=by?who(by):'쓰러졌습니다';const d=by&&Number.isFinite(by.x)?Math.round(D(by.x-me.x,by.y-me.y)/10):0;line.textContent=by?`${d}m 거리 · 남은 체력 ${Math.max(1,Math.ceil(by.hp||0))}`:'';slow=.5}
+  small.textContent=by?(k.head?'헤드샷':k.w==='k'?'발리송':(W[k.w]&&W[k.w].n||'처치')):'탈락';big.textContent=by?who(by):'쓰러졌습니다';const d=by&&Number.isFinite(by.x)?Math.round(D(by.x-me.x,by.y-me.y)/10):0;line.textContent=by?`${d}m 거리 · 남은 체력 ${Math.max(1,Math.ceil(by.hp||0))}`:'';slow=.5;kc=!!KCAM&&KCAM.arm(k)}
  // furthest free point from a to b, so the camera never ends up inside a wall
  function clip(a,b){let k=0;for(let i=1;i<=16;i++){const x=a.x+(b.x-a.x)*i/16,y=a.z+(b.z-a.z)*i/16,z=a.y+(b.y-a.y)*i/16;if(x<8||y<8||x>M-8||y>M-8||blocked(x,y,7,z-6,12)||z<ground(x,y)+8)break;k=i/16}b.lerpVectors(a,b.clone(),Math.max(.08,k-.04))}
  /* called instead of the result screen; true while the scene is still running */
@@ -60,7 +60,8 @@ body.cine .hud,body.cine .act,body.cine #fun,body.cine #cbtn,body.cine #ebtn,bod
   if(slow>0)slow-=dt;watch(now);
   if(me.hp<=0&&!body&&!CALM&&(TEAM.on||mode=='die'))die();
   if(body&&me.hp>0){clear();mode||(box.className='');if(TEAM.on){drop=.6;re(fl);pillar(me)}}
-  if(body){t+=dt;const c=body.c;c.t=Math.min(1.85,c.t+dt*(t<.5?.55:1));lie(c,dt);lively(body.m,now/1000);
+  if(body&&KCAM&&KCAM.on){if(KCAM.frame(dt,body.g))return;if(mode=='die')return done()}
+  if(body){t+=dt;if(kc&&t>(TEAM.gun?.6:1)){kc=false;if(KCAM.begin(TEAM.on?me.back-TEAM.t-.12:2.7))return}const c=body.c;c.t=Math.min(1.85,c.t+dt*(t<.5?.55:1));lie(c,dt);lively(body.m,now/1000);
    const e=sm(t/.7);A.set(...from);const B=c.v.position,a=body.c.d;P.set(B.x-a[0]*38-a[1]*46,B.y+58,B.z-a[1]*38+a[0]*46);clip(A,P);P.lerpVectors(A,P.clone(),e);Q.set(B.x,B.y+9,B.z);
    if(by&&by.hp>0&&Number.isFinite(by.x)){const k=sm((t-1.15)/.5);ax.set(by.x,(by.z||0)+34,by.y);const L=Math.min(260,Q.distanceTo(ax));ax.sub(P).normalize().multiplyScalar(Math.max(90,L)).add(P);Q.lerp(ax,k*.86)}
    cam.position.copy(P);cam.up.set(0,1,0);cam.lookAt(Q);for(const m of cam.children)m.visible=false;if(mode=='die'&&t>(by?2.7:1.7))done()}

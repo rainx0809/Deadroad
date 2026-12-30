@@ -35,13 +35,13 @@ body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body
  function apart(e){const L=[me,...bots].filter(o=>o!==e&&o.hp>0&&Number.isFinite(o.x)).concat([...others.values()].filter(o=>o.hp>0));let b=null,q=-1e9;for(let i=0;i<160&&(i<26||!b);i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*AREA*.84,x=M/2+Math.cos(a)*r,y=M/2+Math.sin(a)*r;if(blocked(x,y,20)||pocket(x,y,ground(x,y)))continue;const z=ground(x,y);let d=620;for(const o of L)d=Math.min(d,D(o.x-x,o.y-y));if(d<420&&L.some(o=>D(o.x-x,o.y-y)<420&&seen({x:o.x,y:o.y,z:(o.z||0)+30},{x,y,z,c:false})))d-=260;if(d>q){q=d;b={x,y}}}return b||{x:M/2,y:M/2}}
  function place(e){const b=S.gun?null:BASE[e.team];let x,y;if(!b)({x,y}=apart(e));else{x=b[0];y=b[1];for(let i=0;i<30;i++){const a=Math.random()*6.283,r=Math.random()*105,p=b[0]+Math.cos(a)*r,q=b[1]+Math.sin(a)*r;if(!blocked(p,q,18)&&!(all||[]).some(o=>o!==e&&o.hp>0&&D(o.x-p,o.y-q)<32)){x=p;y=q;break}}}
   Object.assign(e,{x,y,z:ground(x,y),vz:0,hp:100,a:b?e.team?Math.PI:0:Math.atan2(M/2-y,M/2-x),p:0,rl:0,cd:.4,last:null,blind:0,safe:S.t+SAFE,goal:null,t:0,hunt:false,sees:0,los:0,dead:false,mx:0,my:0});
-  if(e===me){e.w=S.gun?gunOf(e):me.w=='b'?'r':S.t?me.w:'r';e.mags={};e.ammo=MAG[e.w];e.nade=S.gun?{g:0,f:0}:{g:1,f:1};nadeHud();e.hq=100;if(S.t)FUN.respawn()}else{if(S.gun)e.w=gunOf(e);e.ammo=MAG[e.w]}}
+  if(e===me){e.w=S.gun?gunOf(e):me.w=='b'?'r':S.t?me.w:'r';e.mags={};e.ammo=MAG[e.w];e.nade=S.gun?{g:0,f:0}:{g:1,f:1};nadeHud();e.hq=100;if(S.t)FUN.respawn()}else{if(S.gun)e.w=gunOf(e);e.ammo=MAG[e.w];if(e.ai&&FUN.kit)FUN.respawn(e)}}
  /* true when a hit from b must pass a */
  const skip=(a,b)=>S.on&&(a.hp<=0||a.safe>S.t||!!b&&a!==b&&b.team!==undefined&&a.team===b.team);
  const fair=(h,by)=>!by?1:by.ai?(h.ai?S.gun?1.15:.8:S.solo?diff().dmg+.15:.55):by===me&&h.ai&&S.solo?diff().own:1;
  const enemyBase=t=>BASE[1-t];
  /* where a bot walks without a target: at the nearest enemy, a little spread out, or along a lane */
- function goal(e){if(S.cap)return capGoal(e);let n=null,b=1e9;for(const o of all)if(o.team!==e.team&&!skip(o,e)){const d=D(o.x-e.x,o.y-e.y);if(d<b){b=d;n=o}}
+ function goal(e){const pg=PING&&PING.goal(e);if(pg)return pg;if(S.cap)return capGoal(e);let n=null,b=1e9;for(const o of all)if(o.team!==e.team&&!skip(o,e)){const d=D(o.x-e.x,o.y-e.y);if(d<b){b=d;n=o}}
   if(S.gun){if(n&&Math.random()<.7)return{x:n.x+rs(80),y:n.y+rs(80),z:n.z};const a=Math.random()*6.283,r=Math.random()*AREA*.7;return{x:M/2+Math.cos(a)*r,y:M/2+Math.sin(a)*r}}
   const lane=((e.bi*37)%5-2)*190;if(n&&Math.random()<.65)return WORLD?{x:n.x+rs(60),y:n.y+rs(60),z:n.z}:{x:n.x+rs(180),y:n.y+rs(180)};const f=Math.random();return{x:M/2+(e.team?-1:1)*(f*330-120),y:M/2+lane+rs(90)}}
  function los(e,f,dt){if(!f){e.los=0;return}e.lt=(e.lt||0)-dt;if(e.lt<=0||e.lf!==f){if(e.lf!==f)e.los=0;e.lf=f;e.lt=.15;e.see=seen({x:e.x,y:e.y,z:(e.z||0)+25},f)}e.los=e.see?(e.los||0)+dt:0}
@@ -61,7 +61,7 @@ body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body
  /* state of another human: score, bots if that device runs them, winner */
  function peer(id,q,o){if(o.team===undefined)o.team=side(id);o.safe=q.pt?1e9:0;if(Number.isFinite(q.dk)){const s=src[id]||(src[id]={t:o.team,n:0});s.n=Math.max(s.n,q.dk)}
   if(!hosting&&id===lead()){if(S.cap)capRead(q);if(S.gun&&Array.isArray(q.gs))for(const a of q.gs.slice(0,24))if(Array.isArray(a)&&typeof a[0]=='string'&&Number.isFinite(a[1])){const h=human(a[0]),k=Math.min(S.GOAL,a[1]);if(k>h.k){h.k=k;climb(a[0])}}if(Array.isArray(q.bd)&&q.bd.every(Number.isFinite)){bd=[0,1].map(t=>Math.max(bd[t],q.bd[t]));src.bots0={t:0,n:bd[0]};src.bots1={t:1,n:bd[1]}}if(Array.isArray(q.bs))q.bs.forEach(apply_);if(q.wt===0||q.wt===1)finish(q.wt,q.mv)}}
- function apply_(a){if(!Array.isArray(a)||!a.slice(1,7).every(Number.isFinite))return;const b=bots[a[0]],[,x,y,an,z,c,hp,safe,f,k]=a;if(!b||!b.remote)return;
+ function apply_(a){if(!Array.isArray(a)||!a.slice(1,7).every(Number.isFinite))return;const b=bots[a[0]],[,x,y,an,z,c,hp,safe,f,k,pk]=a;if(!b||!b.remote)return;if(FUN.unpack)FUN.unpack(b,pk);
   const far=D(x-b.x,y-b.y)>220;b.x+=(x-b.x)*(far?1:.35);b.y+=(y-b.y)*(far?1:.35);b.a=an;b.z=z;b.c=!!c;b.safe=safe?1e9:0;
   if(hp<=0&&!b.dead){b.dead=true;b.hp=0;all=all.filter(e=>e!==b);if(Array.isArray(k)){const own=k[4]===myTag;if(FUN.pvp)FUN.kill(b,own?{by:me}:null);if(own){tally.kills++;boom(b)}else boomOf(byTag(k[4]),b);feed(k[1]&&String(k[1]).slice(0,14),k[2],k[3],b.name,own,k[5]);note(b.tag,k[4]||undefined)}}
   else if(hp>0){b.res=null;b.hp=hp;if(b.dead||!all.includes(b)){b.dead=false;b.x=x;b.y=y;all.push(b)}}
@@ -78,7 +78,7 @@ body.touch #glad{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}body
   if(down.length){for(const e of down)if(S.t>=e.back){place(e);all.push(e);if(e===me){dead.hidden=true;lastHp=100;gun();sound('go')}}down=down.filter(e=>e.hp<=0)}
   if(me.hp<=0)dead.querySelector('b').textContent=Math.max(1,Math.ceil(me.back-S.t));
   if(!S.solo){const pt=me.safe>S.t?1:0;if(pt!==S.pt){S.pt=pt;room.presence({pt})}
-   if(hosting&&S.t-sent>.066){sent=S.t;room.presence({...(S.cap?{cp:pts.map(p=>[+p.v.toFixed(2),p.own]),cs:cs.map(Math.floor),cc:Object.entries(stat).filter(a=>a[1].c).map(a=>[a[0],a[1].c])}:{}),...(S.gun?{gs:kills_()}:{}),bd,bs:bots.map(b=>[b.bi,Math.round(b.x),Math.round(b.y),+b.a.toFixed(2),Math.round(b.z),b.c?1:0,Math.ceil(Math.max(0,b.hp)),b.safe>S.t?1:0,b.fe||0,b.kd||0])})}}
+   if(hosting&&S.t-sent>.066){sent=S.t;room.presence({...(S.cap?{cp:pts.map(p=>[+p.v.toFixed(2),p.own]),cs:cs.map(Math.floor),cc:Object.entries(stat).filter(a=>a[1].c).map(a=>[a[0],a[1].c])}:{}),...(S.gun?{gs:kills_()}:{}),bd,bs:bots.map(b=>[b.bi,Math.round(b.x),Math.round(b.y),+b.a.toFixed(2),Math.round(b.z),b.c?1:0,Math.ceil(Math.max(0,b.hp)),b.safe>S.t?1:0,b.fe||0,b.kd||0,...(FUN.vs?[FUN.pack(b)]:[])])})}}
   if(S.cap&&S.over===null)capTick(dt);hud();const w=score[0]>=S.GOAL?0:score[1]>=S.GOAL?1:null;if(w!==null){if(S.solo||hosting){if(!S.solo)room.presence({wt:w,mv:best(w),...(S.gun?{gs:kills_()}:{})});finish(w)}else if((looseT+=dt)>3)finish(w)}}
  /* MVP: most kills in the winning team, fewer deaths on a tie; in capture mode each point taken counts as two kills. The device that runs the bots decides, so everybody sees the same one */
  const pts_=r=>r.k+(S.cap?r.c*2:0),best=w=>(table().find(r=>S.gun||r.team===w)||{}).tag;
