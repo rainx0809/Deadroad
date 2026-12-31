@@ -1,0 +1,15 @@
+/* Reasons to play with friends: which friends were in the match (for quests and shared records), and a side by side comparison.
+   Friends in a match are found by the friend code each player already shares; nothing else is sent. */
+PALS=(()=>{
+ const NEED=20;let key=0,seen={},sent=null;
+ const css=document.createElement('style');css.textContent=`#fpbody:has(.pcmp){display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:6px 14px;align-items:start;justify-items:stretch}#fpbody:has(.pcmp)>p{text-align:center}#fpbody:has(.pcmp)>:is(.card,p){grid-column:1/-1;width:auto;margin:0}#fpbody:has(.pcmp)>.fchar{float:none;margin:0;width:100%;height:auto;aspect-ratio:5/7;object-fit:contain}#fpbody:has(.pcmp)>.pcmp{grid-column:2;margin:0;width:auto;min-width:0}#fpbody:has(.pcmp):not(:has(.fchar))>.pcmp{grid-column:1/-1}.pcmp{display:grid;gap:3px;margin:10px 0}.pcmp>div{display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;padding:5px 8px;background:#1b202b;font-size:15px;color:#b9c2d0}.pcmp span:first-child{text-align:right}.pcmp span:last-child{text-align:left}.pcmp small{text-align:center;color:#b9c2d0;font-size:13px}.pcmp .up{color:#ffc21a;font-weight:700}.pcmp .hd{background:none;color:#fff;font-weight:700}.pcmp .hd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptog{margin:0 0 8px;color:#dfe5ef;font-size:14px}`;document.head.append(css);
+ // once a second during an online match: seconds spent with each friend
+ setInterval(()=>{if(!on||!multi||!room)return;if(key!==startAt){key=startAt;seen={};sent=null}if(sent!==room){sent=room;Promise.resolve(room.presence({fc:myCode()})).catch(()=>{})}
+  for(const p of room.peers()){const c=p.presence&&p.presence.fc;if(!p.sameTab&&okCode(c)&&save.friends.includes(c)&&others.has(p.peer))seen[c]=(seen[c]||0)+1}},1000);
+ const mates=()=>multi?Object.keys(seen).filter(c=>seen[c]>=NEED):[];
+ function done(win,duel){const m=mates();seen={};if(!m.length)return{};apply(v=>{const o={};for(const c in v.vs||{})if(v.friends.includes(c))o[c]=v.vs[c];for(const c of m){const q={g:0,w:0,dw:0,dl:0,...o[c]};if(duel)q[win?'dw':'dl']++;else{q.g++;if(win)q.w++}o[c]=q}v.vs=o});return{fg:1,fw:win?1:0}}
+ function compare(v,c,name){const rate=q=>q.games?Math.round(q.wins/q.games*100):0,a=save,g=el('div',undefined,'pcmp'),h=el('div',undefined,'hd');h.append(el('span','나'),el('small',''),el('span',name));g.append(h);
+  const per=q=>q.games?q.kills/q.games:0,f1=n=>n.toFixed(1);
+  for(const[k,x,y,s=String,low]of[['레벨',level(a),v.lv],['판 수',a.games,v.games],['승리',a.wins,v.wins],['승률',rate(a),rate(v),n=>n+'%'],['처치',a.kills,v.kills],['한 판 처치',per(a),per(v),f1],['헤드샷',a.hs,v.hs],['최고 순위',a.best,v.best,n=>n?n+'등':'-',true]]){const r=el('div'),win=low?(p,q)=>p&&(!q||p<q):(p,q)=>p>q;r.append(el('span',s(x),win(x,y)?'up':''),el('small',k),el('span',s(y),win(y,x)?'up':''));g.append(r)}
+  const out=[g],q=(save.vs||{})[c];if(save.friends.includes(c))out.unshift(el('p',q?[q.g?`같이 ${q.g}판, ${q.w}번 승리`:'',q.dw+q.dl?`1:1 ${q.dw}승 ${q.dl}패`:''].filter(Boolean).join(' · '):'아직 같이 한 판이 없어요.','ptog'));return out}
+ return{mates,done,compare,get seen(){return seen}}})();
