@@ -19,8 +19,7 @@ PBR=(()=>{
   {sun:.95,env:.72,hemi:.66,mist:[.0010,-50,70],mc:0x8a7aa8,ray:.35,rh:0,exp:1.12,sat:1.1},
   {sun:1.15,env:.95,hemi:.95,mist:[.0007,-60,50],mc:0x5a2a1c,ray:0,rh:0,exp:1.2,sat:1.02},
   {sun:1.1,env:.8,hemi:.72,mist:[.0004,-140,50],mc:0x9a90c8,ray:.4,rh:0,exp:1.1,sat:1.1},
-  {sun:1.05,env:.5,hemi:.5,mist:[.0004,-40,60],mc:0xdfe6ea,ray:0,rh:-120,exp:1.04,sat:1.1},
-  {sun:1.05,env:.6,hemi:.58,mist:[.0003,-60,60],mc:0xa8bcd8,ray:.35,rh:-120,exp:1.06,sat:1.12}];
+  {sun:1.05,env:.5,hemi:.5,mist:[.0004,-40,60],mc:0xdfe6ea,ray:0,rh:-120,exp:1.04,sat:1.1}];
  const idx=()=>Math.max(0,mapIx()),look=()=>LOOKS[idx()];
  const img=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=u});
  ready=Promise.all([img('tex/surf.webp?v=1'),img('tex/rough.webp?v=1')]).then(([a,b])=>{const q=COARSE?256:S,e=document.createElement('canvas');e.width=q;e.height=q*LAY;const x=e.getContext('2d',{willReadFrequently:true}),D_=new Uint8Array(q*q*4*LAY);x.drawImage(a,0,0,q,q*LAY);const p=x.getImageData(0,0,q,q*LAY).data;D_.set(p);x.drawImage(b,0,0,q,q*LAY);const r=x.getImageData(0,0,q,q*LAY).data;for(let i=0;i<D_.length;i+=4)D_[i+3]=r[i];
@@ -125,7 +124,7 @@ PBR=(()=>{
   if(idx()==3)[0xff3ea5,0x2ff3e0,0xffa040,0x8a6bff,0xff3ea5,0x2ff3e0].forEach((c,i)=>{const b=new T.Mesh(new T.BoxGeometry(6,5,1),new T.MeshBasicMaterial({color:new T.Color(c)}));const a=i*1.047;b.position.set(Math.cos(a)*22,3+i%3*2,Math.sin(a)*22);b.lookAt(0,2,0);s.add(b);ex.push(b)});
   if(!pm)pm=new T.PMREMGenerator(ren);const old=envRT;envRT=pm.fromScene(s,.03,.1,100);if(old)old.dispose();U.env.value=envRT.texture;s.remove(e);e.scale.setScalar(1);e.position.copy(pos);p.add(e);fl.geometry.dispose();fl.material.dispose();for(const b of ex){b.geometry.dispose();b.material.dispose()}}
  // before the walls are placed: light set-up of this map
- function begin(dir){if(!ok)return false;const l=look(),A=air(),i=idx();U.map.value=i==6?.4:i>=4&&i<=6?0:i==7?3:i>=8?-1:i;U.sun.value.copy(dir);U.sunC.value.set(A.sun);U.mist.value.set(...l.mist,0);U.mistC.value.set(l.mc);U.rfH.value=l.rh;U.base.value=[7,6,8,9,7,7,7,9,9,7,7][i];return true}
+ function begin(dir){if(!ok)return false;const l=look(),A=air(),i=idx();U.map.value=i==6?.4:i>=4&&i<=6?0:i==7?3:i>=8?-1:i;U.sun.value.copy(dir);U.sunC.value.set(A.sun);U.mist.value.set(...l.mist,0);U.mistC.value.set(l.mc);U.rfH.value=l.rh;U.base.value=[7,6,8,9,7,7,7,9,9,7][i];return true}
  function light(hemi,sun){if(!ok)return;const l=look();env();LH=[hemi,sun];
   // characters keep their old light; the world gets the balance of the new materials through its own strengths
   const w=wall();w.envMap=U.env.value;w.envMapIntensity=l.env}
@@ -137,7 +136,7 @@ PBR=(()=>{
    #ifdef USE_INSTANCING
    vec2 wp=instanceMatrix[3].xz;transformed.xz+=vec2(sin(uT*1.7+wp.x*.021+wp.y*.013)+.4*sin(uT*4.1+wp.x*.11),cos(uT*1.3+wp.y*.019))*${k}*position.y*position.y;
    #endif`)};return m}
- function deco(){if(!ok||TH===ARENA||TH===TRACK)return;const r=seeded(501+idx()),i=idx(),k=COARSE?.45:1,lam=()=>new T.MeshLambertMaterial({color:0xffffff});
+ function deco(){if(!ok||TH===ARENA)return;const r=seeded(501+idx()),i=idx(),k=COARSE?.45:1,lam=()=>new T.MeshLambertMaterial({color:0xffffff});
   // soil, snow or sand heaped against the foot of the walls, so nothing meets the ground in a hard line
   const heap=[],peb=[],tuft=[],hc=[[0x7a5c42,0x8a6a4c],[0xeef4fb,0xdfe9f4],[0xd9b36c,0xcfa560],[0x24232f,0x2b2938],[0x79736a,0x868078],[0x6b6052,0x7d705e],[0x857a6c,0x92877a]][i],pc=[[0x8f8578,0x6f6358,0xa39a8c],[0x8794a3,0xa9b6c4,0x77848f],[0xc49e68,0xa8824e,0xd8b67e],[0x4a4860,0x3a384c,0x5c5a74],[0x8f8a80,0x6f6a62,0xa39d92],[0x6a6864,0x55544f,0x8a867e],[0x9c9181,0x7d7468,0xb0a595]][i];
   for(const w of walls){if(w.lo!==undefined&&w.lo>ground(w.x+w.w/2,w.y+w.h/2)+6||w.m=='rail'||w.m=='deck'||w.m=='step'||w.m=='wstep'||w.m=='pstep'||w.m=='chassis'||w.m=='prail'||w.m=='panel'||w.m=='slide'||w.m=='bfloor'||w.m=='caro')continue;const pr=2*(w.w+w.h),n=Math.min(26,pr/(i>=3?46:20)*k|0);if(w.w<16&&w.h<16)continue;

@@ -27,7 +27,7 @@ SND=(()=>{
   live++;s.onended=()=>{live--;e.disconnect()};if(o.len){g.gain.setValueAtTime(v,t+o.len*.6);g.gain.linearRampToValueAtTime(0,t+o.len);s.start(t,q.o,o.len*(o.rate||1)+.05)}else s.start(t,q.o);return s}
  /* ---------- what is under the feet ---------- */
  const WOOD=/^(log|logs|post|wstep|mast|crate|stall|snowroof|panel|pdeck|booth|pbench|caro)$/,METAL=/^(steel|con|tin|tinroof|silo|hull|hullrail|cabin|ac|van|vend|truss|trusstop|rail|nrail|pipe|slide|slidew|bfloor|broof|bumpr|bcar|csup|pcol|drop|dropb|carotop)$/;
- const mp=()=>Math.max(0,mapIx()),soil=(x,y,z)=>{const m=mp();if(m==1)return WORLD&&WORLD.grip(x,y,z)<1?'con':'snow';return['dirt','snow','sand','con','con','con','con','con','con','con','con'][m]};
+ const mp=()=>Math.max(0,mapIx()),soil=(x,y,z)=>{const m=mp();if(m==1)return WORLD&&WORLD.grip(x,y,z)<1?'con':'snow';return['dirt','snow','sand','con','con','con','con','con','con','con'][m]};
  function under(x,y,z){if(z>ground(x,y)+3){let k='con';near_(x,y,15,w=>{if(Math.abs(w.top-z)<3){k=WOOD.test(w.m)||w.m=='deck'&&mp()==1?'wood':METAL.test(w.m)||w.m=='deck'?'met':'con';return true}return false});return k}return soil(x,y,z)}
  const feet=(e,v,run,land)=>{const s=under(e.x,e.y,e.z||0),own=e===me,k=land&&G['ld_'+s]?'ld_'+s:'st_'+s;play(k,{...own?{pan:(feet.f=-(feet.f||1))*.12}:{x:e.x,y:e.y,z:e.z||0,r:land?430:360},v:v*(s=='met'?.75:s=='sand'?1.5:1),rate:run?1.05:.94,var:.14});if(own&&run&&rnd_()<.35)play('cloth',{v:.12})};
  const shell=(d,k=1)=>{const s=under(me.x,me.y,me.z);play('sh_'+(s=='met'?'met':s=='con'?'con':'soft'),{v:.16*k,d,pan:.35,var:.16})};
@@ -83,5 +83,5 @@ SND=(()=>{
   if(!on){const c=cur.m;if(c&&c.k==song&&ac.currentTime-c.t>LOOP[song]*(song=='lobby1'?1:3))song=song=='lobby1'?'lobby2':'lobby1';k=song;v=quiet?0:.62}
   else if(count<=0&&me.hp>0&&!training){const n=all.filter(e=>e.hp>0).length,sc=TEAM.on&&TEAM.score?Math.max(...TEAM.score):0;if(all.some(e=>e.boss&&e.hp>0)||TEAM.on&&sc>=TEAM.GOAL*.85)k='boss';else if(TEAM.on?sc>=TEAM.GOAL*.6:HORDE.on?n>1:n<=3)k='battle';v=k=='boss'?.36:.42}
   if(k&&vol>0)put('m',k,v,bgm,k==song?.5:.9);else put('m',null);
-  if(on){const a=AMB[mp()]||AMB[6]||AMB[0];put('a',a[0],a[1]*.5,amb,.8)}else put('a',null);return true}
+  if(on){const a=AMB[mp()];put('a',a[0],a[1]*.5,amb,.8)}else put('a',null);return true}
  return{get ok(){return ok},play,sound,beep,note,ui,impact,bounce,frame,fired,empty,draw:draw_,music,boot,REL,cur,B}})();

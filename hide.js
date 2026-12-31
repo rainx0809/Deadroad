@@ -2,7 +2,11 @@
    found joins the seekers. The clock running out with somebody still hidden is a win for the hiders. Every device says for itself what
    its player looks like (presence hd), the one that runs the bots does it for them and keeps the clock (hb). */
 HIDE=(()=>{
- if(!T||!RIDE||!RIDE.solid)return null;
+ if(!T)return null;
+ // many small shapes joined into one, coloured by corner
+ const E_=new T.Euler();function solid(list){const P=[],N=[],C=[],c=new T.Color(),B={b:new T.BoxGeometry(1,1,1),c:new T.CylinderGeometry(.5,.5,1,12),k:new T.CylinderGeometry(.32,.5,1,8)};for(const k in B)B[k]=B[k].toNonIndexed();const m=new T.Matrix4(),q=new T.Quaternion(),nm=new T.Matrix3(),v=new T.Vector3();
+  for(const[g,col,w,h,d,x,y,z,rx=0,ry=0,rz=0]of list){m.compose(v.set(x,y,z).clone(),q.setFromEuler(E_.set(rx,ry,rz)).clone(),new T.Vector3(w,h,d));nm.getNormalMatrix(m);const p=B[g].attributes.position,n=B[g].attributes.normal;c.set(col);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);P.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);const s=.86+.14*Math.max(0,v.y);C.push(c.r*s,c.g*s,c.b*s)}}
+  const o=new T.BufferGeometry();o.setAttribute('position',new T.Float32BufferAttribute(P,3));o.setAttribute('normal',new T.Float32BufferAttribute(N,3));o.setAttribute('color',new T.Float32BufferAttribute(C,3));return o}
  const PREP=20,SEEK=150,N=74,COST={p:4,r:3,m:1.8,s:7,n:12},D1=0x333a45,D2=0x566273,ST=0xb4becb,H=Math.PI/2,C=M/2;
  // n name, r half width, h height, p parts
  const K=[
@@ -68,7 +72,7 @@ HIDE=(()=>{
   if(multi){room.presence({hd:line(me)});if(h&&(sent-=dt)<=0){sent=.12;room.presence({hb:[+TEAM.t.toFixed(1),...TEAM.dbg.bots.map(b=>[...line(b),b.bi])]})}}
   if(document.body.classList.contains('hidem')!==(me.team===0&&me.hp>0))ui()}
  /* ---------- picture ---------- */
- function build(){if(!S.on)return;built=scene;mat_=mat_||new T.MeshLambertMaterial({vertexColors:true});im=K.map((k,i)=>{const g=geo_[i]||(geo_[i]=RIDE.solid(k.p)),l=dec.filter(d=>d.k==i),m=new T.InstancedMesh(g,mat_,l.length+12);m.userData.keep=true;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.n=l.length;l.forEach((d,j)=>{o3.position.set(d.x,d.z,d.y);o3.rotation.set(0,-d.a,0);o3.scale.setScalar(1);o3.updateMatrix();m.setMatrixAt(j,o3.matrix)});m.count=m.n;scene.add(m);return m})}
+ function build(){if(!S.on)return;built=scene;mat_=mat_||new T.MeshLambertMaterial({vertexColors:true});im=K.map((k,i)=>{const g=geo_[i]||(geo_[i]=solid(k.p)),l=dec.filter(d=>d.k==i),m=new T.InstancedMesh(g,mat_,l.length+12);m.userData.keep=true;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.n=l.length;l.forEach((d,j)=>{o3.position.set(d.x,d.z,d.y);o3.rotation.set(0,-d.a,0);o3.scale.setScalar(1);o3.updateMatrix();m.setMatrixAt(j,o3.matrix)});m.count=m.n;scene.add(m);return m})}
  function draw(dt){if(!S.on||built!==scene)return;const n=im.map(m=>m.n),now=performance.now()/1000;for(const e of all){const v=e===me?null:views.get(e);if(!e.prop||e.hp<=0){if(v&&!v.visible)v.visible=true;continue}if(v)v.visible=false;const i=e.kind||0,q=turn.get(e)||{s:1};q.s+=(1-q.s)*Math.min(1,dt*9);const mv=Math.min(1,(e.spd||0)/150),ph=now*13+(e.bi||0);o3.position.set(e.x,(e.z||0)+Math.abs(Math.sin(ph))*2.6*mv,e.y);o3.rotation.set(Math.sin(ph)*.07*mv,-(e.pa||0),0);o3.scale.set(q.s,2-q.s>1.45?1.45:2-q.s,q.s);if(q.s>.99)o3.scale.setScalar(1);o3.updateMatrix();im[i].setMatrixAt(n[i]++,o3.matrix)}im.forEach((m,i)=>{m.count=n[i];m.instanceMatrix.needsUpdate=true})}
  function cam_(dt){if(!S.on||!me.prop||me.hp<=0)return;const x=me.x,y=me.y,z=(me.z||0)+me.prop.h*.6+16,vp=Math.max(-1.2,Math.min(.9,me.p-.12)),dx=Math.cos(me.a)*Math.cos(vp),dy=Math.sin(me.a)*Math.cos(vp),dz=Math.sin(vp);let d=112;for(let r=8;r<=112;r+=8){const X=x-dx*r,Y=y-dy*r,Z=z-dz*r;if(X<6||Y<6||X>M-6||Y>M-6||Z<ground(X,Y)+7||blocked(X,Y,5,Z-15,15)){d=Math.max(20,r-10);break}}camD+=(d-camD)*(1-Math.exp((d<camD?-22:-5)*dt));cam.position.set(x-dx*camD,z-dz*camD,y-dy*camD);cam.lookAt(x+dx*200,z+dz*200,y+dy*200);for(const m of cam.children)m.visible=false}
  function map(d){if(S.on&&me.team===1)for(const m of marks)d.area(m.x,m.y,105,'#ffc21a55','#ffc21acc')}
